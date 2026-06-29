@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Εὐβοίας</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>Εὐβοίας</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>of Euboea</li>
+      
+      <li>Euboea</li>
+      
+      <li>from Euboea</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (14)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.114.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-1.114-0-67">1.114</a></p>
+      <p class="occurrence-context">μετὰ δὲ ταῦτα οὐ πολλῷ ὕστερον Εὔβοια ἀπέστη ἀπὸ
+              Ἀθηναίων, καὶ ἐς αὐτὴν διαβεβηκότος ἤδη Περικλέους στρατιᾷ Ἀθηναίων ἠγγέλθη αὐτῷ ὅτι
+              Μέγαρα ἀφέστηκε καὶ Πελοποννήσιοι μέλλουσιν ἐσβαλεῖν ἐς τὴν Ἀττικὴν καὶ οἱ φρουροὶ
+              Ἀθηναίων διεφθαρμένοι εἰσὶν ὑπὸ Μεγαρέων, πλὴν ὅσοι ἐς Νίσαιαν ἀπέφυγον· ἐπαγαγόμενοι
+              δὲ Κορινθίους καὶ Σικυωνίους καὶ Ἐπιδαυρίους ἀπέστησαν οἱ Μεγαρῆς. ὁ δὲ Περικλῆς πάλιν
+              κατὰ τάχος ἐκόμιζε τὴν στρατιὰν ἐκ τῆς Εὐβοίας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.115.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-1.115-0-4">1.115</a></p>
+      <p class="occurrence-context">ἀναχωρήσαντες δὲ ἀπ’ Εὐβοίας οὐ πολλῷ ὕστερον σπονδὰς ἐποιήσαντο πρὸς Λακεδαιμονίους
+              καὶ τοὺς ξυμμάχους τριακοντούτεις, ἀποδόντες Νίσαιαν καὶ Πηγὰς καὶ Τροιζῆνα καὶ
+              Ἀχαΐαν· ταῦτα γὰρ εἶχον Ἀθηναῖοι Πελοποννησίων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.23.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-1.23-3-14">1.23</a></p>
+      <p class="occurrence-context">ἤρξαντο δὲ αὐτοῦ Ἀθηναῖοι καὶ Πελοποννήσιοι λύσαντες τὰς τριακοντούτεις σπονδὰς αἳ
+              αὐτοῖς ἐγένοντο μετὰ Εὐβοίας ἅλωσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.2.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-2.2-0-14">2.2</a></p>
+      <p class="occurrence-context">τέσσαρα μὲν γὰρ καὶ δέκα ἔτη ἐνέμειναν αἱ
+              τριακοντούτεις σπονδαὶ αἳ ἐγένοντο μετ’ Εὐβοίας ἅλωσιν· τῷ δὲ πέμπτῳ καὶ δεκάτῳ ἔτει,
+              ἐπὶ Χρυσίδος ἐν Ἄργει τότε πεντήκοντα δυοῖν δέοντα ἔτη ἱερωμένης καὶ Αἰνησίου ἐφόρου
+              ἐν Σπάρτῃ καὶ Πυθοδώρου ἔτι δύο μῆνας ἄρχοντος Ἀθηναίοις, μετὰ τὴν ἐν Ποτειδαίᾳ μάχην
+              μηνὶ ἕκτῳ καὶ ἅμα ἦρι ἀρχομένῳ Θηβαίων ἄνδρες ὀλίγῳ πλείους τριακοσίων (ἡγοῦντο δὲ
+              αὐτῶν βοιωταρχοῦντες Πυθάγγελός τε ὁ Φυλείδου καὶ Διέμπορος ὁ Ὀνητορίδου) ἐσῆλθον περὶ
+              πρῶτον ὕπνον ξὺν ὅπλοις ἐς Πλάταιαν τῆς Βοιωτίας οὖσαν Ἀθηναίων ξυμμαχίδα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.26.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-2.26-0-14">2.26</a></p>
+      <p class="occurrence-context">ὑπὸ δὲ τὸν αὐτὸν χρόνον τοῦτον Ἀθηναῖοι τριάκοντα ναῦς
+              ἐξέπεμψαν περὶ τὴν Λοκρίδα καὶ Εὐβοίας ἅμα φυλακήν· ἐστρατήγει δὲ αὐτῶν Κλεόπομπος ὁ
+              Κλεινίου. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.89.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-3.89-1-11">3.89</a></p>
+      <p class="occurrence-context">καὶ περὶ τούτους τοὺς χρόνους, τῶν σεισμῶν κατεχόντων, τῆς Εὐβοίας ἐν Ὀροβίαις ἡ
+              θάλασσα ἐπανελθοῦσα ἀπὸ τῆς τότε οὔσης γῆς καὶ κυματωθεῖσα ἐπῆλθε τῆς πόλεως μέρος τι,
+              καὶ τὸ μὲν κατέκλυσε,τὸ δ’ ὑπενόστησε, καὶ θάλασσα νῦν ἐστὶ πρότερον οὖσα γῆ· καὶ
+              ἀνθρώπους διέφθειρεν ὅσοι μὴ ἐδύναντο φθῆναι πρὸς τὰ μετέωρα ἀναδραμόντες. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.93.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-3.93-0-28">3.93</a></p>
+      <p class="occurrence-context"> οἱ δὲ Ἀθηναῖοι τῆς πόλεως ταύτης ξυνοικιζομένης τὸ πρῶτον ἔδεισάν τε καὶ ἐνόμισαν
+              ἐπὶ τῇ Εὐβοίᾳ μάλιστα καθίστασθαι, ὅτι βραχύς ἐστιν ὁ διάπλους πρὸς τὸ Κήναιον τῆς
+              Εὐβοίας. ἔπειτα μέντοι παρὰ δόξαν αὐτοῖς ἀπέβη· οὐ γὰρ ἐγένετο ἀπ’ αὐτῆς δεινὸν οὐδέν.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.3.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-6.3-0-5">6.3</a></p>
+      <p class="occurrence-context">Ἑλλήνων δὲ πρῶτοι Χαλκιδῆς ἐξ Εὐβοίας πλεύσαντες μετὰ
+              Θουκλέους οἰκιστοῦ Νάξον ᾤκισαν, καὶ Ἀπόλλωνος Ἀρχηγέτου βωμὸν ὅστις νῦν ἔξω τῆς
+              πόλεώς ἐστιν ἱδρύσαντο, ἐφ’ ᾧ, ὅταν ἐκ Σικελίας θεωροὶ πλέωσι, πρῶτον θύουσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.4.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-6.4-4-24">6.4</a></p>
+      <p class="occurrence-context">Ζάγκλη δὲ τὴν μὲν ἀρχὴν ἀπὸ Κύμης τῆς ἐν Ὀπικίᾳ Χαλκιδικῆς πόλεως λῃστῶν ἀφικομένων
+              ᾠκίσθη, ὕστερον δὲ καὶ ἀπὸ Χαλκίδος καὶ τῆς ἄλλης Εὐβοίας πλῆθος ἐλθὸν ξυγκατενείμαντο
+              τὴν γῆν· καὶ οἰκισταὶ Περιήρης καὶ Κραταιμένης ἐγένοντο αὐτῆς, ὁ μὲν ἀπὸ Κύμης, ὁ δὲ
+              ἀπὸ Χαλκίδος. ὄνομα δὲ τὸ μὲν πρῶτον Ζάγκλη ἦν ὑπὸ τῶν Σικελῶν κληθεῖσα, ὅτι
+              δρεπανοειδὲς τὴν ἰδέαν τὸ χωρίον ἐστί (τὸ δὲ δρέπανον οἱ Σικελοὶ ζάγκλον καλοῦσιν),
+              ὕστερον δ’ αὐτοὶ μὲν ὑπὸ Σαμίων καὶ ἄλλων Ἰώνων ἐκπίπτουσιν, οἳ Μήδους φεύγοντες
+              προσέβαλον Σικελίᾳ, </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.28.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-7.28-0-7">7.28</a></p>
+      <p class="occurrence-context"> ἥ τε τῶν ἐπιτηδείων παρακομιδὴ ἐκ τῆς Εὐβοίας, πρότερον ἐκ τοῦ Ὠρωποῦ κατὰ γῆν διὰ
+              τῆς Δεκελείας θάσσων οὖσα, περὶ Σούνιον κατὰ θάλασσαν πολυτελὴς ἐγίγνετο· τῶν τε
+              πάντων ὁμοίως ἐπακτῶν ἐδεῖτο ἡ πόλις, καὶ ἀντὶ τοῦ πόλις εἶναι φρούριον κατέστη. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.29.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-7.29-1-18">7.29</a></p>
+      <p class="occurrence-context">ὁ δὲ ἔς τε τὴν Τάναγραν ἀπεβίβασεν αὐτοὺς καὶ ἁρπαγήν τινα ἐποιήσατο διὰ τάχους καὶ
+              ἐκ Χαλκίδος τῆς Εὐβοίας ἀφ’ ἑσπέρας διέπλευσε τὸν Εὔριπον καὶ ἀποβιβάσας ἐς τὴν
+              Βοιωτίαν ἦγεν αὐτοὺς ἐπὶ Μυκαλησσόν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.57.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-7.57-3-16">7.57</a></p>
+      <p class="occurrence-context">καὶ τῶν μὲν ὑπηκόων καὶ φόρου ὑποτελῶν Ἐρετριῆς καὶ Χαλκιδῆς καὶ Στυρῆς καὶ Καρύστιοι
+              ἀπ’ Εὐβοίας ἦσαν, ἀπὸ δὲ νήσων Κεῖοι καὶ Ἄνδριοι καὶ Τήνιοι, ἐκ δ’ Ἰωνίας Μιλήσιοι καὶ
+              Σάμιοι καὶ Χῖοι. τούτων Χῖοι οὐχ ὑποτελεῖς ὄντες φόρου, ναῦς δὲ παρέχοντες αὐτόνομοι
+              ξυνέσποντο. καὶ τὸ πλεῖστον Ἴωνες ὄντες οὗτοι πάντες καὶ ἀπ’ Ἀθηναίων πλὴν Καρυστίων
+              (οὗτοι δ’ εἰσὶ Δρύοπες), ὑπήκοοι δ’ ὄντες καὶ ἀνάγκῃ ὅμως Ἴωνές γε ἐπὶ Δωριᾶς
+              ἠκολούθουν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.5.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-8.5-1-18">8.5</a></p>
+      <p class="occurrence-context">ἐν τούτῳ δὲ καὶ Λέσβιοι ἦλθον βουλόμενοι καὶ αὐτοὶ ἀποστῆναι· καὶ ξυμπρασσόντων
+              αὐτοῖς τῶν Βοιωτῶν ἀναπείθεται Ἆγις ὥστε Εὐβοίας μὲν πέρι ἐπισχεῖν, τοῖς δὲ Λεσβίοις
+              παρεσκεύαζε τὴν ἀπόστασιν, Ἀλκαμένη τε ἁρμοστὴν διδούς, ὃς ἐς Εὔβοιαν πλεῖν ἔμελλε,
+              καὶ δέκα μὲν Βοιωτοὶ ναῦς ὑπέσχοντο, δέκα δὲ Ἆγις. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.96.html?highlight=%CE%95%E1%BD%90%CE%B2%CE%BF%CE%AF%CE%B1%CF%82#tk-8.96-3-63">8.96</a></p>
+      <p class="occurrence-context">ὅπερ ἄν, εἰ τολμηρότεροι ἦσαν, ῥᾳδίως ἂν ἐποίησαν, καὶ ἢ διέστησαν ἂν ἔτι μᾶλλον τὴν
+              πόλιν ἐφορμοῦντες ἤ, εἰ ἐπολιόρκουν μένοντες, καὶ τὰς ἀπ’ Ἰωνίας ναῦς ἠνάγκασαν ἂν
+              καίπερ πολεμίας οὔσας τῇ ὀλιγαρχίᾳ τοῖς σφετέροις οἰκείοις καὶ τῇ ξυμπάσῃ πόλει
+              βοηθῆσαι· καὶ ἐν τούτῳ Ἑλλήσποντός τε ἂν ἦν αὐτοῖς καὶ Ἰωνία καὶ αἱ νῆσοι καὶ τὰ μέχρι
+              Εὐβοίας καὶ ὡς εἰπεῖν ἡ Ἀθηναίων ἀρχὴ πᾶσα. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

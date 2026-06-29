@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Συρακούσας</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>Συρακούσας</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>Syracuse</li>
+      
+      <li>to Syracuse</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (19)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.4.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-5.4-2-30">5.4</a></p>
+      <p class="occurrence-context">οἱ δὲ δυνατοὶ αἰσθόμενοι Συρακοσίους τε ἐπάγονται καὶ ἐκβάλλουσι τὸν δῆμον. καὶ οἱ
+              μὲν ἐπλανήθησαν ὡς ἕκαστοι, οἱ δὲ δυνατοὶ ὁμολογήσαντες Συρακοσίοις καὶ τὴν πόλιν
+              ἐκλιπόντες καὶ ἐρημώσαντες Συρακούσας ἐπὶ πολιτείᾳ ᾤκησαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.3.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.3-1-0">6.3</a></p>
+      <p class="occurrence-context">Συρακούσας δὲ τοῦ ἐχομένου ἔτους Ἀρχίας τῶν Ἡρακλειδῶν ἐκ Κορίνθου ᾤκισε, Σικελοὺς
+              ἐξελάσας πρῶτον ἐκ τῆς νήσου ἐν ᾗ νῦν οὐκέτι περικλυζομένῃ ἡ πόλις ἡ ἐντός ἐστιν· 
+              ὕστερον δὲ χρόνῳ καὶ ἡ ἔξω προστειχισθεῖσα πολυάνθρωπος ἐγένετο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.3.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.3-2-11">6.3</a></p>
+      <p class="occurrence-context">Θουκλῆς δὲ καὶ οἱ Χαλκιδῆς ἐκ Νάξου ὁρμηθέντες ἔτει πέμπτῳ μετὰ Συρακούσας
+              οἰκισθείσας Λεοντίνους τε πολέμῳ τοὺς Σικελοὺς ἐξελάσαντες οἰκίζουσι, καὶ μετ’ αὐτοὺς
+              Κατάνην· οἰκιστὴν δὲ αὐτοὶ Καταναῖοι ἐποιήσαντο Εὔαρχον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.32.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.32-2-3">6.32</a></p>
+      <p class="occurrence-context">ἐς δὲ τὰς Συρακούσας ἠγγέλλετο μὲν πολλαχόθεν τὰ περὶ
+              τοῦ ἐπίπλου, οὐ μέντοι ἐπιστεύετο ἐπὶ πολὺν χρόνον οὐδέν, ἀλλὰ καὶ γενομένης ἐκκλησίας
+              ἐλέχθησαν τοιοίδε λόγοι ἀπό τε ἄλλων, τῶν μὲν πιστευόντων τὰ περὶ τῆς στρατείας τῆς
+              τῶν Ἀθηναίων, τῶν δὲ τὰ ἐναντία λεγόντων, καὶ Ἑρμοκράτης ὁ Ἕρμωνος παρελθὼν αὐτοῖς, ὡς
+              σαφῶς οἰόμενος εἰδέναι τὰ περὶ αὐτῶν, ἔλεγε καὶ παρῄνει τοιάδε. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.49.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.49-0-7">6.49</a></p>
+      <p class="occurrence-context">Λάμαχος δὲ ἄντικρυς ἔφη χρῆναι πλεῖν ἐπὶ Συρακούσας καὶ
+              πρὸς τῇ πόλει ὡς τάχιστα τὴν μάχην ποιεῖσθαι, ἕως ἔτι ἀπαράσκευοί τε εἰσὶ καὶ μάλιστα
+              ἐκπεπληγμένοι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.5.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.5-1-13">6.5</a></p>
+      <p class="occurrence-context">Ἄκραι δὲ καὶ Κασμέναι ὑπὸ Συρακοσίων ᾠκίσθησαν, Ἄκραι μὲν ἑβδομήκοντα ἔτεσι μετὰ
+              Συρακούσας, Κασμέναι δ’ ἐγγὺς εἴκοσι μετὰ Ἄκρας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.50.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.50-3-11">6.50</a></p>
+      <p class="occurrence-context">ἐκομίσθησαν ἐπὶ τὸν Τηρίαν ποταμόν, καὶ αὐλισάμενοι τῇ ὑστεραίᾳ ἐπὶ Συρακούσας ἔπλεον
+              ἐπὶ κέρως ἔχοντες τὰς ἄλλας ναῦς· δέκα δὲ τῶν νεῶν προύπεμψαν ἐς τὸν μέγαν λιμένα
+              πλεῦσαί τε καὶ κατασκέψασθαι εἴ τι ναυτικόν ἐστι καθειλκυσμένον, καὶ κηρῦξαι ἀπὸ τῶν
+              νεῶν προσπλεύσαντας ὅτι Ἀθηναῖοι ἥκουσι Λεοντίνους ἐς τὴν ἑαυτῶν κατοικιοῦντες κατὰ
+              ξυμμαχίαν καὶ ξυγγένειαν· τοὺς οὖν ὄντας ἐν Συρακούσαις Λεοντίνων ὡς παρὰ φίλους καὶ
+              εὐεργέτας Ἀθηναίους ἀδεῶς ἀπιέναι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.63.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.63-0-11">6.63</a></p>
+      <p class="occurrence-context">τοῦ δ’ ἐπιγιγνομένου χειμῶνος εὐθὺς τὴν ἔφοδον οἱ
+              Ἀθηναῖοι ἐπὶ Συρακούσας παρεσκευάζοντο, οἱ δὲ Συρακόσιοι καὶ αὐτοὶ ὡς ἐπ’ ἐκείνους
+              ἰόντες. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.65.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.65-1-38">6.65</a></p>
+      <p class="occurrence-context">οἱ δ’ Ἀθηναῖοι ὡς ᾔσθοντο αὐτοὺς προσιόντας, ἀναλαβόντες τό τε στράτευμα ἅπαν τὸ
+              ἑαυτῶν καὶ ὅσοι Σικελῶν αὐτοῖς ἢ ἄλλος τις προσεληλύθει καὶ ἐπιβιβάσαντες ἐπὶ τὰς ναῦς
+              καὶ τὰ πλοῖα, ὑπὸ νύκτα ἔπλεον ἐπὶ τὰς Συρακούσας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.78.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.78-1-20">6.78</a></p>
+      <p class="occurrence-context">εἴ τέ τις φθονεῖ μὲν ἢ καὶ φοβεῖται (ἀμφότερα γὰρ τάδε πάσχει τὰ μείζω) διὰ δὲ αὐτὰ
+              τὰς Συρακούσας κακωθῆναι μὲν ἵνα σωφρονισθῶμεν βούλεται, περιγενέσθαι δὲ ἕνεκα τῆς
+              αὑτοῦ ἀσφαλείας, οὐκ ἀνθρωπίνης δυνάμεως βούλησιν ἐλπίζει· οὐ γὰρ οἷόν τε ἅμα τῆς τε
+              ἐπιθυμίας καὶ τῆς τύχης τὸν αὐτὸν ὁμοίως ταμίαν γενέσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.88.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-6.88-9-36">6.88</a></p>
+      <p class="occurrence-context">καὶ ξυνέβη ἐν τῇ ἐκκλησίᾳ τῶν Λακεδαιμονίων τούς τε Κορινθίους καὶ τοὺς Συρακοσίους
+              τὰ αὐτὰ καὶ τὸν Ἀλκιβιάδην δεομένους πείθειν τοὺς Λακεδαιμονίους. καὶ διανοουμένων τῶν
+              τε ἐφόρων καὶ τῶν ἐν τέλει ὄντων πρέσβεις πέμπειν ἐς Συρακούσας κωλύοντας μὴ
+              ξυμβαίνειν Ἀθηναίοις, βοηθεῖν δὲ οὐ προθύμων ὄντων, παρελθὼν ὁ Ἀλκιβιάδης παρώξυνέ τε
+              τοὺς Λακεδαιμονίους καὶ ἐξώρμησε λέγων τοιάδε. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.2.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-7.2-0-32">7.2</a></p>
+      <p class="occurrence-context"> οἱ δ’ ἐκ τῆς Λευκάδος Κορίνθιοι ταῖς τε ἄλλαις ναυσὶν ὡς εἶχον τάχους ἐβοήθουν καὶ
+              Γογγύλος, εἷς τῶν Κορινθίων ἀρχόντων, μιᾷ νηὶ τελευταῖος ὁρμηθεὶς πρῶτος μὲν
+              ἀφικνεῖται ἐς τὰς Συρακούσας, ὀλίγον δὲ πρὸ Γυλίππου, καὶ καταλαβὼν αὐτοὺς περὶ
+              ἀπαλλαγῆς τοῦ πολέμου μέλλοντας ἐκκλησιάσειν διεκώλυσέ τε καὶ παρεθάρσυνε, λέγων ὅτι
+              νῆές τε ἄλλαι ἔτι προσπλέουσι καὶ Γύλιππος ὁ Κλεανδρίδου Λακεδαιμονίων ἀποστειλάντων
+              ἄρχων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.21.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-7.21-0-17">7.21</a></p>
+      <p class="occurrence-context">ἐν δὲ τῇ Σικελίᾳ ὑπὸ τοὺς αὐτοὺς χρόνους τούτου τοῦ
+              ἦρος καὶ ὁ Γύλιππος ἧκεν ἐς τὰς Συρακούσας, ἄγων ἀπὸ τῶν πόλεων ὧν ἔπεισε στρατιὰν
+              ὅσην ἑκασταχόθεν πλείστην ἐδύνατο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.25.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-7.25-3-42">7.25</a></p>
+      <p class="occurrence-context">καὶ ἀναλαβόντες αὐτοὺς οἱ Συρακόσιοι ἐπὶ τὰς ναῦς παρέπλεον ἐπ’ οἴκου. φυλάξαντες δ᾽
+              αὐτοὺς οἱ Ἀθηναῖοι εἴκοσι ναυσὶ πρὸς τοῖς Μεγάροις μίαν μὲν ναῦν λαμβάνουσιν αὐτοῖς
+              ἀνδράσι, τὰς δ’ ἄλλας οὐκ ἐδυνήθησαν, ἀλλ’ ἀποφεύγουσιν ἐς τὰς Συρακούσας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.28.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-7.28-2-41">7.28</a></p>
+      <p class="occurrence-context">μάλιστα δ’ αὐτοὺς ἐπίεζεν ὅτι δύο πολέμους ἅμα εἶχον, καὶ ἐς φιλονικίαν καθέστασαν
+              τοιαύτην ἣν πρὶν γενέσθαι ἠπίστησεν ἄν τις ἀκούσας. τὸ γὰρ αὐτοὺς πολιορκουμένους
+              ἐπιτειχισμῷ ὑπὸ Πελοποννησίων μηδ’ ὣς ἀποστῆναι ἐκ Σικελίας, ἀλλ’ ἐκεῖ Συρακούσας τῷ
+              αὐτῷ τρόπῳ ἀντιπολιορκεῖν, πόλιν οὐδὲν ἐλάσσω αὐτήν γε καθ’ αὑτὴν τῆς τῶν Ἀθηναίων,
+              καὶ τὸν παράλογον τοσοῦτον ποιῆσαι τοῖς Ἕλλησι τῆς δυνάμεως καὶ τόλμης, ὅσον κατ᾽
+              ἀρχὰς τοῦ πολέμου οἱ μὲν ἐνιαυτόν, οἱ δὲ δύο, οἱ δὲ τριῶν γε ἐτῶν οὐδεὶς πλείω χρόνον
+              ἐνόμιζον περιοίσειν αὐτούς, εἰ οἱ Πελοποννήσιοι ἐσβάλοιεν ἐς τὴν χώραν, ὥστε ἔτει
+              ἑπτακαιδεκάτῳ μετὰ τὴν πρώτην ἐσβολὴν ἦλθον ἐς Σικελίαν ἤδη τῷ πολέμῳ κατὰ πάντα
+              τετρυχωμένοι, καὶ πόλεμον οὐδὲν ἐλάσσω προσανείλοντο τοῦ πρότερον ὑπάρχοντος ἐκ
+              Πελοποννήσου. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.32.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-7.32-1-47">7.32</a></p>
+      <p class="occurrence-context">πορευομένων δ’ ἤδη τῶν Σικελιωτῶν οἱ Σικελοί, καθάπερ ἐδέοντο οἱ Ἀθηναῖοι, ἐνέδραν
+              τινὰ τριχῇ ποιησάμενοι, ἀφυλάκτοις τε καὶ ἐξαίφνης ἐπιγενόμενοι διέφθειραν ἐς
+              ὀκτακοσίους μάλιστα καὶ τοὺς πρέσβεις πλὴν ἑνὸς τοῦ Κορινθίου πάντας· οὗτος δὲ τοὺς
+              διαφυγόντας ἐς πεντακοσίους καὶ χιλίους ἐκόμισεν ἐς τὰς Συρακούσας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.42.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-7.42-4-14">7.42</a></p>
+      <p class="occurrence-context">ἠπείγετο ἐπιθέσθαι τῇ πείρᾳ, καί οἱ ξυντομωτάτην ἡγεῖτο διαπολέμησιν· ἢ γὰρ
+              κατορθώσας ἕξειν Συρακούσας, ἢ ἀπάξειν τὴν στρατιὰν καὶ οὐ τρίψεσθαι ἄλλως Ἀθηναίους
+              τε τοὺς ξυστρατευομένους καὶ τὴν ξύμπασαν πόλιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.50.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-7.50-0-11">7.50</a></p>
+      <p class="occurrence-context">ὁ δὲ Γύλιππος καὶ ὁ Σικανὸς ἐν τούτῳ παρῆσαν ἐς τὰς
+              Συρακούσας, ὁ μὲν Σικανὸς ἁμαρτὼν τοῦ Ἀκράγαντος (ἐν Γέλᾳ γὰρ ὄντος αὐτοῦ ἔτι ἡ τοῖς
+              Συρακοσίοις στάσις [ἐς ] φιλία ἐξεπεπτώκει)· ὁ δὲ Γύλιππος ἄλλην τε στρατιὰν πολλὴν
+              ἔχων ἦλθεν ἀπὸ τῆς Σικελίας καὶ τοὺς ἐκ τῆς Πελοποννήσου τοῦ ἦρος ἐν ταῖς ὁλκάσιν
+              ὁπλίτας ἀποσταλέντας, ἀφικομένους ἀπὸ τῆς Λιβύης ἐς Σελινοῦντα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.57.html?highlight=%CE%A3%CF%85%CF%81%CE%B1%CE%BA%CE%BF%CF%8D%CF%83%CE%B1%CF%82#tk-7.57-0-22">7.57</a></p>
+      <p class="occurrence-context">τοσοίδε γὰρ ἑκάτεροι ἐπὶ Σικελίαν τε καὶ περὶ Σικελίας,
+              τοῖς μὲν ξυγκτησόμενοι τὴν χώραν ἐλθόντες, τοῖς δὲ ξυνδιασώσοντες, ἐπὶ Συρακούσας
+              ἐπολέμησαν, οὐ κατὰ δίκην τι μᾶλλον οὐδὲ κατὰ ξυγγένειαν μετ’ ἀλλήλων στάντες, ἀλλ’ ὡς
+              ἑκάστοις τῆς ξυντυχίας ἢ κατὰ τὸ ξυμφέρον ἢ ἀνάγκῃ ἔσχεν. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

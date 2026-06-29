@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>τείχισμα</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>τείχισμα</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>wall</li>
+      
+      <li>rampart</li>
+      
+      <li>stockade</li>
+      
+      <li>fortification</li>
+      
+      <li>earthwork</li>
+      
+      <li>the fortification</li>
+      
+      <li>wall-building</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (15)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.100.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-4.100-3-41">4.100</a></p>
+      <p class="occurrence-context">ἡ δὲ πνοὴ ἰοῦσα στεγανῶς ἐς τὸν λέβητα, ἔχοντα ἄνθρακάς τε ἡμμένους καὶ θεῖον καὶ
+              πίσσαν, φλόγα ἐποίει μεγάλην καὶ ἧψε τοῦ τείχους, ὥστε μηδένα ἔτι ἐπ’ αὐτοῦ μεῖναι,
+              ἀλλὰ ἀπολιπόντας ἐς φυγὴν καταστῆναι καὶ τὸ τείχισμα τούτῳ τῷ τρόπῳ ἁλῶναι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.11.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-4.11-2-47">4.11</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν Ἀθηναῖοι ἀμφοτέρωθεν ἔκ τε γῆς καὶ ἐκ θαλάσσης ἠμύνοντο· οἱ δὲ κατ’ ὀλίγας
+              ναῦς διελόμενοι, διότι οὐκ ἦν πλέοσι προσσχεῖν, καὶ ἀναπαύοντες ἐν τῷ μέρει τοὺς
+              ἐπίπλους ἐποιοῦντο, προθυμίᾳ τε πάσῃ χρώμενοι καὶ παρακελευσμῷ, εἴ πως ὠσάμενοι ἕλοιεν
+              τὸ τείχισμα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.116.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-4.116-0-20">4.116</a></p>
+      <p class="occurrence-context"> καὶ ὁ Βρασίδας ὡς ᾔσθετο αὐτοὺς ἀπολείποντάς τε τὰς ἐπάλξεις καὶ τὸ γιγνόμενον ὁρῶν,
+              ἐπιφερόμενος τῷ στρατῷ εὐθὺς τὸ τείχισμα λαμβάνει, καὶ ὅσους ἐγκατέλαβε διέφθειρεν.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.46.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-4.46-1-4">4.46</a></p>
+      <p class="occurrence-context">προσβαλόντες δὲ τὸ μὲν τείχισμα εἷλον, οἱ δὲ ἄνδρες καταπεφευγότες ἁθρόοι πρὸς
+              μετέωρόν τι ξυνέβησαν ὥστε τοὺς μὲν ἐπικούρους παραδοῦναι, περὶ δὲ σφῶν τὰ ὅπλα
+              παραδόντων τὸν Ἀθηναίων δῆμον διαγνῶναι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.8.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-4.8-5-27">4.8</a></p>
+      <p class="occurrence-context">ἡ γὰρ νῆσος ἡ Σφακτηρία καλουμένη τόν τε λιμένα παρατείνουσα καὶ ἐγγὺς ἐπικειμένη
+              ἐχυρὸν ποιεῖ καὶ τοὺς ἔσπλους στενούς, τῇ μὲν δυοῖν νεοῖν διάπλουν κατὰ τὸ τείχισμα
+              τῶν Ἀθηναίων καὶ τὴν Πύλον, τῇ δὲ πρὸς τὴν ἄλλην ἤπειρον ὀκτὼ ἢ ἐννέα· ὑλώδης τε καὶ
+              ἀτριβὴς πᾶσα ὑπ’ ἐρημίας ἦν καὶ μέγεθος περὶ πέντε καὶ δέκα σταδίους μάλιστα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.9.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-4.9-0-28">4.9</a></p>
+      <p class="occurrence-context">Δημοσθένης δὲ ὁρῶν τοὺς Λακεδαιμονίους μέλλοντας
+              προσβάλλειν ναυσί τε ἅμα καὶ πεζῷ παρεσκευάζετο καὶ αὐτός, καὶ τὰς τριήρεις αἳ
+              περιῆσαν αὐτῷ ἀπὸ τῶν καταλειφθεισῶν ἀνασπάσας ὑπὸ τὸ τείχισμα προσεσταύρωσε, καὶ τοὺς
+              ναύτας ἐξ αὐτῶν ὥπλισεν ἀσπίσι [τε] φαύλαις καὶ οἰσυΐναις ταῖς πολλαῖς· οὐ γὰρ ἦν ὅπλα
+              ἐν χωρίῳ ἐρήμῳ πορίσασθαι, ἀλλὰ καὶ ταῦτα ἐκ λῃστρικῆς Μεσσηνίων τριακοντόρου καὶ
+              κέλητος ἔλαβον, οἳ ἔτυχον παραγενόμενοι. ὁπλῖταί τε τῶν Μεσσηνίων τούτων ὡς
+              τεσσαράκοντα ἐγένοντο, οἷς ἐχρῆτο μετὰ τῶν ἄλλων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.80.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-5.80-2-67">5.80</a></p>
+      <p class="occurrence-context">ἔπεμψαν δὲ καὶ παρὰ τοὺς Ἀθηναίους οἱ Ἀργεῖοι πρέσβεις, τὸ ἐξ Ἐπιδαύρου τεῖχος
+              κελεύοντες ἐκλιπεῖν. οἱ δ’ ὁρῶντες ὀλίγοι πρὸς πλείους ὄντες τοὺς ξυμφύλακας, ἔπεμψαν
+              Δημοσθένη τοὺς σφετέρους ἐξάξοντα. ὁ δὲ ἀφικόμενος καὶ ἀγῶνά τινα πρόφασιν γυμνικὸν
+              ἔξω τοῦ φρουρίου ποιήσας, ὡς ἐξῆλθε τὸ ἄλλο φρούριον, ἀπέκλῃσε τὰς πύλας· καὶ ὕστερον
+              Ἐπιδαυρίοις ἀνανεωσάμενοι τὰς σπονδὰς αὐτοὶ οἱ Ἀθηναῖοι ἀπέδοσαν τὸ τείχισμα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.2.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-7.2-2-40">7.2</a></p>
+      <p class="occurrence-context">ὁ δὲ Ἰέτας τότε τι τεῖχος ἐν τῇ παρόδῳ τῶν Σικελῶν ἑλὼν καὶ ξυνταξάμενος ὡς ἐς μάχην
+              ἀφικνεῖται ἐς τὰς Ἐπιπολάς· καὶ ἀναβὰς κατὰ τὸν Εὐρύηλον, ᾗπερ καὶ οἱ Ἀθηναῖοι τὸ
+              πρῶτον, ἐχώρει μετὰ τῶν Συρακοσίων ἐπὶ τὸ τείχισμα τῶν Ἀθηναίων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.4.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-7.4-2-42">7.4</a></p>
+      <p class="occurrence-context">οἱ δ’ Ἀθηναῖοι (ἔτυχον γὰρ ἔξω αὐλιζόμενοι) ὡς ᾔσθοντο, ἀντεπῇσαν· ὁ δὲ γνοὺς κατὰ
+              τάχος ἀπήγαγε τοὺς σφετέρους πάλιν. ἐποικοδομήσαντες δὲ αὐτὸ οἱ Ἀθηναῖοι ὑψηλότερον
+              αὐτοὶ μὲν ταύτῃ ἐφύλασσον, τοὺς δὲ ἄλλους ξυμμάχους κατὰ τὸ ἄλλο τείχισμα ἤδη
+              διέταξαν, ᾗπερ ἔμελλον ἕκαστοι φρουρεῖν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.43.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-7.43-2-28">7.43</a></p>
+      <p class="occurrence-context">καὶ ἐπειδὴ ἐγένοντο πρὸς αὐταῖς κατὰ τὸν Εὐρύηλον, ᾗπερ καὶ ἡ προτέρα στρατιὰ τὸ
+              πρῶτον ἀνέβη, λανθάνουσί τε τοὺς φύλακας τῶν Συρακοσίων, καὶ προσβάντες τὸ τείχισμα ὃ
+              ἦν αὐτόθι τῶν Συρακοσίων αἱροῦσι καὶ ἄνδρας τῶν φυλάκων ἀποκτείνουσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.4.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-8.4-0-40">8.4</a></p>
+      <p class="occurrence-context">παρεσκευάζοντο δὲ καὶ Ἀθηναῖοι, ὥσπερ διενοήθησαν, ἐν
+              τῷ αὐτῷ χειμῶνι τούτῳ τήν τε ναυπηγίαν, ξύλα ξυμπορισάμενοι, καὶ Σούνιον τειχίσαντες,
+              ὅπως αὐτοῖς ἀσφάλεια ταῖς σιταγωγοῖς ναυσὶν εἴη τοῦ περίπλου, καὶ τό τε ἐν τῇ Λακωνικῇ
+              τείχισμα ἐκλιπόντες ὃ ἐνῳκοδόμησαν παραπλέοντες ἐς Σικελίαν, καὶ τἆλλα, εἴ πού τι
+              ἐδόκει ἀχρεῖον ἀναλίσκεσθαι, ξυστελλόμενοι ἐς εὐτέλειαν, μάλιστα δὲ τὰ τῶν ξυμμάχων
+              διασκοποῦντες ὅπως μὴ σφῶν ἀποστήσονται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.92.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-8.92-9-63">8.92</a></p>
+      <p class="occurrence-context">οἱ δὲ ὁπλῖται ὁμόσε τε ἐχώρουν οἱ πλεῖστοι τῷ ἔργῳ καὶ οὐ μετεμέλοντο, καὶ τὸν
+              Θηραμένη ἠρώτων εἰ δοκεῖ αὐτῷ ἐπ’ ἀγαθῷ τὸ τεῖχος οἰκοδομεῖσθαι καὶ εἰ ἄμεινον εἶναι
+              καθαιρεθέν. ὁ δέ, εἴπερ καὶ ἐκείνοις δοκεῖ καθαιρεῖν, καὶ ἑαυτῷ ἔφη ξυνδοκεῖν. καὶ
+              ἐντεῦθεν εὐθὺς ἀναβάντες οἵ τε ὁπλῖται καὶ πολλοὶ τῶν ἐκ τοῦ Πειραιῶς ἀνθρώπων
+              κατέσκαπτον τὸ τείχισμα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.93.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-8.93-0-29">8.93</a></p>
+      <p class="occurrence-context">τῇ δ’ ὑστεραίᾳ οἱ μὲν τετρακόσιοι ἐς τὸ βουλευτήριον
+              ὅμως καὶ τεθορυβημένοι ξυνελέγοντο· οἱ δ’ ἐν τῷ Πειραιεῖ ὁπλῖται τόν τε Ἀλεξικλέα ὃν
+              ξυνέλαβον ἀφέντες καὶ τὸ τείχισμα καθελόντες ἐς τὸ πρὸς τῇ Μουνιχίᾳ Διονυσιακὸν
+              θέατρον ἐλθόντες καὶ θέμενοι τὰ ὅπλα ἐξεκλησίασαν, καὶ δόξαν αὐτοῖς εὐθὺς ἐχώρουν ἐς
+              τὸ ἄστυ καὶ ἔθεντο αὖ ἐν τῷ Ἀνακείῳ τὰ ὅπλα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.94.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-8.94-0-56">8.94</a></p>
+      <p class="occurrence-context"> ἐπειδὴ δὲ ἐπῆλθεν ἡ [ἐν Διονύσου] ἐκκλησία καὶ ὅσον οὐ ξυνειλεγμένοι ἦσαν,
+              ἀγγέλλονται αἱ δύο καὶ τεσσαράκοντα νῆες καὶ ὁ Ἀγησανδρίδας ἀπὸ τῶν Μεγάρων τὴν
+              Σαλαμῖνα παραπλεῖν· καὶ πᾶς τις [τῶν πολλῶν ὁπλιτῶν] αὐτὸ τοῦτο ἐνόμιζεν εἶναι τὸ
+              πάλαι λεγόμενον ὑπὸ Θηραμένους καὶ τῶν μετ’ αὐτοῦ, ὡς ἐς τὸ τείχισμα ἔπλεον αἱ νῆες,
+              καὶ χρησίμως ἐδόκει καταπεπτωκέναι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.95.html?highlight=%CF%84%CE%B5%CE%AF%CF%87%CE%B9%CF%83%CE%BC%CE%B1#tk-8.95-5-23">8.95</a></p>
+      <p class="occurrence-context">καὶ ὅσοι μὲν αὐτῶν πρὸς τὴν πόλιν τῶν Ἐρετριῶν ὡς φιλίαν καταφεύγουσι, χαλεπώτατα
+              ἔπραξαν φονευόμενοι ὑπ’ αὐτῶν· οἳ δὲ ἐς τὸ τείχισμα τὸ ἐν τῇ Ἐρετρίᾳ, ὃ εἶχον αὐτοί,
+              περιγίγνονται καὶ ὅσαι ἐς Χαλκίδα ἀφικνοῦνται τῶν νεῶν. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

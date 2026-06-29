@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ἔστι</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>ἔστι</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>there is</li>
+      
+      <li>there are</li>
+      
+      <li>are</li>
+      
+      <li>it is</li>
+      
+      <li>is</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (33)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.126.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-1.126-5-23">1.126</a></p>
+      <p class="occurrence-context">εἰ δὲ ἐν τῇ Ἀττικῇ ἢ ἄλλοθί που ἡ μεγίστη ἑορτὴ εἴρητο, οὔτε ἐκεῖνος ἔτι κατενόησε τό
+              τε μαντεῖον οὐκ ἐδήλου (ἔστι γὰρ καὶ Ἀθηναίοις Διάσια ἃ καλεῖται Διὸς ἑορτὴ Μειλιχίου
+              μεγίστη ἔξω τῆς πόλεως, ἐν ᾗ πανδημεὶ θύουσι πολλὰ οὐχ ἱερεῖα, ἀλλ’ 〈ἁγνὰ〉
+              θύματα ἐπιχώρια), δοκῶν δὲ ὀρθῶς γιγνώσκειν ἐπεχείρησε τῷ ἔργῳ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.23.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-1.23-2-48">1.23</a></p>
+      <p class="occurrence-context">τά τε πρότερον ἀκοῇ μὲν λεγόμενα, ἔργῳ δὲ σπανιώτερον βεβαιούμενα οὐκ ἄπιστα κατέστη,
+              σεισμῶν τε πέρι, οἳ ἐπὶ πλεῖστον ἅμα μέρος γῆς καὶ ἰσχυρότατοι οἱ αὐτοὶ ἐπέσχον, ἡλίου
+              τε ἐκλείψεις, αἳ πυκνότεραι παρὰ τὰ ἐκ τοῦ πρὶν χρόνου μνημονευόμενα ξυνέβησαν, αὐχμοί
+              τε ἔστι παρ’ οἷς μεγάλοι καὶ ἀπ’ αὐτῶν καὶ λιμοὶ καὶ ἡ οὐχ ἥκιστα βλάψασα καὶ μέρος τι
+              φθείρασα ἡ λοιμώδης νόσος· ταῦτα γὰρ πάντα μετὰ τοῦδε τοῦ πολέμου ἅμα ξυνεπέθετο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.26.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-1.26-4-32">1.26</a></p>
+      <p class="occurrence-context">προσκαθεζόμενοι δὲ τὴν πόλιν προεῖπον Ἐπιδαμνίων τε τὸν βουλόμενον καὶ τοὺς ξένους
+              ἀπαθεῖς ἀπιέναι· εἰ δὲ μή, ὡς πολεμίοις χρήσεσθαι. ὡς δ’ οὐκ ἐπείθοντο, οἱ μὲν
+              Κερκυραῖοι (ἔστι δ’ ἰσθμὸς τὸ χωρίον) ἐπολιόρκουν τὴν πόλιν, </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.46.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-1.46-3-0">1.46</a></p>
+      <p class="occurrence-context">ἔστι δὲ λιμήν, καὶ πόλις ὑπὲρ αὐτοῦ κεῖται ἀπὸ θαλάσσης ἐν τῇ Ἐλαιάτιδι τῆς
+              Θεσπρωτίδος Ἐφύρη. ἐξίησι δὲ παρ’ αὐτὴν Ἀχερουσία λίμνη ἐς θάλασσαν· διὰ δὲ τῆς
+              Θεσπρωτίδος Ἀχέρων ποταμὸς ῥέων ἐσβάλλει ἐς αὐτήν, ἀφ’ οὗ καὶ τὴν ἐπωνυμίαν ἔχει. ῥεῖ
+              δὲ καὶ Θύαμις ποταμός, ὁρίζων τὴν Θεσπρωτίδα καὶ Κεστρίνην, ὧν ἐντὸς ἡ ἄκρα ἀνέχει τὸ
+              Χειμέριον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.50.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-1.50-2-40">1.50</a></p>
+      <p class="occurrence-context">ἐπειδὴ δὲ κατεδίωξαν τοὺς Κερκυραίους οἱ Κορίνθιοι ἐς τὴν γῆν, πρὸς τὰ ναυάγια καὶ
+              τοὺς νεκροὺς τοὺς σφετέρους ἐτράποντο, καὶ τῶν πλείστων ἐκράτησαν ὥστε προσκομίσαι
+              πρὸς τὰ Σύβοτα, οἷ αὐτοῖς ὁ κατὰ γῆν στρατὸς τῶν βαρβάρων προσεβεβοηθήκει· ἔστι δὲ τὰ
+              Σύβοτα τῆς Θεσπρωτίδος λιμὴν ἐρῆμος. τοῦτο δὲ ποιήσαντες αὖθις ἁθροισθέντες ἐπέπλεον
+              τοῖς Κερκυραίοις. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.63.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-1.63-1-16">1.63</a></p>
+      <p class="occurrence-context">οἱ δ’ ἀπὸ τῆς Ὀλύνθου τοῖς Ποτειδεάταις βοηθοί (ἀπέχει δὲ ἑξήκοντα μάλιστα σταδίους
+              καὶ ἔστι καταφανές), ὡς ἡ μάχη ἐγίγνετο καὶ τὰ σημεῖα ἤρθη, βραχὺ μέν τι προῆλθον ὡς
+              βοηθήσοντες, καὶ οἱ Μακεδόνες ἱππῆς ἀντιπαρετάξαντο ὡς κωλύσοντες· ἐπειδὴ δὲ διὰ
+              τάχους ἡ νίκη τῶν Ἀθηναίων ἐγίγνετο καὶ τὰ σημεῖα κατεσπάσθη, πάλιν ἐπανεχώρουν ἐς τὸ
+              τεῖχος καὶ οἱ Μακεδόνες παρὰ τοὺς Ἀθηναίους· ἱππῆς δ’ οὐδετέροις παρεγένοντο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.13.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-2.13-6-50">2.13</a></p>
+      <p class="occurrence-context">τοσοῦτοι γὰρ ἐφύλασσον τὸ πρῶτον ὁπότε οἱ πολέμιοι ἐσβάλοιεν, ἀπό τε τῶν πρεσβυτάτων
+              καὶ τῶν νεωτάτων, καὶ μετοίκων ὅσοι ὁπλῖται ἦσαν. τοῦ τε γὰρ Φαληρικοῦ τείχους στάδιοι
+              ἦσαν πέντε καὶ τριάκοντα πρὸς τὸν κύκλον τοῦ ἄστεως, καὶ αὐτοῦ τοῦ κύκλου τὸ
+              φυλασσόμενον τρεῖς καὶ τεσσαράκοντα (ἔστι δὲ αὐτοῦ ὃ καὶ ἀφύλακτον ἦν, τὸ μεταξὺ τοῦ
+              τε μακροῦ καὶ τοῦ Φαληρικοῦ), τὰ δὲ μακρὰ τείχη πρὸς τὸν Πειραιᾶ τεσσαράκοντα σταδίων,
+              ὧν τὸ ἔξωθεν ἐτηρεῖτο· καὶ τοῦ Πειραιῶς ξὺν Μουνιχίᾳ ἑξήκοντα μὲν σταδίων ὁ ἅπας
+              περίβολος, τὸ δ’ ἐν φυλακῇ ὂν ἥμισυ τούτου. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.56.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-2.56-4-14">2.56</a></p>
+      <p class="occurrence-context">ἀναγαγόμενοι δὲ ἐκ τῆς Ἐπιδαύρου ἔτεμον τήν τε Τροιζηνίδα γῆν καὶ Ἁλιάδα καὶ
+              Ἑρμιονίδα· ἔστι δὲ ταῦτα πάντα ἐπιθαλάσσια τῆς Πελοποννήσου. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.89.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-2.89-6-12">2.89</a></p>
+      <p class="occurrence-context">πολλὰ δὲ καὶ στρατόπεδα ἤδη ἔπεσεν ὑπ’ ἐλασσόνων τῇ ἀπειρίᾳ, ἔστι δὲ ἃ καὶ τῇ
+              ἀτολμίᾳ· ὧν οὐδετέρου ἡμεῖς νῦν μετέχομεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.94.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-2.94-2-33">2.94</a></p>
+      <p class="occurrence-context">οἱ δὲ Πελοποννήσιοι ὡς ᾔσθοντο τὴν βοήθειαν, καταδραμόντες τῆς Σαλαμῖνος τὰ πολλὰ καὶ
+              ἀνθρώπους καὶ λείαν λαβόντες καὶ τὰς τρεῖς ναῦς ἐκ τοῦ Βουδόρου τοῦ φρουρίου κατὰ
+              τάχος ἐπὶ τῆς Νισαίας ἀπέπλεον· ἔστι γὰρ ὅτι καὶ αἱ νῆες αὐτοὺς διὰ χρόνου
+              καθελκυσθεῖσαι καὶ οὐδὲν στέγουσαι ἐφόβουν. ἀφικόμενοι δὲ ἐς τὰ Μέγαρα πάλιν ἐπὶ τῆς
+              Κορίνθου ἀπεχώρησαν πεζῇ· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.96.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-2.96-3-46">2.96</a></p>
+      <p class="occurrence-context">τὰ δὲ πρὸς Τριβαλλούς, καὶ τούτους αὐτονόμους, Τρῆρες ὥριζον καὶ Τιλαταῖοι· οἰκοῦσι
+              δ’ οὗτοι πρὸς βορέαν τοῦ Σκόμβρου ὄρους καὶ παρήκουσι πρὸς ἡλίου δύσιν μέχρι τοῦ
+              Ὀσκίου ποταμοῦ. ῥεῖ δ’ οὗτος ἐκ τοῦ ὄρους ὅθενπερ καὶ ὁ Νέστος καὶ ὁ Ἕβρος· ἔστι δὲ
+              ἐρῆμον τὸ ὄρος καὶ μέγα, ἐχόμενον τῆς Ῥοδόπης. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.13.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-3.13-5-0">3.13</a></p>
+      <p class="occurrence-context">ἔστι δὲ τῶν χρημάτων ἀπὸ τῶν ξυμμάχων ἡ πρόσοδος, καὶ ἔτι μείζων ἔσται, εἰ ἡμᾶς
+              καταστρέψονται· οὔτε γὰρ ἀποστήσεται ἄλλος τά τε ἡμέτερα προσγενήσεται, πάθοιμέν τ’ ἂν
+              δεινότερα ἢ οἱ πρὶν δουλεύοντες. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.45.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-3.45-2-11">3.45</a></p>
+      <p class="occurrence-context">πεφύκασί τε ἅπαντες καὶ ἰδίᾳ καὶ δημοσίᾳ ἁμαρτάνειν, καὶ οὐκ ἔστι νόμος ὅστις
+              ἀπείρξει τούτου, ἐπεὶ διεξεληλύθασί γε διὰ πασῶν τῶν ζημιῶν οἱ ἄνθρωποι προστιθέντες,
+              εἴ πως ἧσσον ἀδικοῖντο ὑπὸ τῶν κακούργων. καὶ εἰκὸς τὸ πάλαι τῶν μεγίστων ἀδικημάτων
+              μαλακωτέρας κεῖσθαι αὐτάς, παραβαινομένων δὲ τῷ χρόνῳ ἐς τὸν θάνατον αἱ πολλαὶ
+              ἀνήκουσιν· καὶ τοῦτο ὅμως παραβαίνεται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.104.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.104-3-52">4.104</a></p>
+      <p class="occurrence-context">οἱ δὲ ἐναντίοι τοῖς προδιδοῦσι, κρατοῦντες τῷ πλήθει ὥστε μὴ αὐτίκα τὰς πύλας
+              ἀνοίγεσθαι, πέμπουσι μετὰ Εὐκλέους τοῦ στρατηγοῦ, ὃς ἐκ τῶν Ἀθηνῶν παρῆν αὐτοῖς φύλαξ
+              τοῦ χωρίου, ἐπὶ τὸν ἕτερον στρατηγὸν τῶν ἐπὶ Θρᾴκης, Θουκυδίδην τὸν Ὀλόρου, ὃς τάδε
+              ξυνέγραψεν, ὄντα περὶ Θάσον (ἔστι δὲ ἡ νῆσος Παρίων ἀποικία, ἀπέχουσα τῆς Ἀμφιπόλεως
+              ἡμίσεος ἡμέρας μάλιστα πλοῦν), κελεύοντες σφίσι βοηθεῖν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.109.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.109-1-0">4.109</a></p>
+      <p class="occurrence-context">ἔστι δὲ ἀπὸ τοῦ βασιλέως διορύγματος ἔσω προύχουσα, καὶ ὁ Ἄθως αὐτῆς ὄρος ὑψηλὸν
+              τελευτᾷ ἐς τὸ Αἰγαῖον πέλαγος. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.116.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.116-1-23">4.116</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν Ἀθηναῖοι τοῖς τε πλοίοις καὶ ταῖς ναυσὶ τούτῳ τῷ τρόπῳ ἐκλιπόντες τὸ
+              χωρίον ἐς Παλλήνην διεκομίσθησαν· ὁ δὲ Βρασίδας (ἔστι γὰρ ἐν τῇ Ληκύθῳ Ἀθηνᾶς ἱερόν,
+              καὶ ἔτυχε κηρύξας, ὅτε ἔμελλε προσβαλεῖν,τῷ ἐπιβάντι πρώτῳ τοῦ τείχους τριάκοντα μνᾶς
+              ἀργυρίου δώσειν) νομίσας ἄλλῳ τινὶ τρόπῳ ἢ ἀνθρωπείῳ τὴν ἅλωσιν γενέσθαι, τάς τε
+              τριάκοντα μνᾶς τῇ θεῷ ἀπέδωκεν ἐς τὸ ἱερὸν καὶ τὴν Λήκυθον καθελὼν καὶ ἀνασκευάσας
+              τέμενος ἀνῆκεν ἅπαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.123.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.123-0-31">4.123</a></p>
+      <p class="occurrence-context">ἐν τούτῳ δὲ Μένδη ἀφίσταται αὐτῶν, πόλις ἐν τῇ Παλλήνῃ,
+              Ἐρετριῶν ἀποικία. καὶ αὐτοὺς ἐδέξατο ὁ Βρασίδας, οὐ νομίζων ἀδικεῖν, ὅτι ἐν τῇ
+              ἐκεχειρίᾳ φανερῶς προσεχώρησαν· ἔστι γὰρ ἃ καὶ αὐτὸς ἐνεκάλει τοῖς Ἀθηναίοις
+              παραβαίνειν τὰς σπονδάς. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.24.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.24-4-0">4.24</a></p>
+      <p class="occurrence-context">ἔστι δὲ ὁ πορθμὸς ἡ μεταξὺ Ῥηγίου θάλασσα καὶ Μεσσήνης, ᾗπερ βραχύτατον Σικελία τῆς
+              ἠπείρου ἀπέχει· καὶ ἔστιν ἡ Χάρυβδις κληθεῖσα τοῦτο, ᾗ Ὀδυσσεὺς λέγεται διαπλεῦσαι.
+              διὰ στενότητα δὲ καὶ ἐκ μεγάλων πελαγῶν, τοῦ τε Τυρσηνικοῦ καὶ τοῦ Σικελικοῦ,
+              ἐσπίπτουσα ἡ θάλασσα ἐς αὐτὸ καὶ ῥοώδης οὖσα εἰκότως χαλεπὴ ἐνομίσθη. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.32.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.32-2-10">4.32</a></p>
+      <p class="occurrence-context">Δημοσθένους δὲ τάξαντος διέστησαν κατὰ διακοσίους τε καὶ πλείους, ἔστι δ’ ᾗ ἐλάσσους,
+              τῶν χωρίων τὰ μετεωρότατα λαβόντες, ὅπως ὅτι πλείστη ἀπορία ᾖ τοῖς πολεμίοις
+              πανταχόθεν κεκυκλωμένοις καὶ μὴ ἔχωσι πρὸς ὅτι ἀντιτάξωνται, ἀλλ’ ἀμφίβολοι γίγνωνται
+              τῷ πλήθει, εἰ μὲν τοῖς πρόσθεν ἐπίοιεν, ὑπὸ τῶν κατόπιν βαλλόμενοι, εἰ δὲ τοῖς
+              πλαγίοις, ὑπὸ τῶν ἑκατέρωθεν παρατεταγμένων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.41.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.41-1-17">4.41</a></p>
+      <p class="occurrence-context">τῆς δὲ Πύλου φυλακὴν κατεστήσαντο, καὶ οἱ ἐκ τῆς Ναυπάκτου Μεσσήνιοι ὡς ἐς πατρίδα
+              ταύτην (ἔστι γὰρ ἡ Πύλος τῆς Μεσσηνίδος ποτὲ οὔσης γῆς) πέμψαντες σφῶν αὐτῶν τοὺς
+              ἐπιτηδειοτάτους ἐλῄζοντό τε τὴν Λακωνικὴν καὶ πλεῖστα ἔβλαπτον ὁμόφωνοι ὄντες. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.70.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.70-0-56">4.70</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ ὁ Τέλλιδος Λακεδαιμόνιος κατὰ τοῦτον τὸν
+              χρόνον ἐτύγχανε περὶ Σικυῶνα καὶ Κόρινθον ὤν, ἐπὶ Θρᾴκης στρατείαν παρασκευαζόμενος.
+              καὶ ὡς ᾔσθετο τῶν τειχῶν τὴν ἅλωσιν, δείσας περί τε τοῖς ἐν τῇ Νισαίᾳ Πελοποννησίοις
+              καὶ μὴ τὰ Μέγαρα ληφθῇ, πέμπει ἔς τε τοὺς Βοιωτοὺς κελεύων κατὰ τάχος στρατιᾷ
+              ἀπαντῆσαι ἐπὶ Τριποδίσκον (ἔστι δὲ κώμη τῆς Μεγαρίδος ὄνομα τοῦτο ἔχουσα ὑπὸ τῷ ὄρει
+              τῇ Γερανείᾳ), καὶ αὐτὸς ἔχων ἦλθεν ἑπτακοσίους μὲν καὶ δισχιλίους Κορινθίων ὁπλίτας,
+              Φλειασίων δὲ τετρακοσίους, Σικυωνίων δὲ ἑξακοσίους, καὶ τοὺς μεθ’ αὑτοῦ ὅσοι ἤδη
+              ξυνειλεγμένοι ἦσαν, οἰόμενος τὴν Νίσαιαν ἔτι καταλήψεσθαι ἀνάλωτον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.76.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-4.76-2-55">4.76</a></p>
+      <p class="occurrence-context">Σίφας μὲν ἔμελλόν τινες προδώσειν (αἱ δὲ Σῖφαί εἰσι τῆς Θεσπικῆς γῆς ἐν τῷ Κρισαίῳ
+              κόλπῳ ἐπιθαλασσίδιοι)· Χαιρώνειαν δέ, ἣ ἐς Ὀρχομενὸν τὸν Μινύειον πρότερον καλούμενον,
+              νῦν δὲ Βοιώτιον, ξυντελεῖ, ἄλλοι ἐξ Ὀρχομενοῦ ἐνεδίδοσαν, καὶ οἱ Ὀρχομενίων φυγάδες
+              ξυνέπρασσον τὰ μάλιστα καὶ ἄνδρας ἐμισθοῦντο ἐκ Πελοποννήσου (ἔστι δὲ ἡ Χαιρώνεια
+              ἔσχατον τῆς Βοιωτίας πρὸς τῇ Φανοτίδι τῆς Φωκίδος), καὶ Φωκέων μετεῖχόν τινες. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.6.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-5.6-2-10">5.6</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ πυνθανόμενος ταῦτα ἀντεκάθητο καὶ αὐτὸς ἐπὶ τῷ Κερδυλίῳ· ἔστι δὲ τὸ
+              χωρίον τοῦτο Ἀργιλίων ἐπὶ μετεώρου πέραν τοῦ ποταμοῦ, οὐ πολὺ ἀπέχον τῆς Ἀμφιπόλεως,
+              καὶ κατεφαίνετο πάντα αὐτόθεν, ὥστε οὐκ ἂν ἔλαθεν αὐτὸν ὁρμώμενος ὁ Κλέων τῷ στρατῷ· 
+              ὅπερ προσεδέχετο ποιήσειν αὐτόν, ἐπὶ τὴν Ἀμφίπολιν, ὑπεριδόντα σφῶν τὸ πλῆθος, τῇ
+              παρούσῃ στρατιᾷ ἀναβήσεσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.76.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-5.76-2-69">5.76</a></p>
+      <p class="occurrence-context">καὶ ἀφικνεῖται πρόξενος ὢν Ἀργείων Λίχας ὁ Ἀρκεσιλάου παρὰ τῶν Λακεδαιμονίων δύο λόγω
+              φέρων ἐς τὸ Ἄργος, τὸν μὲν καθ’ ὅτι εἰ βούλονται πολεμεῖν, τὸν δ’ ὡς εἰ εἰρήνην ἄγειν.
+              καὶ γενομένης πολλῆς ἀντιλογίας (ἔτυχε γὰρ καὶ ὁ Ἀλκιβιάδης παρών) οἱ ἄνδρες οἱ τοῖς
+              Λακεδαιμονίοις πράσσοντες, ἤδη καὶ ἐκ τοῦ φανεροῦ τολμῶντες, ἔπεισαν τοὺς Ἀργείους
+              προσδέξασθαι τὸν ξυμβατήριον λόγον. ἔστι δὲ ὅδε. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.91.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-5.91-0-29">5.91</a></p>
+      <p class="occurrence-context"> ἡμεῖς δὲ τῆς ἡμετέρας ἀρχῆς, ἢν καὶ παυθῇ, οὐκ ἀθυμοῦμεν τὴν τελευτήν· οὐ γὰρ οἱ
+                ἄρχοντες ἄλλων, ὥσπερ καὶ Λακεδαιμόνιοι, οὗτοι δεινοὶ τοῖς νικηθεῖσιν (ἔστι δὲ οὐ
+                πρὸς Λακεδαιμονίους ἡμῖν ὁ ἀγών), ἀλλ’ ἢν οἱ ὑπήκοοί που τῶν ἀρξάντων αὐτοὶ
+                ἐπιθέμενοι κρατήσωσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.34.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-6.34-4-25">6.34</a></p>
+      <p class="occurrence-context">εἰ δ’ αὖ τῷ ταχυναυτοῦντι ἁθροωτέρῳ κουφίσαντες προσβάλοιεν, εἰ μὲν κώπαις χρήσαιντο,
+              ἐπιθοίμεθ’ ἂν κεκμηκόσιν, εἰ δὲ μὴ δοκοίη, ἔστι καὶ ὑποχωρῆσαι ἡμῖν ἐς Τάραντα· οἱ δὲ
+              μετ’ ὀλίγων ἐφοδίων ὡς ἐπὶ ναυμαχίᾳ περαιωθέντες ἀποροῖεν ἂν κατὰ χωρία ἐρῆμα, καὶ ἢ
+              μένοντες πολιορκοῖντο ἂν ἢ πειρώμενοι παραπλεῖν τήν τε ἄλλην παρασκευὴν ἀπολείποιεν ἂν
+              καὶ τὰ τῶν πόλεων οὐκ ἂν βέβαια ἔχοντες, εἰ ὑποδέξοιντο, ἀθυμοῖεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.46.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-6.46-0-22">6.46</a></p>
+      <p class="occurrence-context">αἱ δ’ ἐκ τῆς Ἐγέστης τρεῖς νῆες αἱ πρόπλοι
+              παραγίγνονται τοῖς Ἀθηναίοις ἐς τὸ Ῥήγιον, ἀγγέλλουσαι ὅτι τἆλλα μὲν οὐκ ἔστι χρήματα
+              ἃ ὑπέσχοντο, τριάκοντα δὲ τάλαντα μόνα φαίνεται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.97.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-6.97-0-47">6.97</a></p>
+      <p class="occurrence-context">οἱ δὲ Ἀθηναῖοι ταύτης τῆς νυκτὸς τῇ ἐπιγιγνομένῃ ἡμέρᾳ ἐξητάζοντο καὶ ἔλαθον αὐτοὺς
+              παντὶ ἤδη τῷ στρατεύματι ἐκ τῆς Κατάνης σχόντες κατὰ τὸν Λέοντα καλούμενον, ὃς ἀπέχει
+              τῶν Ἐπιπολῶν ἓξ ἢ ἑπτὰ σταδίους, καὶ τοὺς πεζοὺς ἀποβιβάσαντες, ταῖς τε ναυσὶν ἐς τὴν
+              Θάψον καθορμισάμενοι· ἔστι δὲ χερσόνησος μὲν ἐν στενῷ ἰσθμῷ προύχουσα ἐς τὸ πέλαγος,
+              τῆς δὲ Συρακοσίων πόλεως οὔτε πλοῦν οὔτε ὁδὸν πολλὴν ἀπέχει. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.4.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-7.4-3-8">7.4</a></p>
+      <p class="occurrence-context">τῷ δὲ Νικίᾳ ἐδόκει τὸ Πλημμύριον καλούμενον τειχίσαι· 
+              ἔστι δὲ ἄκρα ἀντιπέρας τῆς πόλεως, ἥπερ προύχουσα τοῦ μεγάλου λιμένος τὸ στόμα στενὸν
+              ποιεῖ, καὶ εἰ τειχισθείη, ῥᾴων αὐτῷ ἐφαίνετο ἡ ἐσκομιδὴ τῶν ἐπιτηδείων ἔσεσθαι· δι’ 
+              ἐλάσσονος γὰρ πρὸς τῷ λιμένι τῷ τῶν Συρακοσίων ἐφορμήσειν σφᾶς, καὶ οὐχ ὥσπερ νῦν ἐκ
+              μυχοῦ τοῦ λιμένος τὰς ἐπαναγωγὰς ποιήσεσθαι, ἤν τι ναυτικῷ κινῶνται. προσεῖχέ τε ἤδη
+              μᾶλλον τῷ κατὰ θάλασσαν πολέμῳ, ὁρῶν τὰ ἐκ τῆς γῆς σφίσιν ἤδη, ἐπειδὴ Γύλιππος ἧκεν,
+              ἀνελπιστότερα ὄντα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.61.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-7.61-0-37">7.61</a></p>
+      <p class="occurrence-context">‘ἄνδρες στρατιῶται Ἀθηναίων τε καὶ τῶν ἄλλων ξυμμάχων,
+              ὁ μὲν ἀγὼν ὁ μέλλων ὁμοίως κοινὸς ἅπασιν ἔσται περί τε σωτηρίας καὶ πατρίδος ἑκάστοις
+              οὐχ ἧσσον ἢ τοῖς πολεμίοις· ἢν γὰρ κρατήσωμεν νῦν ταῖς ναυσίν, ἔστι τῳ τὴν ὑπάρχουσάν
+              που οἰκείαν πόλιν ἐπιδεῖν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.10.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-8.10-2-16">8.10</a></p>
+      <p class="occurrence-context">ἀλλ’ ὕστερον ἄλλας προσπληρώσαντες ἐς ἑπτὰ καὶ τριάκοντα παραπλέοντας αὐτοὺς
+              καταδιώκουσιν ἐς Σπείραιον τῆς Κορινθίας· ἔστι δὲ λιμὴν ἐρῆμος καὶ ἔσχατος πρὸς τὰ
+              μεθόρια τῆς Ἐπιδαυρίας. καὶ μίαν μὲν ναῦν ἀπολλύασι μετέωρον οἱ Πελοποννήσιοι, τὰς δὲ
+              ἄλλας ξυναγαγόντες ὁρμίζουσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.35.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-8.35-1-31">8.35</a></p>
+      <p class="occurrence-context">καὶ αὐτοὺς οἱ ἐν τῇ Μιλήτῳ, ὡς ᾔσθοντο, ἐκέλευον ταῖς μὲν ἡμισείαις τῶν νεῶν Κνίδον
+              φυλάσσειν, ταῖς δὲ περὶ Τριόπιον οὔσαις τὰς ἀπ’ Αἰγύπτου ὁλκάδας προσβαλλούσας
+              ξυλλαμβάνειν· ἔστι δὲ τὸ Τριόπιον ἄκρα τῆς Κνιδίας προύχουσα, Ἀπόλλωνος ἱερόν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.67.html?highlight=%E1%BC%94%CF%83%CF%84%CE%B9#tk-8.67-1-13">8.67</a></p>
+      <p class="occurrence-context">ἔπειτα ἐπειδὴ ἡ ἡμέρα ἐφῆκε, ξυνέκλῃσαν τὴν ἐκκλησίαν ἐς τὸν Κολωνόν (ἔστι δὲ ἱερὸν
+              Ποσειδῶνος ἔξω πόλεως ἀπέχον σταδίους μάλιστα δέκα), καὶ ἐσήνεγκαν οἱ ξυγγραφῆς ἄλλο
+              μὲν οὐδέν, αὐτὸ δὲ τοῦτο, ἐξεῖναι μὲν Ἀθηναίων ἀνατεὶ εἰπεῖν γνώμην ἣν ἄν τις
+              βούληται· ἢν δέ τις τὸν εἰπόντα ἢ γράψηται παρανόμων ἢ ἄλλῳ τῳ τρόπῳ βλάψῃ, μεγάλας
+              ζημίας ἐπέθεσαν. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

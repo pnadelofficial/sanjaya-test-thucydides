@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Πλαταιῶν</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>Πλαταιῶν</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>of the Plataeans</li>
+      
+      <li>Plataean</li>
+      
+      <li>of Plataea</li>
+      
+      <li>of Plataeans</li>
+      
+      <li>from Plataea</li>
+      
+      <li>Plataeans</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (21)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.2.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.2-1-6">2.2</a></p>
+      <p class="occurrence-context">ἐπηγάγοντο δὲ καὶ ἀνέῳξαν τὰς πύλας Πλαταιῶν ἄνδρες, Ναυκλείδης τε καὶ οἱ μετ’ αὐτοῦ,
+              βουλόμενοι ἰδίας ἕνεκα δυνάμεως ἄνδρας τε τῶν πολιτῶν τοὺς σφίσιν ὑπεναντίους
+              διαφθεῖραι καὶ τὴν πόλιν Θηβαίοις προσποιῆσαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.3.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.3-1-19">2.3</a></p>
+      <p class="occurrence-context">πράσσοντες δέ πως ταῦτα κατενόησαν οὐ πολλοὺς τοὺς Θηβαίους ὄντας καὶ ἐνόμισαν
+              ἐπιθέμενοι ῥᾳδίως κρατήσειν· τῷ γὰρ πλήθει τῶν Πλαταιῶν οὐ βουλομένῳ ἦν τῶν Ἀθηναίων
+              ἀφίστασθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.4.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.4-2-2">2.4</a></p>
+      <p class="occurrence-context">τῶν δὲ Πλαταιῶν τις τὰς πύλας ᾗ ἐσῆλθον καὶ αἵπερ ἦσαν μόναι ἀνεῳγμέναι ἔκλῃσε
+              στυρακίῳ ἀκοντίου ἀντὶ βαλάνου χρησάμενος ἐς τὸν μοχλόν, ὥστε μηδὲ ταύτῃ ἔξοδον ἔτι
+              εἶναι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.6.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.6-1-9">2.6</a></p>
+      <p class="occurrence-context">τοῖς δ’ Ἀθηναίοις ἠγγέλθη εὐθὺς τὰ περὶ τῶν Πλαταιῶν γεγενημένα, καὶ Βοιωτῶν τε
+              παραχρῆμα ξυνέλαβον ὅσοι ἦσαν ἐν τῇ Ἀττικῇ καὶ ἐς τὴν Πλάταιαν ἔπεμψαν κήρυκα,
+              κελεύοντες εἰπεῖν μηδὲν νεώτερον ποιεῖν περὶ τῶν ἀνδρῶν οὓς ἔχουσι Θηβαίων, πρὶν ἄν τι
+              καὶ αὐτοὶ βουλεύσωσι περὶ αὐτῶν· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.71.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.71-1-21">2.71</a></p>
+      <p class="occurrence-context">‘Ἀρχίδαμε καὶ Λακεδαιμόνιοι, οὐ δίκαια ποιεῖτε οὐδ’ ἄξια οὔτε ὑμῶν οὔτε πατέρων ὧν
+              ἐστέ, ἐς γῆν τὴν Πλαταιῶν στρατεύοντες. Παυσανίας γὰρ ὁ Κλεομβρότου Λακεδαιμόνιος
+              ἐλευθερώσας τὴν Ἑλλάδα ἀπὸ τῶν Μήδων μετὰ Ἑλλήνων τῶν ἐθελησάντων ξυνάρασθαι τὸν
+              κίνδυνον τῆς μάχης ἣ παρ’ ἡμῖν ἐγένετο, θύσας ἐν τῇ Πλαταιῶν ἀγορᾷ ἱερὰ Διὶ ἐλευθερίῳ
+              καὶ ξυγκαλέσας πάντας τοὺς ξυμμάχους ἀπεδίδου Πλαταιεῦσι γῆν καὶ πόλιν τὴν σφετέραν
+              ἔχοντας αὐτονόμους οἰκεῖν, στρατεῦσαί τε μηδένα ποτὲ ἀδίκως ἐπ’ αὐτοὺς μηδ’ ἐπὶ
+              δουλείᾳ· εἰ δὲ μή, ἀμύνειν τοὺς παρόντας ξυμμάχους κατὰ δύναμιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.71.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.71-1-53">2.71</a></p>
+      <p class="occurrence-context">‘Ἀρχίδαμε καὶ Λακεδαιμόνιοι, οὐ δίκαια ποιεῖτε οὐδ’ ἄξια οὔτε ὑμῶν οὔτε πατέρων ὧν
+              ἐστέ, ἐς γῆν τὴν Πλαταιῶν στρατεύοντες. Παυσανίας γὰρ ὁ Κλεομβρότου Λακεδαιμόνιος
+              ἐλευθερώσας τὴν Ἑλλάδα ἀπὸ τῶν Μήδων μετὰ Ἑλλήνων τῶν ἐθελησάντων ξυνάρασθαι τὸν
+              κίνδυνον τῆς μάχης ἣ παρ’ ἡμῖν ἐγένετο, θύσας ἐν τῇ Πλαταιῶν ἀγορᾷ ἱερὰ Διὶ ἐλευθερίῳ
+              καὶ ξυγκαλέσας πάντας τοὺς ξυμμάχους ἀπεδίδου Πλαταιεῦσι γῆν καὶ πόλιν τὴν σφετέραν
+              ἔχοντας αὐτονόμους οἰκεῖν, στρατεῦσαί τε μηδένα ποτὲ ἀδίκως ἐπ’ αὐτοὺς μηδ’ ἐπὶ
+              δουλείᾳ· εἰ δὲ μή, ἀμύνειν τοὺς παρόντας ξυμμάχους κατὰ δύναμιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.72.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.72-0-3">2.72</a></p>
+      <p class="occurrence-context">τοσαῦτα εἰπόντων τῶν Πλαταιῶν Ἀρχίδαμος ὑπολαβὼν εἶπεν· 
+              ‘δίκαια λέγετε, ὦ ἄνδρες Πλαταιῆς, ἢν ποιῆτε ὁμοῖα τοῖς λόγοις. καθάπερ γὰρ Παυσανίας
+              ὑμῖν παρέδωκεν, αὐτοί τε αὐτονομεῖσθε καὶ τοὺς ἄλλους ξυνελευθεροῦτε, ὅσοι μετασχόντες
+              τῶν τότε κινδύνων ὑμῖν τε ξυνώμοσαν καὶ εἰσὶ νῦν ὑπ’ Ἀθηναίοις, παρασκευή τε τοσήδε
+              καὶ πόλεμος γεγένηται αὐτῶν ἕνεκα καὶ τῶν ἄλλων ἐλευθερώσεως. ἧς μάλιστα μὲν
+              μετασχόντες καὶ αὐτοὶ ἐμμείνατε τοῖς ὅρκοις· εἰ δὲ μή, ἅπερ καὶ πρότερον ἤδη
+              προυκαλεσάμεθα, ἡσυχίαν ἄγετε νεμόμενοι τὰ ὑμέτερα αὐτῶν, καὶ ἔστε μηδὲ μεθ’ ἑτέρων,
+              δέχεσθε δὲ ἀμφοτέρους φίλους, ἐπὶ πολέμῳ δὲ μηδετέρους. καὶ τάδε ἡμῖν ἀρκέσει.’ </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.72.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.72-1-7">2.72</a></p>
+      <p class="occurrence-context">ὁ μὲν Ἀρχίδαμος τοσαῦτα εἶπεν· οἱ δὲ Πλαταιῶν πρέσβεις ἀκούσαντες ταῦτα ἐσῆλθον ἐς
+              τὴν πόλιν, καὶ τῷ πλήθει τὰ ῥηθέντα κοινώσαντες ἀπεκρίναντο αὐτῷ ὅτι ἀδύνατα σφίσιν
+              εἴη ποιεῖν ἃ προκαλεῖται ἄνευ Ἀθηναίων (παῖδες γὰρ σφῶν καὶ γυναῖκες παρ’ ἐκείνοις
+              εἶεν), δεδιέναι δὲ καὶ περὶ τῇ πάσῃ πόλει μὴ ἐκείνων ἀποχωρησάντων Ἀθηναῖοι ἐλθόντες
+              σφίσιν οὐκ ἐπιτρέπωσιν, ἢ Θηβαῖοι, ὡς ἔνορκοι ὄντες κατὰ τὸ ἀμφοτέρους δέχεσθαι, αὖθις
+              σφῶν τὴν πόλιν πειράσωσι καταλαβεῖν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.78.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.78-3-26">2.78</a></p>
+      <p class="occurrence-context">τοσοῦτοι ἦσαν οἱ ξύμπαντες ὅτε ἐς τὴν πολιορκίαν καθίσταντο, καὶ ἄλλος οὐδεὶς ἦν ἐν
+              τῷ τείχει οὔτε δοῦλος οὔτ’ ἐλεύθερος. τοιαύτη μὲν ἡ Πλαταιῶν πολιορκία κατεσκευάσθη.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.79.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-2.79-0-9">2.79</a></p>
+      <p class="occurrence-context">τοῦ δ’ αὐτοῦ θέρους καὶ ἅμα τῇ τῶν Πλαταιῶν ἐπιστρατείᾳ
+              Ἀθηναῖοι δισχιλίοις ὁπλίταις ἑαυτῶν καὶ ἱππεῦσι διακοσίοις ἐπεστράτευσαν ἐπὶ Χαλκιδέας
+              τοὺς ἐπὶ Θρᾴκης καὶ Βοττιαίους ἀκμάζοντος τοῦ σίτου· ἐστρατήγει δὲ Ξενοφῶν ὁ Εὐριπίδου
+              τρίτος αὐτός. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.21.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.21-0-18">3.21</a></p>
+      <p class="occurrence-context"> τὸ δὲ τεῖχος ἦν τῶν Πελοποννησίων τοιόνδε τῇ οἰκοδομήσει. εἶχε μὲν δύο τοὺς
+              περιβόλους, πρός τε Πλαταιῶν καὶ εἴ τις ἔξωθεν ἀπ’ Ἀθηνῶν ἐπίοι, διεῖχον δὲ οἱ
+              περίβολοι ἑκκαίδεκα πόδας μάλιστα ἀπ’ ἀλλήλων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.22.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.22-3-16">3.22</a></p>
+      <p class="occurrence-context">ὡς δὲ ἄνω πλείους ἐγένοντο, ᾔσθοντο οἱ ἐκ τῶν πύργων φύλακες· κατέβαλε γάρ τις τῶν
+              Πλαταιῶν ἀντιλαμβανόμενος ἀπὸ τῶν ἐπάλξεων κεραμίδα, ἣ πεσοῦσα δοῦπον ἐποίησεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.22.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.22-4-32">3.22</a></p>
+      <p class="occurrence-context">καὶ αὐτίκα βοὴ ἦν, τὸ δὲ στρατόπεδον ἐπὶ τὸ τεῖχος ὥρμησεν· οὐ γὰρ ᾔδει ὅτι ἦν τὸ
+              δεινὸν σκοτεινῆς νυκτὸς καὶ χειμῶνος ὄντος, καὶ ἅμα οἱ ἐν τῇ πόλει τῶν Πλαταιῶν
+              ὑπολελειμμένοι ἐξελθόντες προσέβαλον τῷ τείχει τῶν Πελοποννησίων ἐκ τοὔμπαλιν ἢ οἱ
+              ἄνδρες αὐτῶν ὑπερέβαινον, ὅπως ἥκιστα πρὸς αὐτοὺς τὸν νοῦν ἔχοιεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.23.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.23-0-5">3.23</a></p>
+      <p class="occurrence-context"> οἱ δ’ ὑπερβαίνοντες τῶν Πλαταιῶν ἐν τούτῳ, ὡς οἱ πρῶτοι αὐτῶν ἀνεβεβήκεσαν καὶ τοῦ
+              πύργου ἑκατέρου τοὺς φύλακας διαφθείραντες ἐκεκρατήκεσαν, τάς τε διόδους τῶν πύργων
+              ἐνστάντες αὐτοὶ ἐφύλασσον μηδένα δι’  αὐτῶν ἐπιβοηθεῖν, καὶ κλίμακας προσθέντες ἀπὸ τοῦ
+              τείχους τοῖς πύργοις καὶ ἐπαναβιβάσαντες ἄνδρας πλείους, οἱ μὲν ἀπὸ τῶν πύργων τοὺς
+              ἐπιβοηθοῦντας καὶ κάτωθεν καὶ ἄνωθεν εἶργον βάλλοντες, οἱ δ’ ἐν τούτῳ οἱ πλείους
+              πολλὰς προσθέντες κλίμακας ἅμα καὶ τὰς ἐπάλξεις ἀπώσαντες διὰ τοῦ μεταπυργίου
+              ὑπερέβαινον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.23.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.23-3-41">3.23</a></p>
+      <p class="occurrence-context">οἱ μὲν οὖν Πλαταιῆς ἐκείνους ἑώρων μᾶλλον ἐκ τοῦ σκότους ἑστῶτες ἐπὶ τοῦ χείλους τῆς
+              τάφρου, καὶ ἐτόξευόν τε καὶ ἐσηκόντιζον ἐς τὰ γυμνά, αὐτοὶ δὲ ἐν τῷ ἀφανεῖ ὄντες ἧσσον
+              διὰ τὰς λαμπάδας καθεωρῶντο, ὥστε φθάνουσι τῶν Πλαταιῶν καὶ οἱ ὕστατοι διαβάντες τὴν
+              τάφρον, χαλεπῶς δὲ καὶ βιαίως· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.24.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.24-2-54">3.24</a></p>
+      <p class="occurrence-context">οἱ μὲν οὖν Πελοποννήσιοι κατὰ χώραν ἐγένοντο τῆς βοηθείας παυσάμενοι· οἱ δ’ ἐκ τῆς
+              πόλεως Πλαταιῆς τῶν μὲν γεγενημένων εἰδότες οὐδέν, τῶν δὲ ἀποτραπομένων σφίσιν
+              ἀπαγγειλάντων ὡς οὐδεὶς περίεστι, κήρυκα ἐκπέμψαντες, ἐπεὶ ἡμέρα ἐγένετο, ἐσπένδοντο
+              ἀναίρεσιν τοῖς νεκροῖς, μαθόντες δὲ τὸ ἀληθὲς ἐπαύσαντο. οἱ μὲν δὴ τῶν Πλαταιῶν ἄνδρες
+              οὕτως ὑπερβάντες ἐσώθησαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.36.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.36-0-24">3.36</a></p>
+      <p class="occurrence-context"> ἀφικομένων δὲ τῶν ἀνδρῶν καὶ τοῦ Σαλαίθου οἱ Ἀθηναῖοι τὸν μὲν Σάλαιθον εὐθὺς
+              ἀπέκτειναν, ἔστιν ἃ παρεχόμενον τά τ’ ἄλλα καὶ ἀπὸ Πλαταιῶν (ἔτι γὰρ ἐπολιορκοῦντο)
+              ἀπάξειν Πελοποννησίους· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.68.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.68-1-2">3.68</a></p>
+      <p class="occurrence-context">διέφθειραν δὲ Πλαταιῶν μὲν αὐτῶν οὐκ ἐλάσσους διακοσίων, Ἀθηναίων δὲ πέντε καὶ
+              εἴκοσιν, οἳ ξυνεπολιορκοῦντο· γυναῖκας δὲ ἠνδραπόδισαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.68.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.68-2-19">3.68</a></p>
+      <p class="occurrence-context">τὴν δὲ πόλιν ἐνιαυτὸν μέν τινα [Θηβαῖοι] Μεγαρέων ἀνδράσι κατὰ στάσιν ἐκπεπτωκόσι καὶ
+              ὅσοι τὰ σφέτερα φρονοῦντες Πλαταιῶν περιῆσαν ἔδοσαν ἐνοικεῖν· ὕστερον δὲ καθελόντες
+              αὐτὴν ἐς ἔδαφος πᾶσαν ἐκ τῶν θεμελίων ᾠκοδόμησαν πρὸς τῷ Ἡραίῳ καταγώγιον διακοσίων
+              ποδῶν πανταχῇ, κύκλῳ οἰκήματα ἔχον κάτωθεν καὶ ἄνωθεν, καὶ ὀροφαῖς καὶ θυρώμασι τοῖς
+              τῶν Πλαταιῶν ἐχρήσαντο, καὶ τοῖς ἄλλοις ἃ ἦν ἐν τῷ τείχει ἔπιπλα, χαλκὸς καὶ σίδηρος,
+              κλίνας κατασκευάσαντες ἀνέθεσαν τῇ Ἥρᾳ, καὶ νεὼν ἑκατόμπεδον λίθινον ᾠκοδόμησαν αὐτῇ.
+              τὴν δὲ γῆν δημοσιώσαντες ἀπεμίσθωσαν ἐπὶ δέκα ἔτη, καὶ ἐνέμοντο Θηβαῖοι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.68.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.68-2-55">3.68</a></p>
+      <p class="occurrence-context">τὴν δὲ πόλιν ἐνιαυτὸν μέν τινα [Θηβαῖοι] Μεγαρέων ἀνδράσι κατὰ στάσιν ἐκπεπτωκόσι καὶ
+              ὅσοι τὰ σφέτερα φρονοῦντες Πλαταιῶν περιῆσαν ἔδοσαν ἐνοικεῖν· ὕστερον δὲ καθελόντες
+              αὐτὴν ἐς ἔδαφος πᾶσαν ἐκ τῶν θεμελίων ᾠκοδόμησαν πρὸς τῷ Ἡραίῳ καταγώγιον διακοσίων
+              ποδῶν πανταχῇ, κύκλῳ οἰκήματα ἔχον κάτωθεν καὶ ἄνωθεν, καὶ ὀροφαῖς καὶ θυρώμασι τοῖς
+              τῶν Πλαταιῶν ἐχρήσαντο, καὶ τοῖς ἄλλοις ἃ ἦν ἐν τῷ τείχει ἔπιπλα, χαλκὸς καὶ σίδηρος,
+              κλίνας κατασκευάσαντες ἀνέθεσαν τῇ Ἥρᾳ, καὶ νεὼν ἑκατόμπεδον λίθινον ᾠκοδόμησαν αὐτῇ.
+              τὴν δὲ γῆν δημοσιώσαντες ἀπεμίσθωσαν ἐπὶ δέκα ἔτη, καὶ ἐνέμοντο Θηβαῖοι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.68.html?highlight=%CE%A0%CE%BB%CE%B1%CF%84%CE%B1%CE%B9%E1%BF%B6%CE%BD#tk-3.68-3-7">3.68</a></p>
+      <p class="occurrence-context">σχεδὸν δέ τι καὶ τὸ ξύμπαν περὶ Πλαταιῶν οἱ Λακεδαιμόνιοι οὕτως ἀποτετραμμένοι
+              ἐγένοντο Θηβαίων ἕνεκα, νομίζοντες ἐς τὸν πόλεμον αὐτοὺς ἄρτι τότε καθιστάμενον
+              ὠφελίμους εἶναι. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

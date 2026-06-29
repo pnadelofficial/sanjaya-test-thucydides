@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Γύλιππος</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>Γύλιππος</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>Gylippus</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (34)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.104.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-6.104-0-3">6.104</a></p>
+      <p class="occurrence-context">ἐν δὲ τούτῳ Γύλιππος ὁ Λακεδαιμόνιος καὶ αἱ ἀπὸ τῆς
+              Κορίνθου νῆες περὶ Λευκάδα ἤδη ἦσαν, βουλόμενοι ἐς τὴν Σικελίαν διὰ τάχους βοηθῆσαι.
+              καὶ ὡς αὐτοῖς αἱ ἀγγελίαι ἐφοίτων δειναὶ καὶ πᾶσαι ἐπὶ τὸ αὐτὸ ἐψευσμέναι ὡς ἤδη
+              παντελῶς ἀποτετειχισμέναι αἱ Συράκουσαί εἰσι, τῆς μὲν Σικελίας οὐκέτι ἐλπίδα οὐδεμίαν
+              εἶχεν ὁ Γύλιππος, τὴν δὲ Ἰταλίαν βουλόμενος περιποιῆσαι αὐτὸς μὲν καὶ Πυθὴν ὁ
+              Κορίνθιος ναυσὶ δυοῖν μὲν Λακωνικαῖν, δυοῖν δὲ Κορινθίαιν ὅτι τάχιστα ἐπεραιώθησαν τὸν
+              Ἰόνιον ἐς Τάραντα, οἱ δὲ Κορίνθιοι πρὸς ταῖς σφετέραις δέκα Λευκαδίας δύο καὶ
+              Ἀμπρακιώτιδας τρεῖς προσπληρώσαντες ὕστερον ἔμελλον πλεύσεσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.104.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-6.104-0-54">6.104</a></p>
+      <p class="occurrence-context">ἐν δὲ τούτῳ Γύλιππος ὁ Λακεδαιμόνιος καὶ αἱ ἀπὸ τῆς
+              Κορίνθου νῆες περὶ Λευκάδα ἤδη ἦσαν, βουλόμενοι ἐς τὴν Σικελίαν διὰ τάχους βοηθῆσαι.
+              καὶ ὡς αὐτοῖς αἱ ἀγγελίαι ἐφοίτων δειναὶ καὶ πᾶσαι ἐπὶ τὸ αὐτὸ ἐψευσμέναι ὡς ἤδη
+              παντελῶς ἀποτετειχισμέναι αἱ Συράκουσαί εἰσι, τῆς μὲν Σικελίας οὐκέτι ἐλπίδα οὐδεμίαν
+              εἶχεν ὁ Γύλιππος, τὴν δὲ Ἰταλίαν βουλόμενος περιποιῆσαι αὐτὸς μὲν καὶ Πυθὴν ὁ
+              Κορίνθιος ναυσὶ δυοῖν μὲν Λακωνικαῖν, δυοῖν δὲ Κορινθίαιν ὅτι τάχιστα ἐπεραιώθησαν τὸν
+              Ἰόνιον ἐς Τάραντα, οἱ δὲ Κορίνθιοι πρὸς ταῖς σφετέραις δέκα Λευκαδίας δύο καὶ
+              Ἀμπρακιώτιδας τρεῖς προσπληρώσαντες ὕστερον ἔμελλον πλεύσεσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.104.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-6.104-1-3">6.104</a></p>
+      <p class="occurrence-context">καὶ ὁ μὲν Γύλιππος ἐκ τοῦ Τάραντος ἐς τὴν Θουρίαν πρῶτον πρεσβευσάμενος καὶ τὴν τοῦ
+              πατρὸς ἀνανεωσάμενος πολιτείαν καὶ οὐ δυνάμενος αὐτοὺς προσαγαγέσθαι, ἄρας παρέπλει
+              τὴν Ἰταλίαν, καὶ ἁρπασθεὶς ὑπ’ ἀνέμου κατὰ τὸν Τεριναῖον κόλπον, ὃς ἐκπνεῖ ταύτῃ μέγας
+              κατὰ βορέαν ἑστηκώς, ἀποφέρεται ἐς τὸ πέλαγος, καὶ πάλιν χειμασθεὶς ἐς τὰ μάλιστα τῷ
+              Τάραντι προσμίσγει· καὶ τὰς ναῦς, ὅσαι μάλιστα ἐπόνησαν ὑπὸ τοῦ χειμῶνος, ἀνελκύσας
+              ἐπεσκεύαζεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.1.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.1-0-2">7.1</a></p>
+      <p class="occurrence-context">ὁ δὲ Γύλιππος καὶ ὁ Πυθὴν ἐκ τοῦ Τάραντος, ἐπεὶ
+              ἐπεσκεύασαν τὰς ναῦς, παρέπλευσαν ἐς Λοκροὺς τοὺς Ἐπιζεφυρίους· καὶ πυνθανόμενοι
+              σαφέστερον ἤδη ὅτι οὐ παντελῶς πω ἀποτετειχισμέναι αἱ Συράκουσαί εἰσιν, ἀλλ’ ἔτι οἷόν
+              τε κατὰ τὰς Ἐπιπολὰς στρατιᾷ ἀφικομένους ἐσελθεῖν, ἐβουλεύοντο εἴτ’ ἐν δεξιᾷ λαβόντες
+              τὴν Σικελίαν διακινδυνεύσωσιν ἐσπλεῦσαι, εἴτ’ ἐν ἀριστερᾷ ἐς Ἱμέραν πρῶτον πλεύσαντες
+              καὶ αὐτούς τε ἐκείνους καὶ στρατιὰν ἄλλην προσλαβόντες, οὓς ἂν πείθωσι, κατὰ γῆν
+              ἔλθωσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.1.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.1-4-3">7.1</a></p>
+      <p class="occurrence-context">καὶ ὁ μὲν Γύλιππος ἀναλαβὼν τῶν τε σφετέρων ναυτῶν καὶ ἐπιβατῶν τοὺς ὡπλισμένους
+              ἑπτακοσίους μάλιστα, Ἱμεραίους δὲ ὁπλίτας καὶ ψιλοὺς ξυναμφοτέρους χιλίους καὶ ἱππέας
+              ἑκατὸν καὶ Σελινουντίων τέ τινας ψιλοὺς καὶ ἱππέας καὶ Γελῴων ὀλίγους, Σικελῶν τε ἐς
+              χιλίους τοὺς πάντας, ἐχώρει πρὸς τὰς Συρακούσας· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.11.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.11-1-21">7.11</a></p>
+      <p class="occurrence-context">κρατησάντων γὰρ ἡμῶν μάχαις ταῖς πλέοσι Συρακοσίους ἐφ’ οὓς ἐπέμφθημεν καὶ τὰ τείχη
+              οἰκοδομησαμένων ἐν οἷσπερ νῦν ἐσμέν, ἦλθε Γύλιππος Λακεδαιμόνιος στρατιὰν ἔχων ἔκ τε
+              Πελοποννήσου καὶ ἀπὸ τῶν ἐν Σικελίᾳ πόλεων ἔστιν ὧν. καὶ μάχῃ τῇ μὲν πρώτῃ νικᾶται ὑφ᾽
+              ἡμῶν, τῇ δ’ ὑστεραίᾳ ἱππεῦσί τε πολλοῖς καὶ ἀκοντισταῖς βιασθέντες ἀνεχωρήσαμεν ἐς τὰ
+              τείχη. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.12.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.12-0-18">7.12</a></p>
+      <p class="occurrence-context">‘πεπόμφασι δὲ καὶ ἐς Πελοπόννησον πρέσβεις ἐπ’ ἄλλην
+              στρατιάν, καὶ ἐς τὰς ἐν Σικελίᾳ πόλεις Γύλιππος οἴχεται, τὰς μὲν καὶ πείσων
+              ξυμπολεμεῖν ὅσαι νῦν ἡσυχάζουσιν, ἀπὸ δὲ τῶν καὶ στρατιὰν ἔτι πεζὴν καὶ ναυτικοῦ
+              παρασκευήν, ἢν δύνηται, ἄξων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.2.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.2-0-61">7.2</a></p>
+      <p class="occurrence-context"> οἱ δ’ ἐκ τῆς Λευκάδος Κορίνθιοι ταῖς τε ἄλλαις ναυσὶν ὡς εἶχον τάχους ἐβοήθουν καὶ
+              Γογγύλος, εἷς τῶν Κορινθίων ἀρχόντων, μιᾷ νηὶ τελευταῖος ὁρμηθεὶς πρῶτος μὲν
+              ἀφικνεῖται ἐς τὰς Συρακούσας, ὀλίγον δὲ πρὸ Γυλίππου, καὶ καταλαβὼν αὐτοὺς περὶ
+              ἀπαλλαγῆς τοῦ πολέμου μέλλοντας ἐκκλησιάσειν διεκώλυσέ τε καὶ παρεθάρσυνε, λέγων ὅτι
+              νῆές τε ἄλλαι ἔτι προσπλέουσι καὶ Γύλιππος ὁ Κλεανδρίδου Λακεδαιμονίων ἀποστειλάντων
+              ἄρχων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.21.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.21-0-13">7.21</a></p>
+      <p class="occurrence-context">ἐν δὲ τῇ Σικελίᾳ ὑπὸ τοὺς αὐτοὺς χρόνους τούτου τοῦ
+              ἦρος καὶ ὁ Γύλιππος ἧκεν ἐς τὰς Συρακούσας, ἄγων ἀπὸ τῶν πόλεων ὧν ἔπεισε στρατιὰν
+              ὅσην ἑκασταχόθεν πλείστην ἐδύνατο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.22.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.22-0-2">7.22</a></p>
+      <p class="occurrence-context"> ὁ δὲ Γύλιππος ἐπειδὴ παρεσκευάσατο τὸ ναυτικόν, ἀγαγὼν ὑπὸ νύκτα πᾶσαν τὴν στρατιὰν
+              τὴν πεζὴν αὐτὸς μὲν τοῖς ἐν τῷ Πλημμυρίῳ τείχεσι κατὰ γῆν ἔμελλε προσβαλεῖν, αἱ δὲ
+              τριήρεις τῶν Συρακοσίων ἅμα καὶ ἀπὸ ξυνθήματος πέντε μὲν καὶ τριάκοντα ἐκ τοῦ μεγάλου
+              λιμένος ἐπέπλεον, αἱ δὲ πέντε καὶ τεσσαράκοντα ἐκ τοῦ ἐλάσσονος, οὗ ἦν καὶ τὸ νεώριον
+              αὐτοῖς, [καὶ] περιέπλεον βουλόμενοι πρὸς τὰς ἐντὸς προσμεῖξαι καὶ ἅμα ἐπιπλεῖν τῷ
+              Πλημμυρίῳ, ὅπως οἱ Ἀθηναῖοι ἀμφοτέρωθεν θορυβῶνται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.23.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.23-0-5">7.23</a></p>
+      <p class="occurrence-context"> ἐν τούτῳ δ’ ὁ Γύλιππος τῶν ἐν τῷ Πλημμυρίῳ Ἀθηναίων πρὸς τὴν θάλασσαν ἐπικαταβάντων
+              καὶ τῇ ναυμαχίᾳ τὴν γνώμην προσεχόντων φθάνει προσπεσὼν ἅμα τῇ ἕῳ αἰφνιδίως τοῖς
+              τείχεσι, καὶ αἱρεῖ τὸ μέγιστον πρῶτον, ἔπειτα δὲ καὶ τὰ ἐλάσσω δύο, οὐχ ὑπομεινάντων
+              τῶν φυλάκων, ὡς εἶδον τὸ μέγιστον ῥᾳδίως ληφθέν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.3.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.3-2-2">7.3</a></p>
+      <p class="occurrence-context">καὶ ὁ Γύλιππος ὁρῶν τοὺς Συρακοσίους ταρασσομένους καὶ οὐ ῥᾳδίως ξυντασσομένους,
+              ἐπανῆγε τὸ στρατόπεδον ἐς τὴν εὐρυχωρίαν μᾶλλον. καὶ ὁ Νικίας οὐκ ἐπῆγε τοὺς
+              Ἀθηναίους, ἀλλ’ ἡσύχαζε πρὸς τῷ ἑαυτῶν τείχει. ὡς δ’ ἔγνω ὁ Γύλιππος οὐ προσιόντας
+              αὐτούς, ἀπήγαγε τὴν στρατιὰν ἐπὶ τὴν ἄκραν τὴν Τεμενῖτιν καλουμένην, καὶ αὐτοῦ
+              ηὐλίσαντο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.3.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.3-2-41">7.3</a></p>
+      <p class="occurrence-context">καὶ ὁ Γύλιππος ὁρῶν τοὺς Συρακοσίους ταρασσομένους καὶ οὐ ῥᾳδίως ξυντασσομένους,
+              ἐπανῆγε τὸ στρατόπεδον ἐς τὴν εὐρυχωρίαν μᾶλλον. καὶ ὁ Νικίας οὐκ ἐπῆγε τοὺς
+              Ἀθηναίους, ἀλλ’ ἡσύχαζε πρὸς τῷ ἑαυτῶν τείχει. ὡς δ’ ἔγνω ὁ Γύλιππος οὐ προσιόντας
+              αὐτούς, ἀπήγαγε τὴν στρατιὰν ἐπὶ τὴν ἄκραν τὴν Τεμενῖτιν καλουμένην, καὶ αὐτοῦ
+              ηὐλίσαντο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.37.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.37-1-10">7.37</a></p>
+      <p class="occurrence-context">καὶ τὸν μὲν πεζὸν ὀλίγῳ πρότερον τὸν ἐκ τῆς πόλεως Γύλιππος προεξαγαγὼν προσῆγε τῷ
+              τείχει τῶν Ἀθηναίων, καθ’ ὅσον πρὸς τὴν πόλιν αὐτοῦ ἑώρα· καὶ οἱ ἀπὸ τοῦ Ὀλυμπιείου,
+              οἵ τε ὁπλῖται ὅσοι ἐκεῖ ἦσαν καὶ οἱ ἱππῆς καὶ ἡ γυμνητεία τῶν Συρακοσίων ἐκ τοῦ ἐπὶ
+              θάτερα προσῄει τῷ τείχει· αἱ δὲ νῆες μετὰ τοῦτο εὐθὺς ἐπεξέπλεον τῶν Συρακοσίων καὶ
+              ξυμμάχων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.4.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.4-1-16">7.4</a></p>
+      <p class="occurrence-context">καὶ οἵ τε Ἀθηναῖοι ἀνεβεβήκεσαν ἤδη ἄνω, τὸ ἐπὶ θαλάσσῃ τεῖχος ἐπιτελέσαντες, καὶ ὁ
+              Γύλιππος (ἦν γάρ τι τοῖς Ἀθηναίοις τοῦ τείχους ἀσθενές) νυκτὸς ἀναλαβὼν τὴν στρατιὰν
+              ἐπῄει πρὸς αὐτό. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.4.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.4-3-85">7.4</a></p>
+      <p class="occurrence-context">τῷ δὲ Νικίᾳ ἐδόκει τὸ Πλημμύριον καλούμενον τειχίσαι· 
+              ἔστι δὲ ἄκρα ἀντιπέρας τῆς πόλεως, ἥπερ προύχουσα τοῦ μεγάλου λιμένος τὸ στόμα στενὸν
+              ποιεῖ, καὶ εἰ τειχισθείη, ῥᾴων αὐτῷ ἐφαίνετο ἡ ἐσκομιδὴ τῶν ἐπιτηδείων ἔσεσθαι· δι’ 
+              ἐλάσσονος γὰρ πρὸς τῷ λιμένι τῷ τῶν Συρακοσίων ἐφορμήσειν σφᾶς, καὶ οὐχ ὥσπερ νῦν ἐκ
+              μυχοῦ τοῦ λιμένος τὰς ἐπαναγωγὰς ποιήσεσθαι, ἤν τι ναυτικῷ κινῶνται. προσεῖχέ τε ἤδη
+              μᾶλλον τῷ κατὰ θάλασσαν πολέμῳ, ὁρῶν τὰ ἐκ τῆς γῆς σφίσιν ἤδη, ἐπειδὴ Γύλιππος ἧκεν,
+              ἀνελπιστότερα ὄντα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.42.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.42-2-53">7.42</a></p>
+      <p class="occurrence-context">ὁ δὲ Δημοσθένης ἰδὼν ὡς εἶχε τὰ πράγματα καὶ νομίσας οὐχ οἷόν τε εἶναι διατρίβειν
+              οὐδὲ παθεῖν ὅπερ ὁ Νικίας ἔπαθεν (ἀφικόμενος γὰρ τὸ πρῶτον ὁ Νικίας φοβερός, ὡς οὐκ
+              εὐθὺς προσέκειτο ταῖς Συρακούσαις, ἀλλ’ ἐν Κατάνῃ διεχείμαζεν, ὑπερώφθη τε καὶ ἔφθασεν
+              αὐτὸν ἐκ τῆς Πελοποννήσου στρατιᾷ ὁ Γύλιππος ἀφικόμενος, ἣν οὐδ’ ἂν μετέπεμψαν οἱ
+              Συρακόσιοι, εἰ ἐκεῖνος εὐθὺς ἐπέκειτο· ἱκανοὶ γὰρ αὐτοὶ οἰόμενοι εἶναι ἅμα τ’ ἂν
+              ἔμαθον ἥσσους ὄντες καὶ ἀποτετειχισμένοι ἂν ἦσαν, ὥστε μηδ’ εἰ μετέπεμψαν ἔτι ὁμοίως
+              ἂν αὐτοὺς ὠφελεῖν), ταῦτα οὖν ἀνασκοπῶν ὁ Δημοσθένης, καὶ γιγνώσκων ὅτι καὶ αὐτὸς ἐν
+              τῷ παρόντι τῇ πρώτῃ ἡμέρᾳ μάλιστα δεινότατός ἐστι τοῖς ἐναντίοις, ἐβούλετο ὅτι τάχος
+              ἀποχρήσασθαι τῇ παρούσῃ τοῦ στρατεύματος ἐκπλήξει. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.43.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.43-5-8">7.43</a></p>
+      <p class="occurrence-context">οἱ δὲ Συρακόσιοι καὶ οἱ ξύμμαχοι καὶ ὁ Γύλιππος καὶ οἱ μετ’ αὐτοῦ ἐβοήθουν ἐκ τῶν
+              προτειχισμάτων, καὶ ἀδοκήτου τοῦ τολμήματος σφίσιν ἐν νυκτὶ γενομένου προσέβαλόν τε
+              τοῖς Ἀθηναίοις ἐκπεπληγμένοι καὶ βιασθέντες ὑπ’ αὐτῶν τὸ πρῶτον ὑπεχώρησαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.46.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.46-0-36">7.46</a></p>
+      <p class="occurrence-context">μετὰ δὲ τοῦτο οἱ μὲν Συρακόσιοι ὡς ἐπὶ ἀπροσδοκήτῳ
+              εὐπραγίᾳ πάλιν αὖ ἀναρρωσθέντες, ὥσπερ καὶ πρότερον, ἐς μὲν Ἀκράγαντα στασιάζοντα
+              πέντε καὶ δέκα ναυσὶ Σικανὸν ἀπέστειλαν, ὅπως ὑπαγάγοιτο τὴν πόλιν, εἰ δύναιτο· 
+              Γύλιππος δὲ κατὰ γῆν ἐς τὴν ἄλλην Σικελίαν ᾤχετο αὖθις, ἄξων στρατιὰν ἔτι, ὡς ἐν
+              ἐλπίδι ὢν καὶ τὰ τείχη τῶν Ἀθηναίων αἱρήσειν βίᾳ, ἐπειδὴ τὰ ἐν ταῖς Ἐπιπολαῖς οὕτω
+              ξυνέβη. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.5.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.5-0-2">7.5</a></p>
+      <p class="occurrence-context">ὁ δὲ Γύλιππος ἅμα μὲν ἐτείχιζε τὸ διὰ τῶν Ἐπιπολῶν
+              τεῖχος, τοῖς λίθοις χρώμενος οὓς οἱ Ἀθηναῖοι προπαρεβάλοντο σφίσιν, ἅμα δὲ παρέτασσεν
+              ἐξάγων αἰεὶ πρὸ τοῦ τειχίσματος τοὺς Συρακοσίους καὶ τοὺς ξυμμάχους· καὶ οἱ Ἀθηναῖοι
+              ἀντιπαρετάσσοντο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.5.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.5-2-18">7.5</a></p>
+      <p class="occurrence-context">καὶ νικηθέντων τῶν Συρακοσίων καὶ τῶν ξυμμάχων καὶ νεκροὺς ὑποσπόνδους ἀνελομένων καὶ
+              τῶν Ἀθηναίων τροπαῖον στησάντων, ὁ Γύλιππος ξυγκαλέσας τὸ στράτευμα οὐκ ἔφη τὸ
+              ἁμάρτημα ἐκείνων, ἀλλ’ ἑαυτοῦ γενέσθαι· τῆς γὰρ ἵππου καὶ τῶν ἀκοντιστῶν τὴν ὠφελίαν
+              τῇ τάξει ἐντὸς λίαν τῶν τειχῶν ποιήσας ἀφελέσθαι· νῦν οὖν αὖθις ἐπάξειν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.50.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.50-0-2">7.50</a></p>
+      <p class="occurrence-context">ὁ δὲ Γύλιππος καὶ ὁ Σικανὸς ἐν τούτῳ παρῆσαν ἐς τὰς
+              Συρακούσας, ὁ μὲν Σικανὸς ἁμαρτὼν τοῦ Ἀκράγαντος (ἐν Γέλᾳ γὰρ ὄντος αὐτοῦ ἔτι ἡ τοῖς
+              Συρακοσίοις στάσις [ἐς ] φιλία ἐξεπεπτώκει)· ὁ δὲ Γύλιππος ἄλλην τε στρατιὰν πολλὴν
+              ἔχων ἦλθεν ἀπὸ τῆς Σικελίας καὶ τοὺς ἐκ τῆς Πελοποννήσου τοῦ ἦρος ἐν ταῖς ὁλκάσιν
+              ὁπλίτας ἀποσταλέντας, ἀφικομένους ἀπὸ τῆς Λιβύης ἐς Σελινοῦντα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.50.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.50-0-39">7.50</a></p>
+      <p class="occurrence-context">ὁ δὲ Γύλιππος καὶ ὁ Σικανὸς ἐν τούτῳ παρῆσαν ἐς τὰς
+              Συρακούσας, ὁ μὲν Σικανὸς ἁμαρτὼν τοῦ Ἀκράγαντος (ἐν Γέλᾳ γὰρ ὄντος αὐτοῦ ἔτι ἡ τοῖς
+              Συρακοσίοις στάσις [ἐς ] φιλία ἐξεπεπτώκει)· ὁ δὲ Γύλιππος ἄλλην τε στρατιὰν πολλὴν
+              ἔχων ἦλθεν ἀπὸ τῆς Σικελίας καὶ τοὺς ἐκ τῆς Πελοποννήσου τοῦ ἦρος ἐν ταῖς ὁλκάσιν
+              ὁπλίτας ἀποσταλέντας, ἀφικομένους ἀπὸ τῆς Λιβύης ἐς Σελινοῦντα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.53.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.53-0-2">7.53</a></p>
+      <p class="occurrence-context">ὁ δὲ Γύλιππος ὁρῶν τὰς ναῦς τῶν πολεμίων νικωμένας καὶ
+              ἔξω τῶν σταυρωμάτων καὶ τοῦ ἑαυτῶν στρατοπέδου καταφερομένας, βουλόμενος διαφθείρειν
+              τοὺς ἐκβαίνοντας καὶ τὰς ναῦς ῥᾷον τοὺς Συρακοσίους ἀφέλκειν τῆς γῆς φιλίας οὔσης,
+              παρεβοήθει ἐπὶ τὴν χηλὴν μέρος τι ἔχων τῆς στρατιᾶς. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.6.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.6-1-2">7.6</a></p>
+      <p class="occurrence-context">καὶ ὁ Γύλιππος τοὺς μὲν ὁπλίτας ἔξω τῶν τειχῶν μᾶλλον ἢ πρότερον προαγαγὼν ξυνέμισγεν
+              αὐτοῖς, τοὺς δ’ ἱππέας καὶ τοὺς ἀκοντιστὰς ἐκ πλαγίου τάξας τῶν Ἀθηναίων κατὰ τὴν
+              εὐρυχωρίαν, ᾗ τῶν τειχῶν ἀμφοτέρων αἱ ἐργασίαι ἔληγον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.65.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.65-2-12">7.65</a></p>
+      <p class="occurrence-context">καὶ ἐπειδὴ πάντα ἑτοῖμα ἦν, παρεκελεύσαντο ἐκείνοις οἵ τε στρατηγοὶ καὶ Γύλιππος καὶ
+              ἔλεξαν τοιάδε. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.69.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.69-0-7">7.69</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν τῶν Συρακοσίων στρατηγοὶ καὶ Γύλιππος
+              τοιαῦτα καὶ αὐτοὶ τοῖς σφετέροις στρατιώταις παρακελευσάμενοι ἀντεπλήρουν τὰς ναῦς
+              εὐθὺς ἐπειδὴ καὶ τοὺς Ἀθηναίους ᾐσθάνοντο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.7.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.7-1-2">7.7</a></p>
+      <p class="occurrence-context">καὶ ὁ Γύλιππος ἐς τὴν ἄλλην Σικελίαν ἐπὶ στρατιάν τε ᾤχετο, καὶ ναυτικὴν καὶ πεζὴν
+              ξυλλέξων, καὶ τῶν πόλεων ἅμα προσαξόμενος εἴ τις ἢ μὴ πρόθυμος ἦν ἢ παντάπασιν ἔτι
+              ἀφειστήκει τοῦ πολέμου. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.74.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.74-1-3">7.74</a></p>
+      <p class="occurrence-context">Συρακόσιοι δὲ καὶ Γύλιππος τῷ μὲν πεζῷ προεξελθόντες τάς τε ὁδοὺς τὰς κατὰ τὴν χώραν,
+              ᾗ εἰκὸς ἦν τοὺς Ἀθηναίους ἰέναι, ἀπεφάργνυσαν καὶ τῶν ῥείθρων καὶ [τῶν] ποταμῶν τὰς
+              διαβάσεις ἐφύλασσον καὶ ἐς ὑποδοχὴν τοῦ στρατεύματος ὡς κωλύσοντες ᾗ ἐδόκει ἐτάσσοντο· 
+              ταῖς δὲ ναυσὶ προσπλεύσαντες τὰς ναῦς τῶν Ἀθηναίων ἀπὸ τοῦ αἰγιαλοῦ ἀφεῖλκον
+              (ἐνέπρησαν δέ τινας ὀλίγας, ὥσπερ διενοήθησαν, αὐτοὶ οἱ Ἀθηναῖοι), τὰς δ’ ἄλλας καθ᾽
+              ἡσυχίαν οὐδενὸς κωλύοντος ὡς ἑκάστην ποι ἐκπεπτωκυῖαν ἀναδησάμενοι ἐκόμιζον ἐς τὴν
+              πόλιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.79.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.79-3-5">7.79</a></p>
+      <p class="occurrence-context">ἀναπαυομένων δ’ αὐτῶν ὁ Γύλιππος καὶ οἱ Συρακόσιοι πέμπουσι μέρος τι τῆς στρατιᾶς
+              ἀποτειχιοῦντας αὖ ἐκ τοῦ ὄπισθεν αὐτοὺς ᾗ προεληλύθεσαν· ἀντιπέμψαντες δὲ κἀκεῖνοι
+              σφῶν αὐτῶν τινὰς διεκώλυσαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.82.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.82-0-26">7.82</a></p>
+      <p class="occurrence-context"> ἐπειδὴ δ’ οὖν δι’  ἡμέρας βάλλοντες πανταχόθεν τοὺς Ἀθηναίους καὶ ξυμμάχους ἑώρων ἤδη
+              τεταλαιπωρημένους τοῖς τε τραύμασι καὶ τῇ ἄλλῃ κακώσει, κήρυγμα ποιοῦνται Γύλιππος καὶ
+              Συρακόσιοι καὶ οἱ ξύμμαχοι πρῶτον μὲν τῶν νησιωτῶν εἴ τις βούλεται ἐπ’ ἐλευθερίᾳ ὡς
+              σφᾶς ἀπιέναι· καὶ ἀπεχώρησάν τινες πόλεις οὐ πολλαί. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.83.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.83-2-4">7.83</a></p>
+      <p class="occurrence-context">οἱ δὲ Συρακόσιοι καὶ Γύλιππος οὐ προσεδέχοντο τοὺς λόγους, ἀλλὰ προσπεσόντες καὶ
+              περιστάντες πανταχόθεν ἔβαλλον καὶ τούτους μέχρι ὀψέ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.85.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.85-1-2">7.85</a></p>
+      <p class="occurrence-context">καὶ ὁ Γύλιππος μετὰ τοῦτο ζωγρεῖν ἤδη ἐκέλευεν· καὶ τούς τε λοιποὺς ὅσους μὴ
+              ἀπεκρύψαντο (πολλοὶ δὲ οὗτοι ἐγένοντο) ξυνεκόμισαν ζῶντας, καὶ ἐπὶ τοὺς τριακοσίους, οἳ
+              τὴν φυλακὴν διεξῆλθον τῆς νυκτός, πέμψαντες τοὺς διωξομένους ξυνέλαβον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.86.html?highlight=%CE%93%CF%8D%CE%BB%CE%B9%CF%80%CF%80%CE%BF%CF%82#tk-7.86-1-31">7.86</a></p>
+      <p class="occurrence-context">καὶ τοὺς μὲν ἄλλους Ἀθηναίων καὶ τῶν ξυμμάχων ὁπόσους ἔλαβον κατεβίβασαν ἐς τὰς
+              λιθοτομίας, ἀσφαλεστάτην εἶναι νομίσαντες τήρησιν, Νικίαν δὲ καὶ Δημοσθένη ἄκοντος τοῦ
+              Γυλίππου ἀπέσφαξαν. ὁ γὰρ Γύλιππος καλὸν τὸ ἀγώνισμα ἐνόμιζέν οἱ εἶναι ἐπὶ τοῖς ἄλλοις
+              καὶ τοὺς ἀντιστρατήγους κομίσαι Λακεδαιμονίοις. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

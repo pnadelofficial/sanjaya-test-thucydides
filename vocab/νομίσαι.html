@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>νομίσαι</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>νομίσαι</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>to think</li>
+      
+      <li>to consider</li>
+      
+      <li>to suppose</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (8)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.63.html?highlight=%CE%BD%CE%BF%CE%BC%CE%AF%CF%83%CE%B1%CE%B9#tk-2.63-0-28">2.63</a></p>
+      <p class="occurrence-context"> τῆς τε πόλεως ὑμᾶς εἰκὸς τῷ τιμωμένῳ ἀπὸ τοῦ ἄρχειν, ᾧπερ ἅπαντες ἀγάλλεσθε,
+              βοηθεῖν, καὶ μὴ φεύγειν τοὺς πόνους ἢ μηδὲ τὰς τιμὰς διώκειν· μηδὲ νομίσαι περὶ ἑνὸς
+              μόνου, δουλείας ἀντ’ ἐλευθερίας, ἀγωνίζεσθαι, ἀλλὰ καὶ ἀρχῆς στερήσεως καὶ κινδύνου ὧν
+              ἐν τῇ ἀρχῇ ἀπήχθεσθε. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.87.html?highlight=%CE%BD%CE%BF%CE%BC%CE%AF%CF%83%CE%B1%CE%B9#tk-2.87-2-34">2.87</a></p>
+      <p class="occurrence-context">ὥστε οὐ κατὰ τὴν ἡμετέραν κακίαν τὸ ἡσσᾶσθαι προσεγένετο, οὐδὲ δίκαιον τῆς γνώμης τὸ
+              μὴ κατὰ κράτος νικηθέν, ἔχον δέ τινα ἐν αὑτῷ ἀντιλογίαν, τῆς γε ξυμφορᾶς τῷ ἀποβάντι
+              ἀμβλύνεσθαι, νομίσαι δὲ ταῖς μὲν τύχαις ἐνδέχεσθαι σφάλλεσθαι τοὺς ἀνθρώπους,ταῖς δὲ
+              γνώμαις τοὺς αὐτοὺς αἰεὶ ὀρθῶς ἀνδρείους εἶναι, καὶ μὴ ἀπειρίαν τοῦ ἀνδρείου παρόντος
+              προβαλλομένους εἰκότως ἂν ἔν τινι κακοὺς γενέσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.56.html?highlight=%CE%BD%CE%BF%CE%BC%CE%AF%CF%83%CE%B1%CE%B9#tk-3.56-6-16">3.56</a></p>
+      <p class="occurrence-context">καίτοι χρὴ ταὐτὰ περὶ τῶν αὐτῶν ὁμοίως φαίνεσθαι γιγνώσκοντας, καὶ τὸ ξυμφέρον μὴ
+              ἄλλο τι νομίσαι ἢ τῶν ξυμμάχων τοῖς ἀγαθοῖς ὅταν αἰεὶ βέβαιον τὴν χάριν τῆς ἀρετῆς
+              ἔχωσι καὶ τὸ παραυτίκα που ὑμῖν ὠφέλιμον καθιστῆται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.60.html?highlight=%CE%BD%CE%BF%CE%BC%CE%AF%CF%83%CE%B1%CE%B9#tk-4.60-0-46">4.60</a></p>
+      <p class="occurrence-context">‘καίτοι γνῶναι χρὴ ὅτι οὐ περὶ τῶν ἰδίων μόνον, εἰ
+              σωφρονοῦμεν, ἡ ξύνοδος ἔσται, ἀλλ’ εἰ ἐπιβουλευομένην τὴν πᾶσαν Σικελίαν, ὡς ἐγὼ
+              κρίνω, ὑπ’ Ἀθηναίων δυνησόμεθα ἔτι διασῶσαι· καὶ διαλλακτὰς πολὺ τῶν ἐμῶν λόγων
+              ἀναγκαιοτέρους περὶ τῶνδε Ἀθηναίους νομίσαι, οἳ δύναμιν ἔχοντες μεγίστην τῶν Ἑλλήνων
+              τάς τε ἁμαρτίας ἡμῶν τηροῦσιν ὀλίγαις ναυσὶ παρόντες, καὶ ὀνόματι ἐννόμῳ ξυμμαχίας τὸ
+              φύσει πολέμιον εὐπρεπῶς ἐς τὸ ξυμφέρον καθίστανται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.61.html?highlight=%CE%BD%CE%BF%CE%BC%CE%AF%CF%83%CE%B1%CE%B9#tk-4.61-0-27">4.61</a></p>
+      <p class="occurrence-context">‘καίτοι τῇ ἑαυτῶν ἑκάστους, εἰ σωφρονοῦμεν, χρὴ τὰ μὴ
+              προσήκοντα ἐπικτωμένους μᾶλλον ἢ τὰ ἑτοῖμα βλάπτοντας ξυμμάχους τε ἐπάγεσθαι καὶ τοὺς
+              κινδύνους προσλαμβάνειν, νομίσαι τε στάσιν μάλιστα φθείρειν τὰς πόλεις καὶ τὴν
+              Σικελίαν, ἧς γε οἱ ἔνοικοι ξύμπαντες μὲν ἐπιβουλευόμεθα, κατὰ πόλεις δὲ διέσταμεν.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.23.html?highlight=%CE%BD%CE%BF%CE%BC%CE%AF%CF%83%CE%B1%CE%B9#tk-6.23-1-2">6.23</a></p>
+      <p class="occurrence-context">πόλιν τε νομίσαι χρὴ ἐν ἀλλοφύλοις καὶ πολεμίοις οἰκιοῦντας ἰέναι, οὓς πρέπει τῇ
+              πρώτῃ ἡμέρᾳ ᾗ ἂν κατάσχωσιν εὐθὺς κρατεῖν τῆς γῆς, ἢ εἰδέναι ὅτι, ἢν σφάλλωνται, πάντα
+              πολέμια ἕξουσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.86.html?highlight=%CE%BD%CE%BF%CE%BC%CE%AF%CF%83%CE%B1%CE%B9#tk-6.86-4-19">6.86</a></p>
+      <p class="occurrence-context">πολὺ δὲ ἐπὶ ἀληθεστέραν γε σωτηρίαν ἡμεῖς ἀντιπαρακαλοῦμεν, δεόμενοι τὴν ὑπάρχουσαν
+              ἀπ’ ἀλλήλων ἀμφοτέροις μὴ προδιδόναι, νομίσαι δὲ τοῖσδε μὲν καὶ ἄνευ ξυμμάχων αἰεὶ ἐφ᾽
+              ὑμᾶς ἑτοίμην διὰ τὸ πλῆθος εἶναι ὁδόν, ὑμῖν δ’ οὐ πολλάκις παρασχήσειν μετὰ τοσῆσδε
+              ἐπικουρίας ἀμύνασθαι· ἣν εἰ τῷ ὑπόπτῳ ἢ ἄπρακτον ἐάσετε ἀπελθεῖν ἢ καὶ σφαλεῖσαν, ἔτι
+              βουλήσεσθε καὶ πολλοστὸν μόριον αὐτῆς ἰδεῖν, ὅτε οὐδὲν ἔτι περανεῖ παραγενόμενον ὑμῖν.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.68.html?highlight=%CE%BD%CE%BF%CE%BC%CE%AF%CF%83%CE%B1%CE%B9#tk-7.68-2-13">7.68</a></p>
+      <p class="occurrence-context">ἀνθ’ ὧν μὴ μαλακισθῆναί τινα πρέπει μηδὲ τὸ ἀκινδύνως ἀπελθεῖν αὐτοὺς κέρδος νομίσαι.
+              τοῦτο μὲν γὰρ καὶ ἐὰν κρατήσωσιν ὁμοίως δράσουσιν· τὸ δὲ πραξάντων ἐκ τοῦ εἰκότος ἃ
+              βουλόμεθα τούσδε τε κολασθῆναι καὶ τῇ πάσῃ Σικελίᾳ καρπουμένῃ καὶ πρὶν ἐλευθερίαν
+              βεβαιοτέραν παραδοῦναι, καλὸς ὁ ἀγών. καὶ κινδύνων οὗτοι σπανιώτατοι οἳ ἂν ἐλάχιστα ἐκ
+              τοῦ σφαλῆναι βλάπτοντες πλεῖστα διὰ τὸ εὐτυχῆσαι ὠφελῶσιν.’ </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Μιλήτου</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>Μιλήτου</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>of Miletus</li>
+      
+      <li>from Miletus</li>
+      
+      <li>Miletus</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (15)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.116.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-1.116-0-70">1.116</a></p>
+      <p class="occurrence-context">Ἀθηναῖοι δὲ ὡς ᾔσθοντο, πλεύσαντες ναυσὶν ἑξήκοντα ἐπὶ
+              Σάμου ταῖς μὲν ἑκκαίδεκα τῶν νεῶν οὐκ ἐχρήσαντο (ἔτυχον γὰρ αἱ μὲν ἐπὶ Καρίας ἐς
+              προσκοπὴν τῶν Φοινισσῶν νεῶν οἰχόμεναι, αἱ δὲ ἐπὶ Χίου καὶ Λέσβου περιαγγέλλουσαι
+              βοηθεῖν), τεσσαράκοντα δὲ ναυσὶ καὶ τέσσαρσι Περικλέους δεκάτου αὐτοῦ στρατηγοῦντος
+              ἐναυμάχησαν πρὸς Τραγίᾳ τῇ νήσῳ Σαμίων ναυσὶν ἑβδομήκοντα, ὧν ἦσαν αἱ εἴκοσι
+              στρατιώτιδες (ἔτυχον δὲ αἱ πᾶσαι ἀπὸ Μιλήτου πλέουσαι), καὶ ἐνίκων Ἀθηναῖοι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.100.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.100-0-12">8.100</a></p>
+      <p class="occurrence-context">ὁ δὲ Θράσυλος ἐκ τῆς Σάμου, ἐπειδὴ ἐπύθετο αὐτὸν ἐκ τῆς
+              Μιλήτου ἀπηρκότα, ἔπλει καὶ αὐτὸς ναυσὶν εὐθὺς πέντε καὶ πεντήκοντα, ἐπειγόμενος μὴ
+              φθάσῃ ἐς τὸν Ἑλλήσποντον ἐσπλεύσας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.108.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.108-2-15">8.108</a></p>
+      <p class="occurrence-context">καὶ ὁ Τισσαφέρνης ἀπὸ τῆς Ἀσπένδου, ὡς ἐπύθετο τὰς τῶν
+              Πελοποννησίων ναῦς ἐκ τῆς Μιλήτου ἐς τὸν Ἑλλήσποντον πεπλευκυίας, ἀναζεύξας ἤλαυνεν
+              ἐπὶ τῆς Ἰωνίας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.26.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.26-0-76">8.26</a></p>
+      <p class="occurrence-context"> ἐν τούτῳ δὲ περὶ δείλην ἤδη ὀψίαν ἀγγέλλεται αὐτοῖς τὰς ἀπὸ Πελοποννήσου καὶ
+              Σικελίας πέντε καὶ πεντήκοντα ναῦς ὅσον οὐ παρεῖναι. τῶν τε γὰρ Σικελιωτῶν,
+              Ἑρμοκράτους τοῦ Συρακοσίου μάλιστα ἐνάγοντος ξυνεπιλαβέσθαι καὶ τῆς ὑπολοίπου Ἀθηναίων
+              καταλύσεως, εἴκοσι νῆες Συρακοσίων ἦλθον καὶ Σελινούντιαι δύο, αἵ τε ἐκ Πελοποννήσου,
+              ἃς παρεσκευάζοντο, ἑτοῖμαι ἤδη οὖσαι· καὶ Θηριμένει τῷ Λακεδαιμονίῳ ξυναμφότεραι ὡς
+              Ἀστύοχον τὸν ναύαρχον προσταχθεῖσαι κομίσαι, κατέπλευσαν ἐς Λέρον πρῶτον τὴν πρὸ
+              Μιλήτου νῆσον· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.26.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.26-1-18">8.26</a></p>
+      <p class="occurrence-context">ἔπειτα ἐκεῖθεν αἰσθόμενοι ἐπὶ Μιλήτῳ ὄντας Ἀθηναίους ἐς τὸν Ἰασικὸν κόλπον πρότερον
+              πλεύσαντες ἐβούλοντο εἰδέναι τὰ περὶ τῆς Μιλήτου. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.27.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.27-5-16">8.27</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν Ἀθηναῖοι ἀφ’ ἑσπέρας εὐθὺς τούτῳ τῷ τρόπῳ ἀτελεῖ τῇ νίκῃ ἀπὸ τῆς Μιλήτου
+              ἀνέστησαν, καὶ οἱ Ἀργεῖοι κατὰ τάχος καὶ πρὸς ὀργὴν τῆς ξυμφορᾶς ἀπέπλευσαν ἐκ τῆς
+              Σάμου ἐπ’ οἴκου· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.32.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.32-1-10">8.32</a></p>
+      <p class="occurrence-context">καὶ μετὰ τοῦτο Πεδάριτος, τότε παριὼν πεζῇ ἐκ τῆς Μιλήτου, γενόμενος ἐν Ἐρυθραῖς
+              διαπεραιοῦται αὐτός τε καὶ ἡ στρατιὰ ἐς Χίον· ὑπῆρχον δὲ αὐτῷ καὶ ἐκ τῶν πέντε νεῶν
+              στρατιῶται ὑπὸ Χαλκιδέως ἐς πεντακοσίους ξὺν ὅπλοις καταλειφθέντες. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.33.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.33-0-23">8.33</a></p>
+      <p class="occurrence-context"> κἀκεῖνος λαβὼν τάς τε τῶν Κορινθίων πέντε καὶ ἕκτην Μεγαρίδα καὶ μίαν Ἑρμιονίδα καὶ
+              ἃς αὐτὸς Λακωνικὰς ἔχων ἦλθεν, ἔπλει ἐπὶ τῆς Μιλήτου πρὸς τὴν ναυαρχίαν, πολλὰ
+              ἀπειλήσας τοῖς Χίοις ἦ μὴν μὴ ἐπιβοηθήσειν, ἤν τι δέωνται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.61.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.61-1-9">8.61</a></p>
+      <p class="occurrence-context">ἔτυχον δὲ ἔτι ἐν Ῥόδῳ ὄντος Ἀστυόχου ἐκ τῆς Μιλήτου Λέοντά τε ἄνδρα Σπαρτιάτην, ὃς
+              Ἀντισθένει ἐπιβάτης ξυνεξῆλθε, τοῦτον κεκομισμένοι μετὰ τὸν Πεδαρίτου θάνατον ἄρχοντα
+              καὶ ναῦς δώδεκα, αἳ ἔτυχον φύλακες Μιλήτου οὖσαι, ὧν ἦσαν Θούριαι πέντε καὶ Συρακόσιαι
+              τέσσαρες καὶ μία Ἀναιῖτις καὶ μία Μιλησία καὶ Λέοντος μία. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.61.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.61-1-34">8.61</a></p>
+      <p class="occurrence-context">ἔτυχον δὲ ἔτι ἐν Ῥόδῳ ὄντος Ἀστυόχου ἐκ τῆς Μιλήτου Λέοντά τε ἄνδρα Σπαρτιάτην, ὃς
+              Ἀντισθένει ἐπιβάτης ξυνεξῆλθε, τοῦτον κεκομισμένοι μετὰ τὸν Πεδαρίτου θάνατον ἄρχοντα
+              καὶ ναῦς δώδεκα, αἳ ἔτυχον φύλακες Μιλήτου οὖσαι, ὧν ἦσαν Θούριαι πέντε καὶ Συρακόσιαι
+              τέσσαρες καὶ μία Ἀναιῖτις καὶ μία Μιλησία καὶ Λέοντος μία. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.62.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.62-0-9">8.62</a></p>
+      <p class="occurrence-context"> μετὰ δὲ τοῦτο εὐθὺς τοῦ Δερκυλίδου πεζῇ ἐκ τῆς Μιλήτου παρεξελθόντος Ἄβυδος ἐν τῷ
+              Ἑλλησπόντῳ ἀφίσταται πρὸς Δερκυλίδαν καὶ Φαρνάβαζον, καὶ Λάμψακος δυοῖν ἡμέραιν
+              ὕστερον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.75.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.75-2-49">8.75</a></p>
+      <p class="occurrence-context">ξυνώμνυσαν δὲ καὶ Σαμίων πάντες τὸν αὐτὸν ὅρκον οἱ ἐν τῇ ἡλικίᾳ, καὶ τὰ πράγματα
+              πάντα καὶ τὰ ἀποβησόμενα ἐκ τῶν κινδύνων ξυνεκοινώσαντο οἱ στρατιῶται τοῖς Σαμίοις,
+              νομίζοντες οὔτε ἐκείνοις ἀποστροφὴν σωτηρίας οὔτε σφίσιν εἶναι, ἀλλ᾽, ἐάν τε οἱ
+              τετρακόσιοι κρατήσωσιν ἐάν τε οἱ ἐκ Μιλήτου πολέμιοι, διαφθαρήσεσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.79.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.79-2-8">8.79</a></p>
+      <p class="occurrence-context">καὶ ἅμα (προῄσθοντο γὰρ αὐτοὺς ἐκ τῆς Μιλήτου ναυμαχησείοντας) προσεδέχοντο καὶ τὸν
+              Στρομβιχίδην ἐκ τοῦ Ἑλλησπόντου σφίσι ταῖς ἐκ τῆς Χίου ναυσὶν ἐπ’ Ἀβύδου ἀφικομέναις
+              προσβοηθήσειν· προυπέπεμπτο γὰρ αὐτῷ ἄγγελος. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.79.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.79-4-23">8.79</a></p>
+      <p class="occurrence-context">καὶ τῇ ὑστεραίᾳ μελλόντων αὐτῶν ἐπιπλεῖν τῇ Σάμῳ ἀγγέλλεται ὁ Στρομβιχίδης ταῖς ἀπὸ
+              τοῦ Ἑλλησπόντου ναυσὶν ἀφιγμένος· καὶ εὐθὺς ἀπέπλεον πάλιν ἐπὶ τῆς Μιλήτου. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.99.html?highlight=%CE%9C%CE%B9%CE%BB%CE%AE%CF%84%CE%BF%CF%85#tk-8.99-0-132">8.99</a></p>
+      <p class="occurrence-context">ὑπὸ δὲ τοὺς αὐτοὺς χρόνους τοῦ θέρους τούτου καὶ οἱ ἐν
+              τῇ Μιλήτῳ Πελοποννήσιοι, ὡς τροφήν τε οὐδεὶς ἐδίδου τῶν ὑπὸ Τισσαφέρνους τότε [ὅτε ἐπὶ
+              τὴν Ἄσπενδον παρῄει] προσταχθέντων, καὶ αἱ Φοίνισσαι νῆες οὐδὲ ὁ Τισσαφέρνης τέως που
+              ἧκον, ὅ τε Φίλιππος ὁ ξυμπεμφθεὶς αὐτῷ ἐπεστάλκει Μινδάρῳ τῷ ναυάρχῳ καὶ ἄλλος
+              Ἱπποκράτης, ἀνὴρ Σπαρτιάτης καὶ ὢν ἐν Φασήλιδι, ὅτι οὔτε αἱ νῆες παρέσοιντο πάντα τε
+              ἀδικοῖντο ὑπὸ Τισσαφέρνους, Φαρνάβαζός τε ἐπεκαλεῖτο αὐτοὺς καὶ ἦν πρόθυμος κομίσας
+              τὰς ναῦς καὶ αὐτὸς τὰς λοιπὰς ἔτι πόλεις τῆς ἑαυτοῦ ἀρχῆς ἀποστῆσαι τῶν Ἀθηναίων,
+              ὥσπερ καὶ ὁ Τισσαφέρνης, ἐλπίζων πλέον τι σχήσειν ἀπ’ αὐτοῦ, οὕτω δὴ ὁ Μίνδαρος πολλῷ
+              κόσμῳ καὶ ἀπὸ παραγγέλματος αἰφνιδίου, ὅπως λάθοι τοὺς ἐν Σάμῳ, ἄρας ἀπὸ τῆς Μιλήτου
+              ναυσὶ τρισὶ καὶ ἑβδομήκοντα ἔπλει ἐπὶ τὸν Ἑλλήσποντον (πρότερον δὲ ἐν τῷ αὐτῷ θέρει
+              τῷδε ἑκκαίδεκα ἐς αὐτὸν νῆες ἐσέπλευσαν, αἳ καὶ τῆς Χερσονήσου τι μέρος κατέδραμον)· 
+              χειμασθεὶς δὲ ἀνέμῳ καὶ ἀναγκασθεὶς καταίρει ἐς τὴν Ἴκαρον, καὶ μείνας ἐν αὐτῇ ὑπὸ
+              ἀπλοίας πέντε ἢ ἓξ ἡμέρας ἀφικνεῖται ἐς τὴν Χίον. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

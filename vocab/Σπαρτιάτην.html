@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Σπαρτιάτην</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>Σπαρτιάτην</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>Spartan</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (7)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.12.html?highlight=%CE%A3%CF%80%CE%B1%CF%81%CF%84%CE%B9%CE%AC%CF%84%CE%B7%CE%BD#tk-2.12-0-17">2.12</a></p>
+      <p class="occurrence-context">τοσαῦτα εἰπὼν καὶ διαλύσας τὸν ξύλλογον ὁ Ἀρχίδαμος
+              Μελήσιππον πρῶτον ἀποστέλλει ἐς τὰς Ἀθήνας τὸν Διακρίτου ἄνδρα Σπαρτιάτην, εἴ τι ἄρα
+              μᾶλλον ἐνδοῖεν οἱ Ἀθηναῖοι ὁρῶντες σφᾶς ἤδη ἐν ὁδῷ ὄντας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.9.html?highlight=%CE%A3%CF%80%CE%B1%CF%81%CF%84%CE%B9%CE%AC%CF%84%CE%B7%CE%BD#tk-5.9-8-11">5.9</a></p>
+      <p class="occurrence-context">καὶ αὐτός τε ἀνὴρ ἀγαθὸς γίγνου, ὥσπερ σε εἰκὸς ὄντα Σπαρτιάτην, καὶ ὑμεῖς, ὦ ἄνδρες
+              ξύμμαχοι, ἀκολουθήσατε ἀνδρείως, καὶ νομίσατε 〈τρία〉 εἶναι τοῦ καλῶς πολεμεῖν τὸ
+              ἐθέλειν καὶ τὸ αἰσχύνεσθαι καὶ 〈τὸ〉 τοῖς ἄρχουσι πείθεσθαι, καὶ τῇδε ὑμῖν τῇ
+              ἡμέρᾳ ἢ ἀγαθοῖς γενομένοις ἐλευθερίαν τε ὑπάρχειν καὶ Λακεδαιμονίων ξυμμάχοις
+              κεκλῆσθαι, ἢ Ἀθηναίων τε δούλοις, ἢν τὰ ἄριστα ἄνευ ἀνδραποδισμοῦ ἢ θανατώσεως
+              πράξητε, καὶ δουλείαν χαλεπωτέραν ἢ πρὶν εἴχετε, τοῖς δὲ λοιποῖς Ἕλλησι κωλυταῖς
+              γενέσθαι ἐλευθερώσεως. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.91.html?highlight=%CE%A3%CF%80%CE%B1%CF%81%CF%84%CE%B9%CE%AC%CF%84%CE%B7%CE%BD#tk-6.91-3-47">6.91</a></p>
+      <p class="occurrence-context">ὥστε μὴ περὶ τῆς Σικελίας τις οἰέσθω μόνον βουλεύειν, ἀλλὰ καὶ περὶ τῆς Πελοποννήσου,
+              εἰ μὴ ποιήσετε τάδε ἐν τάχει, στρατιάν τε ἐπὶ νεῶν πέμψετε τοιαύτην ἐκεῖσε οἵτινες
+              αὐτερέται κομισθέντες καὶ ὁπλιτεύσουσιν εὐθύς, καὶ ὃ τῆς στρατιᾶς ἔτι χρησιμώτερον
+              εἶναι νομίζω, ἄνδρα Σπαρτιάτην ἄρχοντα, ὡς ἂν τούς τε παρόντας ξυντάξῃ καὶ τοὺς μὴ
+              ᾽θέλοντας προσαναγκάσῃ· οὕτω γὰρ οἵ τε ὑπάρχοντες ὑμῖν φίλοι θαρσήσουσι μᾶλλον καὶ οἱ
+              ἐνδοιάζοντες ἀδεέστερον προσίασιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.19.html?highlight=%CE%A3%CF%80%CE%B1%CF%81%CF%84%CE%B9%CE%AC%CF%84%CE%B7%CE%BD#tk-7.19-2-50">7.19</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν ἐν τῇ Ἀττικῇ Πελοποννήσιοι καὶ οἱ ξύμμαχοι ἐτείχιζον, οἱ δ’ ἐν τῇ
+              Πελοποννήσῳ ἀπέστελλον περὶ τὸν αὐτὸν χρόνον ταῖς ὁλκάσι τοὺς ὁπλίτας ἐς τὴν Σικελίαν,
+              Λακεδαιμόνιοι μὲν τῶν τε Εἱλώτων ἐπιλεξάμενοι τοὺς βελτίστους καὶ τῶν νεοδαμωδῶν,
+              ξυναμφοτέρων ἐς ἑξακοσίους ὁπλίτας,καὶ Ἔκκριτον Σπαρτιάτην ἄρχοντα, Βοιωτοὶ δὲ
+              τριακοσίους ὁπλίτας, ὧν ἦρχον Ξένων τε καὶ Νίκων Θηβαῖοι καὶ Ἡγήσανδρος Θεσπιεύς. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.58.html?highlight=%CE%A3%CF%80%CE%B1%CF%81%CF%84%CE%B9%CE%AC%CF%84%CE%B7%CE%BD#tk-7.58-2-38">7.58</a></p>
+      <p class="occurrence-context">καὶ Ἑλληνικὰ μὲν ἔθνη τῶν ἐν Σικελίᾳ τοσάδε, Δωριῆς τε καὶ [οἱ] αὐτόνομοι πάντες,
+              ξυνεμάχουν, βαρβάρων δὲ Σικελοὶ μόνοι ὅσοι μὴ ἀφέστασαν πρὸς τοὺς Ἀθηναίους· τῶν δ᾽
+              ἔξω Σικελίας Ἑλλήνων Λακεδαιμόνιοι μὲν ἡγεμόνα Σπαρτιάτην παρεχόμενοι, νεοδαμώδεις δὲ
+              τοὺς ἄλλους καὶ Εἵλωτας [δύναται δὲ τὸ νεοδαμῶδες ἐλεύθερον ἤδη εἶναι], Κορίνθιοι δὲ
+              καὶ ναυσὶ καὶ πεζῷ μόνοι παραγενόμενοι καὶ Λευκάδιοι καὶ Ἀμπρακιῶται κατὰ τὸ ξυγγενές,
+              ἐκ δὲ Ἀρκαδίας μισθοφόροι ὑπὸ Κορινθίων ἀποσταλέντες καὶ Σικυώνιοι ἀναγκαστοὶ
+              στρατεύοντες, καὶ τῶν ἔξω Πελοποννήσου Βοιωτοί. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.11.html?highlight=%CE%A3%CF%80%CE%B1%CF%81%CF%84%CE%B9%CE%AC%CF%84%CE%B7%CE%BD#tk-8.11-1-69">8.11</a></p>
+      <p class="occurrence-context">παρῆσαν γὰρ καὶ τοῖς Πελοποννησίοις τῇ ὑστεραίᾳ οἵ τε Κορίνθιοι βοηθοῦντες ἐπὶ τὰς
+              ναῦς καὶ οὐ πολλῷ ὕστερον καὶ οἱ ἄλλοι πρόσχωροι. καὶ ὁρῶντες τὴν φυλακὴν ἐν χωρίῳ
+              ἐρήμῳ ἐπίπονον οὖσαν ἠπόρουν, καὶ ἐπενόησαν μὲν κατακαῦσαι τὰς ναῦς, ἔπειτα δὲ ἔδοξεν
+              αὐτοῖς ἀνελκύσαι καὶ τῷ πεζῷ προσκαθημένους φυλακὴν ἔχειν, ἕως ἄν τις παρατύχῃ διαφυγὴ
+              ἐπιτηδεία. ἔπεμψε δ’ αὐτοῖς καὶ Ἆγις αἰσθόμενος ταῦτα ἄνδρα Σπαρτιάτην Θέρμωνα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.61.html?highlight=%CE%A3%CF%80%CE%B1%CF%81%CF%84%CE%B9%CE%AC%CF%84%CE%B7%CE%BD#tk-8.61-1-13">8.61</a></p>
+      <p class="occurrence-context">ἔτυχον δὲ ἔτι ἐν Ῥόδῳ ὄντος Ἀστυόχου ἐκ τῆς Μιλήτου Λέοντά τε ἄνδρα Σπαρτιάτην, ὃς
+              Ἀντισθένει ἐπιβάτης ξυνεξῆλθε, τοῦτον κεκομισμένοι μετὰ τὸν Πεδαρίτου θάνατον ἄρχοντα
+              καὶ ναῦς δώδεκα, αἳ ἔτυχον φύλακες Μιλήτου οὖσαι, ὧν ἦσαν Θούριαι πέντε καὶ Συρακόσιαι
+              τέσσαρες καὶ μία Ἀναιῖτις καὶ μία Μιλησία καὶ Λέοντος μία. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

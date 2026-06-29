@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Βρασίδας</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>Βρασίδας</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>Brasidas</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (57)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.25.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-2.25-1-6">2.25</a></p>
+      <p class="occurrence-context">ἔτυχε δὲ περὶ τοὺς χώρους τούτους Βρασίδας ὁ Τέλλιδος ἀνὴρ Σπαρτιάτης φρουρὰν ἔχων,
+              καὶ αἰσθόμενος ἐβοήθει τοῖς ἐν τῷ χωρίῳ μετὰ ὁπλιτῶν ἑκατόν. διαδραμὼν δὲ τὸ τῶν
+              Ἀθηναίων στρατόπεδον ἐσκεδασμένον κατὰ τὴν χώραν καὶ πρὸς τὸ τεῖχος τετραμμένον
+              ἐσπίπτει ἐς τὴν Μεθώνην καὶ ὀλίγους τινὰς ἐν τῇ ἐσδρομῇ ἀπολέσας τῶν μεθ’ αὑτοῦ τήν τε
+              πόλιν περιεποίησε καὶ ἀπὸ τούτου τοῦ τολμήματος πρῶτος τῶν κατὰ τὸν πόλεμον ἐπῃνέθη ἐν
+              Σπάρτῃ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.86.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-2.86-5-5">2.86</a></p>
+      <p class="occurrence-context">ἔπειτα ὁ Κνῆμος καὶ ὁ Βρασίδας καὶ οἱ ἄλλοι τῶν Πελοποννησίων στρατηγοί, βουλόμενοι
+              ἐν τάχει τὴν ναυμαχίαν ποιῆσαι πρίν τι καὶ ἀπὸ τῶν Ἀθηναίων ἐπιβοηθῆσαι, ξυνεκάλεσαν
+              τοὺς στρατιώτας πρῶτον, καὶ ὁρῶντες αὐτῶν τοὺς πολλοὺς διὰ τὴν προτέραν ἧσσαν
+              φοβουμένους καὶ οὐ προθύμους ὄντας παρεκελεύσαντο καὶ ἔλεξαν τοιάδε. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.93.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-2.93-0-18">2.93</a></p>
+      <p class="occurrence-context">πρὶν δὲ διαλῦσαι τὸ ἐς Κόρινθόν τε καὶ τὸν Κρισαῖον
+              κόλπον ἀναχωρῆσαν ναυτικόν, ὁ Κνῆμος καὶ ὁ Βρασίδας καὶ οἱ ἄλλοι ἄρχοντες τῶν
+              Πελοποννησίων ἀρχομένου τοῦ χειμῶνος ἐβούλοντο διδαξάντων Μεγαρέων ἀποπειρᾶσαι τοῦ
+              Πειραιῶς τοῦ λιμένος τῶν Ἀθηναίων· ἦν δὲ ἀφύλακτος καὶ ἄκλῃστος εἰκότως διὰ τὸ
+              ἐπικρατεῖν πολὺ τῷ ναυτικῷ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.69.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-3.69-1-46">3.69</a></p>
+      <p class="occurrence-context">ἐβούλοντο γὰρ οἱ Λακεδαιμόνιοι, ὡς τῆς Λέσβου ἡμαρτήκεσαν, πλέον τὸ ναυτικὸν
+              ποιήσαντες ἐς τὴν Κέρκυραν πλεῦσαι στασιάζουσαν, δώδεκα μὲν ναυσὶ μόναις παρόντων
+              Ἀθηναίων περὶ Ναύπακτον, πρὶν δὲ πλέον τι ἐπιβοηθῆσαι ἐκ τῶν Ἀθηνῶν ναυτικόν, ὅπως
+              προφθάσωσι, καὶ παρεσκευάζοντο ὅ τε Βρασίδας καὶ ὁ Ἀλκίδας πρὸς ταῦτα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.76.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-3.76-0-48">3.76</a></p>
+      <p class="occurrence-context">τῆς δὲ στάσεως ἐν τούτῳ οὔσης τετάρτῃ ἢ πέμπτῃ ἡμέρᾳ
+              μετὰ τὴν τῶν ἀνδρῶν ἐς τὴν νῆσον διακομιδὴν αἱ ἐκ τῆς Κυλλήνης Πελοποννησίων νῆες,
+              μετὰ τὸν ἐκ τῆς Ἰωνίας πλοῦν ἔφορμοι οὖσαι, παραγίγνονται τρεῖς καὶ πεντήκοντα· ἦρχε
+              δὲ αὐτῶν Ἀλκίδας, ὅσπερ καὶ πρότερον, καὶ Βρασίδας αὐτῷ ξύμβουλος ἐπέπλει. ὁρμισάμενοι
+              δὲ ἐς Σύβοτα λιμένα τῆς ἠπείρου ἅμα ἕῳ ἐπέπλεον τῇ Κερκύρᾳ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.102.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.102-0-5">4.102</a></p>
+      <p class="occurrence-context">τοῦ δ’ αὐτοῦ χειμῶνος Βρασίδας ἔχων τοὺς ἐπὶ Θρᾴκης
+              ξυμμάχους ἐστράτευσεν ἐς Ἀμφίπολιν τὴν ἐπὶ Στρυμόνι ποταμῷ Ἀθηναίων ἀποικίαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.103.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.103-0-4">4.103</a></p>
+      <p class="occurrence-context">ἐπὶ ταύτην οὖν ὁ Βρασίδας ἄρας ἐξ Ἀρνῶν τῆς Χαλκιδικῆς
+              ἐπορεύετο τῷ στρατῷ. καὶ ἀφικόμενος περὶ δείλην ἐπὶ τὸν Αὐλῶνα καὶ Βορμίσκον, ᾗ ἡ
+              Βόλβη λίμνη ἐξίησιν ἐς θάλασσαν, καὶ δειπνοποιησάμενος ἐχώρει τὴν νύκτα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.103.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.103-3-25">4.103</a></p>
+      <p class="occurrence-context">μάλιστα δὲ οἱ Ἀργίλιοι, ἐγγύς τε προσοικοῦντες καὶ αἰεί ποτε τοῖς Ἀθηναίοις ὄντες
+              ὕποπτοι καὶ ἐπιβουλεύοντες τῷ χωρίῳ, ἐπειδὴ παρέτυχεν ὁ καιρὸς καὶ Βρασίδας ἦλθεν,
+              ἔπραξάν τε ἐκ πλέονος πρὸς τοὺς ἐμπολιτεύοντας σφῶν ἐκεῖ ὅπως ἐνδοθήσεται ἡ πόλις, καὶ
+              τότε δεξάμενοι αὐτὸν τῇ πόλει καὶ ἀποστάντες τῶν Ἀθηναίων ἐκείνῃ τῇ νυκτὶ κατέστησαν
+              τὸν στρατὸν πρὸ ἕω ἐπὶ τὴν γέφυραν τοῦ ποταμοῦ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.103.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.103-4-24">4.103</a></p>
+      <p class="occurrence-context">ἀπέχει δὲ τὸ πόλισμα πλέον τῆς διαβάσεως, καὶ οὐ καθεῖτο τείχη ὥσπερ νῦν, φυλακὴ δέ
+              τις βραχεῖα καθειστήκει· ἣν βιασάμενος ῥᾳδίως ὁ Βρασίδας, ἅμα μὲν τῆς προδοσίας οὔσης,
+              ἅμα δὲ καὶ χειμῶνος ὄντος καὶ ἀπροσδοκήτοις προσπεσών, διέβη τὴν γέφυραν, καὶ τὰ ἔξω
+              τῶν Ἀμφιπολιτῶν οἰκούντων κατὰ πᾶν τὸ χωρίον εὐθὺς εἶχεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.105.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.105-0-4">4.105</a></p>
+      <p class="occurrence-context">ἐν τούτῳ δὲ ὁ Βρασίδας δεδιὼς καὶ τὴν ἀπὸ τῆς Θάσου τῶν
+              νεῶν βοήθειαν καὶ πυνθανόμενος τὸν Θουκυδίδην κτῆσίν τε ἔχειν τῶν χρυσείων μετάλλων
+              ἐργασίας ἐν τῇ περὶ ταῦτα Θρᾴκῃ καὶ ἀπ’ αὐτοῦ δύνασθαι ἐν τοῖς πρώτοις τῶν ἠπειρωτῶν,
+              ἠπείγετο προκατασχεῖν, εἰ δύναιτο, τὴν πόλιν, μὴ ἀφικνουμένου αὐτοῦ τὸ πλῆθος τῶν
+              Ἀμφιπολιτῶν, ἐλπίσαν ἐκ θαλάσσης ξυμμαχικὸν καὶ ἀπὸ τῆς Θρᾴκης ἀγείραντα αὐτὸν
+              περιποιήσειν σφᾶς, οὐκέτι προσχωροίη. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.106.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.106-3-4">4.106</a></p>
+      <p class="occurrence-context">καὶ τὴν μὲν Ἀμφίπολιν Βρασίδας ἄρτι εἶχε, τὴν δὲ Ἠιόνα παρὰ νύκτα ἐγένετο λαβεῖν· εἰ
+              γὰρ μὴ ἐβοήθησαν αἱ νῆες διὰ τάχους, ἅμα ἕῳ ἂν εἴχετο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.107.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.107-0-19">4.107</a></p>
+      <p class="occurrence-context">μετὰ δὲ τοῦτο ὁ μὲν τὰ ἐν τῇ Ἠιόνι καθίστατο, ὅπως καὶ
+              τὸ αὐτίκα, ἢν ἐπίῃ ὁ Βρασίδας, καὶ τὸ ἔπειτα ἀσφαλῶς ἕξει, δεξάμενος τοὺς ἐθελήσαντας
+              ἐπιχωρῆσαι ἄνωθεν κατὰ τὰς σπονδάς· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.108.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.108-1-2">4.108</a></p>
+      <p class="occurrence-context">ὁ γὰρ Βρασίδας ἔν τε τοῖς ἄλλοις μέτριον ἑαυτὸν παρεῖχε, καὶ ἐν τοῖς λόγοις πανταχοῦ
+              ἐδήλου ὡς ἐλευθερώσων τὴν Ἑλλάδα ἐκπεμφθείη. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.109.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.109-0-23">4.109</a></p>
+      <p class="occurrence-context">τοῦ δ’ αὐτοῦ χειμῶνος Μεγαρῆς τε τὰ μακρὰ τείχη, ἃ σφῶν
+              οἱ Ἀθηναῖοι εἶχον, κατέσκαψαν ἑλόντες ἐς ἔδαφος, καὶ Βρασίδας μετὰ τὴν Ἀμφιπόλεως
+              ἅλωσιν ἔχων τοὺς ξυμμάχους στρατεύει ἐπὶ τὴν Ἀκτὴν καλουμένην. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.11.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.11-3-3">4.11</a></p>
+      <p class="occurrence-context">πάντων δὲ φανερώτατος Βρασίδας ἐγένετο. τριηραρχῶν γὰρ καὶ ὁρῶν τοῦ χωρίου χαλεποῦ
+              ὄντος τοὺς τριηράρχους καὶ κυβερνήτας, εἴ που καὶ δοκοίη δυνατὸν εἶναι σχεῖν,
+              ἀποκνοῦντας καὶ φυλασσομένους τῶν νεῶν μὴ ξυντρίψωσιν, ἐβόα λέγων ὡς οὐκ εἰκὸς εἴη
+              ξύλων φειδομένους τοὺς πολεμίους ἐν τῇ χώρᾳ περιιδεῖν τεῖχος πεποιημένους, ἀλλὰ τάς τε
+              σφετέρας ναῦς βιαζομένους τὴν ἀπόβασιν καταγνύναι ἐκέλευε, καὶ τοὺς ξυμμάχους μὴ
+              ἀποκνῆσαι ἀντὶ μεγάλων εὐεργεσιῶν τὰς ναῦς τοῖς Λακεδαιμονίοις ἐν τῷ παρόντι
+              ἐπιδοῦναι, ὀκείλαντας δὲ καὶ παντὶ τρόπῳ ἀποβάντας τῶν τε ἀνδρῶν καὶ τοῦ χωρίου
+              κρατῆσαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.111.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.111-0-2">4.111</a></p>
+      <p class="occurrence-context"> ὁ δὲ Βρασίδας τῷ μὲν ἄλλῳ στρατῷ ἡσύχαζεν ὀλίγον προελθών, ἑκατὸν δὲ πελταστὰς
+              προπέμπει, ὅπως, ὁπότε πύλαι τινὲς ἀνοιχθεῖεν καὶ τὸ σημεῖον ἀρθείη ὃ ξυνέκειτο,
+              πρῶτοι ἐσδράμοιεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.112.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.112-0-2">4.112</a></p>
+      <p class="occurrence-context"> καὶ ὁ Βρασίδας ἰδὼν τὸ ξύνθημα ἔθει δρόμῳ, ἀναστήσας τὸν στρατὸν ἐμβοήσαντάς τε
+              ἁθρόον καὶ ἔκπληξιν πολλὴν τοῖς ἐν τῇ πόλει παρασχόντας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.112.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.112-2-0">4.112</a></p>
+      <p class="occurrence-context">Βρασίδας μὲν οὖν καὶ τὸ πλῆθος εὐθὺς ἄνω καὶ ἐπὶ τὰ μετέωρα τῆς πόλεως ἐτράπετο,
+              βουλόμενος κατ’ ἄκρας καὶ βεβαίως ἑλεῖν αὐτήν· ὁ δὲ ἄλλος ὅμιλος κατὰ πάντα ὁμοίως
+              ἐσκεδάννυντο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.114.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.114-0-10">4.114</a></p>
+      <p class="occurrence-context"> γεγενημένης δὲ ἡμέρας ἤδη καὶ βεβαίως τῆς πόλεως ἐχομένης ὁ Βρασίδας τοῖς μὲν μετὰ
+              τῶν Ἀθηναίων Τορωναίοις καταπεφευγόσι κήρυγμα ἐποιήσατο τὸν βουλόμενον ἐπὶ τὰ ἑαυτοῦ
+              ἐξελθόντα ἀδεῶς πολιτεύειν, τοῖς δὲ Ἀθηναίοις κήρυκα προσπέμψας ἐξιέναι ἐκέλευεν ἐκ
+              τῆς Ληκύθου ὑποσπόνδους καὶ τὰ ἑαυτῶν ἔχοντας ὡς οὔσης Χαλκιδέων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.116.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.116-0-2">4.116</a></p>
+      <p class="occurrence-context"> καὶ ὁ Βρασίδας ὡς ᾔσθετο αὐτοὺς ἀπολείποντάς τε τὰς ἐπάλξεις καὶ τὸ γιγνόμενον ὁρῶν,
+              ἐπιφερόμενος τῷ στρατῷ εὐθὺς τὸ τείχισμα λαμβάνει, καὶ ὅσους ἐγκατέλαβε διέφθειρεν.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.116.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.116-1-21">4.116</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν Ἀθηναῖοι τοῖς τε πλοίοις καὶ ταῖς ναυσὶ τούτῳ τῷ τρόπῳ ἐκλιπόντες τὸ
+              χωρίον ἐς Παλλήνην διεκομίσθησαν· ὁ δὲ Βρασίδας (ἔστι γὰρ ἐν τῇ Ληκύθῳ Ἀθηνᾶς ἱερόν,
+              καὶ ἔτυχε κηρύξας, ὅτε ἔμελλε προσβαλεῖν,τῷ ἐπιβάντι πρώτῳ τοῦ τείχους τριάκοντα μνᾶς
+              ἀργυρίου δώσειν) νομίσας ἄλλῳ τινὶ τρόπῳ ἢ ἀνθρωπείῳ τὴν ἅλωσιν γενέσθαι, τάς τε
+              τριάκοντα μνᾶς τῇ θεῷ ἀπέδωκεν ἐς τὸ ἱερὸν καὶ τὴν Λήκυθον καθελὼν καὶ ἀνασκευάσας
+              τέμενος ἀνῆκεν ἅπαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.117.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.117-1-11">4.117</a></p>
+      <p class="occurrence-context">τοὺς γὰρ δὴ ἄνδρας περὶ πλέονος ἐποιοῦντο κομίσασθαι, ὡς ἔτι Βρασίδας ηὐτύχει· καὶ
+              ἔμελλον ἐπὶ μεῖζον χωρήσαντος αὐτοῦ καὶ ἀντίπαλα καταστήσαντος τῶν μὲν στέρεσθαι, τοῖς
+              δ’ ἐκ τοῦ ἴσου ἀμυνόμενοι κινδυνεύσειν καὶ κρατήσειν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.120.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.120-1-5">4.120</a></p>
+      <p class="occurrence-context">ἀποστᾶσι δ’ αὐτοῖς ὁ Βρασίδας διέπλευσε νυκτὸς ἐς τὴν Σκιώνην, τριήρει μὲν φιλίᾳ
+              προπλεούσῃ, αὐτὸς δὲ ἐν κελητίῳ ἄπωθεν ἐφεπόμενος, ὅπως, εἰ μέν τινι τοῦ κέλητος
+              μείζονι πλοίῳ περιτυγχάνοι, ἡ τριήρης ἀμύνοι αὐτῷ, ἀντιπάλου δὲ ἄλλης τριήρους
+              ἐπιγενομένης οὐ πρὸς τὸ ἔλασσον νομίζων τρέψεσθαι, ἀλλ’ ἐπὶ τὴν ναῦν, καὶ ἐν τούτῳ
+              αὑτὸν διασώσειν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.122.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.122-2-23">4.122</a></p>
+      <p class="occurrence-context">Ἀριστώνυμος δὲ τοῖς μὲν ἄλλοις κατῄνει, Σκιωναίους δὲ αἰσθόμενος ἐκ λογισμοῦ τῶν
+              ἡμερῶν ὅτι ὕστερον ἀφεστήκοιεν, οὐκ ἔφη ἐνσπόνδους ἔσεσθαι. Βρασίδας δὲ ἀντέλεγε
+              πολλά, ὡς πρότερον, καὶ οὐκ ἀφίει τὴν πόλιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.123.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.123-0-19">4.123</a></p>
+      <p class="occurrence-context">ἐν τούτῳ δὲ Μένδη ἀφίσταται αὐτῶν, πόλις ἐν τῇ Παλλήνῃ,
+              Ἐρετριῶν ἀποικία. καὶ αὐτοὺς ἐδέξατο ὁ Βρασίδας, οὐ νομίζων ἀδικεῖν, ὅτι ἐν τῇ
+              ἐκεχειρίᾳ φανερῶς προσεχώρησαν· ἔστι γὰρ ἃ καὶ αὐτὸς ἐνεκάλει τοῖς Ἀθηναίοις
+              παραβαίνειν τὰς σπονδάς. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.123.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.123-3-1">4.123</a></p>
+      <p class="occurrence-context">καὶ Βρασίδας προσδεχόμενος τὸν ἐπίπλουν αὐτῶν ὑπεκκομίζει ἐς Ὄλυνθον τὴν Χαλκιδικὴν
+              παῖδας καὶ γυναῖκας τῶν Σκιωναίων καὶ Μενδαίων, καὶ τῶν Πελοποννησίων αὐτοῖς
+              πεντακοσίους ὁπλίτας διέπεμψε καὶ πελταστὰς τριακοσίους Χαλκιδέων, ἄρχοντά τε τῶν
+              ἁπάντων Πολυδαμίδαν. καὶ οἱ μὲν τὰ περὶ σφᾶς αὐτούς, ὡς ἐν τάχει παρεσομένων τῶν
+              Ἀθηναίων, κοινῇ ηὐτρεπίζοντο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.124.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.124-0-0">4.124</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ καὶ Περδίκκας ἐν τούτῳ στρατεύουσιν ἅμα ἐπὶ
+              Ἀρραβαῖον τὸ δεύτερον ἐς Λύγκον. καὶ ἦγον ὁ μὲν ὧν ἐκράτει Μακεδόνων τὴν δύναμιν καὶ
+              τῶν ἐνοικούντων Ἑλλήνων ὁπλίτας, ὁ δὲ πρὸς τοῖς αὐτοῦ περιλοίποις τῶν Πελοποννησίων
+              Χαλκιδέας καὶ Ἀκανθίους καὶ τῶν ἄλλων κατὰ δύναμιν ἑκάστων. ξύμπαν δὲ τὸ ὁπλιτικὸν τῶν
+              Ἑλλήνων τρισχίλιοι μάλιστα, ἱππῆς δ’ οἱ πάντες ἠκολούθουν Μακεδόνων ξὺν Χαλκιδεῦσιν
+              ὀλίγου ἐς χιλίους, καὶ ἄλλος ὅμιλος τῶν βαρβάρων πολύς. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.124.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.124-2-27">4.124</a></p>
+      <p class="occurrence-context">καὶ ἐχόντων τῶν μὲν πεζῶν λόφον ἑκατέρωθεν, πεδίου δὲ τοῦ μέσου ὄντος, οἱ ἱππῆς ἐς
+              αὐτὸ καταδραμόντες ἱππομάχησαν πρῶτα ἀμφοτέρων, ἔπειτα δὲ καὶ ὁ Βρασίδας καὶ ὁ
+              Περδίκκας, προελθόντων προτέρων ἀπὸ τοῦ λόφου μετὰ τῶν ἱππέων τῶν Λυγκηστῶν ὁπλιτῶν
+              καὶ ἑτοίμων ὄντων μάχεσθαι, ἀντεπαγαγόντες καὶ αὐτοὶ ξυνέβαλον καὶ ἔτρεψαν τοὺς
+              Λυγκηστάς, καὶ πολλοὺς μὲν διέφθειραν, οἱ δὲ λοιποὶ διαφυγόντες πρὸς τὰ μετέωρα
+              ἡσύχαζον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.124.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.124-3-37">4.124</a></p>
+      <p class="occurrence-context">μετὰ δὲ τοῦτο τροπαῖον στήσαντες δύο μὲν ἢ τρεῖς ἡμέρας ἐπέσχον, τοὺς Ἰλλυριοὺς
+              μένοντες, οἳ ἔτυχον τῷ Περδίκκᾳ μισθοῦ μέλλοντες ἥξειν· ἔπειτα ὁ Περδίκκας ἐβούλετο
+              προϊέναι ἐπὶ τὰς τοῦ Ἀρραβαίου κώμας καὶ μὴ καθῆσθαι, Βρασίδας δὲ τῆς τε Μένδης
+              περιορώμενος, μὴ τῶν Ἀθηναίων πρότερον ἐπιπλευσάντων τι πάθῃ, καὶ ἅμα τῶν Ἰλλυριῶν οὐ
+              παρόντων, οὐ πρόθυμος ἦν, ἀλλὰ ἀναχωρεῖν μᾶλλον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.125.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.125-1-0">4.125</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ ἅμα τῇ ἕῳ ὡς εἶδε τοὺς Μακεδόνας προκεχωρηκότας τούς τε Ἰλλυριοὺς καὶ τὸν
+              Ἀρραβαῖον μέλλοντας ἐπιέναι, ξυναγαγὼν καὶ αὐτὸς ἐς τετράγωνον τάξιν τοὺς ὁπλίτας καὶ
+              τὸν ψιλὸν ὅμιλον ἐς μέσον λαβὼν διενοεῖτο ἀναχωρεῖν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.127.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.127-0-2">4.127</a></p>
+      <p class="occurrence-context">τοιαῦτα ὁ Βρασίδας παραινέσας ὑπῆγε τὸ στράτευμα. οἱ δὲ
+              βάρβαροι ἰδόντες πολλῇ βοῇ καὶ θορύβῳ προσέκειντο, νομίσαντες φεύγειν τε αὐτὸν καὶ
+              καταλαβόντες διαφθερεῖν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.128.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.128-2-0">4.128</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ ὡς ἀντελάβετο τῶν μετεώρων, κατὰ ἀσφάλειαν μᾶλλον ἰὼν αὐθημερὸν
+              ἀφικνεῖται ἐς Ἄρνισαν πρῶτον τῆς Περδίκκου ἀρχῆς. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.129.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.129-0-0">4.129</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ ἀναχωρήσας ἐκ Μακεδονίας ἐς Τορώνην
+              καταλαμβάνει Ἀθηναίους Μένδην ἤδη ἔχοντας, καὶ αὐτοῦ ἡσυχάζων ἐς μὲν τὴν Παλλήνην
+              ἀδύνατος ἤδη ἐνόμιζεν εἶναι διαβὰς τιμωρεῖν, τὴν δὲ Τορώνην ἐν φυλακῇ εἶχεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.135.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.135-0-7">4.135</a></p>
+      <p class="occurrence-context">ἀπεπείρασε δὲ τοῦ αὐτοῦ χειμῶνος καὶ ὁ Βρασίδας
+              τελευτῶντος καὶ πρὸς ἔαρ ἤδη Ποτειδαίας. προσελθὼν γὰρ νυκτὸς καὶ κλίμακα προσθεὶς
+              μέχρι μὲν τούτου ἔλαθεν· τοῦ γὰρ κώδωνος παρενεχθέντος οὕτως ἐς τὸ διάκενον, πρὶν
+              ἐπανελθεῖν τὸν παραδιδόντα αὐτόν, ἡ πρόσθεσις ἐγένετο· ἔπειτα μέντοι εὐθὺς αἰσθομένων,
+              πρὶν προσβῆναι, ἀπήγαγε πάλιν κατὰ τάχος τὴν στρατιὰν καὶ οὐκ ἀνέμεινεν ἡμέραν
+              γενέσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.70.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.70-0-0">4.70</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ ὁ Τέλλιδος Λακεδαιμόνιος κατὰ τοῦτον τὸν
+              χρόνον ἐτύγχανε περὶ Σικυῶνα καὶ Κόρινθον ὤν, ἐπὶ Θρᾴκης στρατείαν παρασκευαζόμενος.
+              καὶ ὡς ᾔσθετο τῶν τειχῶν τὴν ἅλωσιν, δείσας περί τε τοῖς ἐν τῇ Νισαίᾳ Πελοποννησίοις
+              καὶ μὴ τὰ Μέγαρα ληφθῇ, πέμπει ἔς τε τοὺς Βοιωτοὺς κελεύων κατὰ τάχος στρατιᾷ
+              ἀπαντῆσαι ἐπὶ Τριποδίσκον (ἔστι δὲ κώμη τῆς Μεγαρίδος ὄνομα τοῦτο ἔχουσα ὑπὸ τῷ ὄρει
+              τῇ Γερανείᾳ), καὶ αὐτὸς ἔχων ἦλθεν ἑπτακοσίους μὲν καὶ δισχιλίους Κορινθίων ὁπλίτας,
+              Φλειασίων δὲ τετρακοσίους, Σικυωνίων δὲ ἑξακοσίους, καὶ τοὺς μεθ’ αὑτοῦ ὅσοι ἤδη
+              ξυνειλεγμένοι ἦσαν, οἰόμενος τὴν Νίσαιαν ἔτι καταλήψεσθαι ἀνάλωτον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.71.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.71-1-28">4.71</a></p>
+      <p class="occurrence-context">ἤλπιζον γὰρ καὶ μάχην ἑκάτεροι ἔσεσθαι τῶν τε Ἀθηναίων καὶ τῶν προσβοηθησάντων, καὶ
+              οὕτω σφίσιν ἀσφαλεστέρως ἔχειν, οἷς τις εἴη εὔνους, κρατήσασι προσχωρῆσαι· ὁ δὲ
+              Βρασίδας ὡς οὐκ ἔπειθεν, ἀνεχώρησε πάλιν ἐς τὸ ἄλλο στράτευμα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.73.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.73-0-3">4.73</a></p>
+      <p class="occurrence-context">μετὰ δὲ τοῦτο Βρασίδας καὶ τὸ στράτευμα ἐχώρουν
+              ἐγγυτέρω τῆς θαλάσσης καὶ τῆς τῶν Μεγαρέων πόλεως, καὶ καταλαβόντες χωρίον ἐπιτήδειον
+              παραταξάμενοι ἡσύχαζον, οἰόμενοι σφίσιν ἐπιέναι τοὺς Ἀθηναίους καὶ τοὺς Μεγαρέας
+              ἐπιστάμενοι περιορωμένους ὁποτέρων ἡ νίκη ἔσται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.78.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.78-0-0">4.78</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ κατὰ τὸν αὐτὸν χρόνον τοῦ θέρους
+              πορευόμενος ἑπτακοσίοις καὶ χιλίοις ὁπλίταις ἐς τὰ ἐπὶ Θρᾴκης ἐπειδὴ ἐγένετο ἐν
+              Ἡρακλείᾳ τῇ ἐν Τραχῖνι καί, προπέμψαντος αὐτοῦ ἄγγελον ἐς Φάρσαλον παρὰ τοὺς
+              ἐπιτηδείους, ἀξιοῦντος διάγειν ἑαυτὸν καὶ τὴν στρατιάν, ἦλθον ἐς Μελίτειαν τῆς Ἀχαΐας
+              Πάναιρός τε καὶ Δῶρος καὶ Ἱππολοχίδας καὶ Τορύλαος καὶ Στρόφακος πρόξενος ὢν
+              Χαλκιδέων, τότε δὴ ἐπορεύετο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.78.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.78-3-20">4.78</a></p>
+      <p class="occurrence-context">οἱ δὲ ἄγοντες οὔτε ἀκόντων ἔφασαν διάξειν, αἰφνίδιόν τε παραγενόμενον ξένοι ὄντες
+              κομίζειν. ἔλεγε δὲ καὶ αὐτὸς ὁ Βρασίδας τῇ Θεσσαλῶν γῇ καὶ αὐτοῖς φίλος ὢν ἰέναι καὶ
+              Ἀθηναίοις πολεμίοις οὖσι καὶ οὐκ ἐκείνοις ὅπλα ἐπιφέρειν, Θεσσαλοῖς τε οὐκ εἰδέναι καὶ
+              Λακεδαιμονίοις ἔχθραν οὖσαν ὥστε τῇ ἀλλήλων γῇ μὴ χρῆσθαι, νῦν τε ἀκόντων ἐκείνων οὐκ
+              ἂν προελθεῖν (οὐδὲ γὰρ ἂν δύνασθαι), οὐ μέντοι ἀξιοῦν γε εἴργεσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.79.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.79-0-3">4.79</a></p>
+      <p class="occurrence-context"> τούτῳ τῷ τρόπῳ Βρασίδας Θεσσαλίαν φθάσας διέδραμε πρίν τινα κωλύειν παρασκευάσασθαι,
+              καὶ ἀφίκετο ὡς Περδίκκαν καὶ ἐς τὴν Χαλκιδικήν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.83.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.83-1-14">4.83</a></p>
+      <p class="occurrence-context">ἐπεὶ δὲ ἐγένετο τῷ στρατῷ μετὰ τοῦ Βρασίδου ἐπὶ τῇ ἐσβολῇ τῆς Λύγκου, Βρασίδας λόγοις
+              ἔφη βούλεσθαι πρῶτον ἐλθὼν πρὸ πολέμου Ἀρραβαῖον ξύμμαχον Λακεδαιμονίων, ἢν δύνηται,
+              ποιῆσαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.83.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.83-3-31">4.83</a></p>
+      <p class="occurrence-context">ἅμα δέ τι καὶ εἰρήκεσαν τοιοῦτον οἱ παρὰ τοῦ Περδίκκου ἐν τῇ Λακεδαίμονι, ὡς πολλὰ
+              αὐτοῖς τῶν περὶ αὑτὸν χωρίων ξύμμαχα ποιήσοι, ὥστε ἐκ τοῦ τοιούτου κοινῇ μᾶλλον ὁ
+              Βρασίδας τὰ τοῦ Ἀρραβαίου ἠξίου πράσσειν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.84.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.84-0-7">4.84</a></p>
+      <p class="occurrence-context">ἐν δὲ τῷ αὐτῷ θέρει εὐθὺς ὁ Βρασίδας ἔχων καὶ Χαλκιδέας
+              ἐπὶ Ἄκανθον τὴν Ἀνδρίων ἀποικίαν ὀλίγον πρὸ τρυγήτου ἐστράτευσεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.88.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-4.88-0-2">4.88</a></p>
+      <p class="occurrence-context">ὁ μὲν Βρασίδας τοσαῦτα εἶπεν. οἱ δὲ Ἀκάνθιοι,πολλῶν
+              λεχθέντων πρότερον ἐπ’ ἀμφότερα, κρύφα διαψηφισάμενοι, διά τε τὸ ἐπαγωγὰ εἰπεῖν τὸν
+              Βρασίδαν καὶ περὶ τοῦ καρποῦ φόβῳ ἔγνωσαν οἱ πλείους ἀφίστασθαι Ἀθηναίων, καὶ
+              πιστώσαντες αὐτὸν τοῖς ὅρκοις οὓς τὰ τέλη τῶν Λακεδαιμονίων ὀμόσαντα αὐτὸν ἐξέπεμψαν,
+              ἦ μὴν ἔσεσθαι ξυμμάχους αὐτονόμους οὓς ἂν προσαγάγηται, οὕτω δέχονται τὸν στρατόν.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.10.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.10-0-2">5.10</a></p>
+      <p class="occurrence-context">ὁ μὲν Βρασίδας τοσαῦτα εἰπὼν τήν τε ἔξοδον
+              παρεσκευάζετο αὐτὸς καὶ τοὺς ἄλλους μετὰ τοῦ Κλεαρίδα καθίστη ἐπὶ τὰς Θρᾳκίας
+              καλουμένας τῶν πυλῶν, ὅπως ὥσπερ εἴρητο ἐπεξίοιεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.10.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.10-4-2">5.10</a></p>
+      <p class="occurrence-context">κἀν τούτῳ Βρασίδας ὡς ὁρᾷ τὸν καιρὸν καὶ τὸ στράτευμα τῶν Ἀθηναίων κινούμενον, λέγει
+              τοῖς μεθ’ ἑαυτοῦ καὶ τοῖς ἄλλοις ὅτι ‘οἱ ἄνδρες ἡμᾶς οὐ μενοῦσιν. δῆλοι δὲ τῶν τε
+              δοράτων τῇ κινήσει καὶ τῶν κεφαλῶν· οἷς γὰρ ἂν τοῦτο γίγνηται, οὐκ εἰώθασι μένειν τοὺς
+              ἐπιόντας. ἀλλὰ τάς τε πύλας τις ἀνοιγέτω ἐμοὶ ἃς εἴρηται, καὶ ἐπεξίωμεν ὡς τάχιστα
+              θαρσοῦντες.’ </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.10.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.10-7-21">5.10</a></p>
+      <p class="occurrence-context">καὶ τὸ μὲν εὐώνυμον κέρας αὐτῶν τὸ πρὸς τὴν Ἠιόνα, ὅπερ δὴ καὶ προυκεχωρήκει, εὐθὺς
+              ἀπορραγὲν ἔφευγεν· καὶ ὁ Βρασίδας ὑποχωροῦντος ἤδη αὐτοῦ ἐπιπαριὼν τῷ δεξιῷ
+              τιτρώσκεται, καὶ πεσόντα αὐτὸν οἱ μὲν Ἀθηναῖοι οὐκ αἰσθάνονται, οἱ δὲ πλησίον ἄραντες
+              ἀπήνεγκαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.110.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.110-1-22">5.110</a></p>
+      <p class="occurrence-context">καὶ εἰ τοῦδε σφάλλοιντο, τράποιντ’ ἂν καὶ ἐς τὴν γῆν ὑμῶν καὶ ἐπὶ τοὺς λοιποὺς τῶν
+              ξυμμάχων, ὅσους μὴ Βρασίδας ἐπῆλθεν· καὶ οὐ περὶ τῆς μὴ προσηκούσης μᾶλλον ἢ τῆς
+              οἰκειοτέρας ξυμμαχίδος τε καὶ γῆς ὁ πόνος ὑμῖν ἔσται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.16.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.16-0-15">5.16</a></p>
+      <p class="occurrence-context"> ἐπειδὴ δὲ καὶ ἡ ἐν Ἀμφιπόλει ἧσσα τοῖς Ἀθηναίοις ἐγεγένητο καὶ ἐτεθνήκει Κλέων τε
+              καὶ Βρασίδας, οἵπερ ἀμφοτέρωθεν μάλιστα ἠναντιοῦντο τῇ εἰρήνῃ, ὁ μὲν διὰ τὸ εὐτυχεῖν
+              τε καὶ τιμᾶσθαι ἐκ τοῦ πολεμεῖν, ὁ δὲ γενομένης ἡσυχίας καταφανέστερος νομίζων ἂν
+              εἶναι κακουργῶν καὶ ἀπιστότερος διαβάλλων, τότε δὴ ἑκατέρᾳ τῇ πόλει σπεύδοντες τὰ
+              μάλιστα τὴν ἡγεμονίαν Πλειστοάναξ τε ὁ Παυσανίου βασιλεὺς Λακεδαιμονίων καὶ Νικίας ὁ
+              Νικηράτου, πλεῖστα τῶν τότε εὖ φερόμενος ἐν στρατηγίαις, πολλῷ δὴ μᾶλλον προυθυμοῦντο,
+              Νικίας μὲν βουλόμενος, ἐν ᾧ ἀπαθὴς ἦν καὶ ἠξιοῦτο, διασώσασθαι τὴν εὐτυχίαν, καὶ ἔς τε
+              τὸ αὐτίκα πόνων πεπαῦσθαι καὶ αὐτὸς καὶ τοὺς πολίτας παῦσαι καὶ τῷ μέλλοντι χρόνῳ
+              καταλιπεῖν ὄνομα ὡς οὐδὲν σφήλας τὴν πόλιν διεγένετο, νομίζων ἐκ τοῦ ἀκινδύνου τοῦτο
+              ξυμβαίνειν καὶ ὅστις ἐλάχιστα τύχῃ αὑτὸν παραδίδωσι, τὸ δὲ ἀκίνδυνον τὴν εἰρήνην
+              παρέχειν, Πλειστοάναξ δὲ ὑπὸ τῶν ἐχθρῶν διαβαλλόμενος περὶ τῆς καθόδου, καὶ ἐς
+              ἐνθυμίαν τοῖς Λακεδαιμονίοις αἰεὶ προβαλλόμενος ὑπ’ αὐτῶν, ὁπότε τι πταίσειαν, ὡς διὰ
+              τὴν ἐκείνου κάθοδον παρανομηθεῖσαν ταῦτα ξυμβαίνοι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.18.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.18-6-60">5.18</a></p>
+      <p class="occurrence-context">ἀποδόντων δὲ Ἀθηναίοις Λακεδαιμόνιοι καὶ οἱ ξύμμαχοι Πάνακτον. ἀποδόντων δὲ καὶ
+              Ἀθηναῖοι Λακεδαιμονίοις Κορυφάσιον καὶ Κύθηρα καὶ Μέθανα καὶ Πτελεὸν καὶ Ἀταλάντην καὶ
+              τοὺς ἄνδρας ὅσοι εἰσὶ Λακεδαιμονίων ἐν τῷ δημοσίῳ τῷ Ἀθηναίων ἢ ἄλλοθί που ὅσης
+              Ἀθηναῖοι ἄρχουσιν ἐν δημοσίῳ· καὶ τοὺς ἐν Σκιώνῃ πολιορκουμένους Πελοποννησίων ἀφεῖναι
+              καὶ τοὺς ἄλλους ὅσοι Λακεδαιμονίων ξύμμαχοι ἐν Σκιώνῃ εἰσὶ καὶ ὅσους Βρασίδας ἐσέπεμψε
+              καὶ εἴ τις τῶν ξυμμάχων τῶν Λακεδαιμονίων ἐν Ἀθήναις ἐστὶν ἐν τῷ δημοσίῳ ἢ ἄλλοθί που
+              ἧς Ἀθηναῖοι ἄρχουσιν ἐν δημοσίῳ. ἀποδόντων δὲ καὶ Λακεδαιμόνιοι καὶ οἱ ξύμμαχοι
+              οὕστινας ἔχουσιν Ἀθηναίων καὶ τῶν ξυμμάχων κατὰ ταὐτά. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.2.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.2-2-11">5.2</a></p>
+      <p class="occurrence-context">ἐκ δ’ αὐτοῦ, αἰσθόμενος ὑπ’ αὐτομόλων ὅτι οὔτε Βρασίδας ἐν τῇ Τορώνῃ οὔτε οἱ ἐνόντες
+              ἀξιόμαχοι εἶεν, τῇ μὲν στρατιᾷ τῇ πεζῇ ἐχώρει ἐς τὴν πόλιν, ναῦς δὲ περιέπεμψε δέκα
+              〈ἐς 〉 τὸν λιμένα περιπλεῖν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.2.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.2-3-12">5.2</a></p>
+      <p class="occurrence-context">καὶ πρὸς τὸ περιτείχισμα πρῶτον ἀφικνεῖται, ὃ προσπεριέβαλε τῇ πόλει ὁ Βρασίδας ἐντὸς
+              βουλόμενος ποιῆσαι τὸ προάστειον, καὶ διελὼν τοῦ παλαιοῦ τείχους μίαν αὐτὴν ἐποίησε
+              πόλιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.3.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.3-2-0">5.3</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ ἐβοήθει μὲν τῇ Τορώνῃ, αἰσθόμενος δὲ καθ’ ὁδὸν ἑαλωκυῖαν ἀνεχώρησεν,
+              ἀποσχὼν τεσσαράκοντα μάλιστα σταδίους μὴ φθάσαι ἐλθών. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.6.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.6-2-0">5.6</a></p>
+      <p class="occurrence-context">Βρασίδας δὲ πυνθανόμενος ταῦτα ἀντεκάθητο καὶ αὐτὸς ἐπὶ τῷ Κερδυλίῳ· ἔστι δὲ τὸ
+              χωρίον τοῦτο Ἀργιλίων ἐπὶ μετεώρου πέραν τοῦ ποταμοῦ, οὐ πολὺ ἀπέχον τῆς Ἀμφιπόλεως,
+              καὶ κατεφαίνετο πάντα αὐτόθεν, ὥστε οὐκ ἂν ἔλαθεν αὐτὸν ὁρμώμενος ὁ Κλέων τῷ στρατῷ· 
+              ὅπερ προσεδέχετο ποιήσειν αὐτόν, ἐπὶ τὴν Ἀμφίπολιν, ὑπεριδόντα σφῶν τὸ πλῆθος, τῇ
+              παρούσῃ στρατιᾷ ἀναβήσεσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.6.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.6-4-14">5.6</a></p>
+      <p class="occurrence-context">τὸ δ’ ὁπλιτικὸν ξύμπαν ἡθροίσθη δισχίλιοι μάλιστα καὶ ἱππῆς Ἕλληνες τριακόσιοι.
+              τούτων Βρασίδας μὲν ἔχων ἐπὶ Κερδυλίῳ ἐκάθητο ἐς πεντακοσίους καὶ χιλίους, οἱ δ’ ἄλλοι
+              ἐν Ἀμφιπόλει μετὰ Κλεαρίδου ἐτετάχατο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.7.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.7-0-12">5.7</a></p>
+      <p class="occurrence-context"> ὁ δὲ Κλέων τέως μὲν ἡσύχαζεν, ἔπειτα ἠναγκάσθη ποιῆσαι ὅπερ ὁ Βρασίδας προσεδέχετο.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../5.8.html?highlight=%CE%92%CF%81%CE%B1%CF%83%CE%AF%CE%B4%CE%B1%CF%82#tk-5.8-0-2">5.8</a></p>
+      <p class="occurrence-context"> ὁ δὲ Βρασίδας εὐθὺς ὡς εἶδε κινουμένους τοὺς Ἀθηναίους, καταβὰς καὶ αὐτὸς ἀπὸ τοῦ
+              Κερδυλίου ἐσέρχεται ἐς τὴν Ἀμφίπολιν. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

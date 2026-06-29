@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Σάμου</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>Σάμου</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>of Samos</li>
+      
+      <li>Samos</li>
+      
+      <li>from Samos</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (28)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.115.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-1.115-1-31">1.115</a></p>
+      <p class="occurrence-context">ἕκτῳ δὲ ἔτει Σαμίοις καὶ Μιλησίοις πόλεμος ἐγένετο περὶ
+              Πριήνης, καὶ οἱ Μιλήσιοι ἐλασσούμενοι τῷ πολέμῳ παρ’ Ἀθηναίους ἐλθόντες κατεβόων τῶν
+              Σαμίων. ξυνεπελάβοντο δὲ καὶ ἐξ αὐτῆς τῆς Σάμου ἄνδρες ἰδιῶται νεωτερίσαι βουλόμενοι
+              τὴν πολιτείαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.116.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-1.116-0-9">1.116</a></p>
+      <p class="occurrence-context">Ἀθηναῖοι δὲ ὡς ᾔσθοντο, πλεύσαντες ναυσὶν ἑξήκοντα ἐπὶ
+              Σάμου ταῖς μὲν ἑκκαίδεκα τῶν νεῶν οὐκ ἐχρήσαντο (ἔτυχον γὰρ αἱ μὲν ἐπὶ Καρίας ἐς
+              προσκοπὴν τῶν Φοινισσῶν νεῶν οἰχόμεναι, αἱ δὲ ἐπὶ Χίου καὶ Λέσβου περιαγγέλλουσαι
+              βοηθεῖν), τεσσαράκοντα δὲ ναυσὶ καὶ τέσσαρσι Περικλέους δεκάτου αὐτοῦ στρατηγοῦντος
+              ἐναυμάχησαν πρὸς Τραγίᾳ τῇ νήσῳ Σαμίων ναυσὶν ἑβδομήκοντα, ὧν ἦσαν αἱ εἴκοσι
+              στρατιώτιδες (ἔτυχον δὲ αἱ πᾶσαι ἀπὸ Μιλήτου πλέουσαι), καὶ ἐνίκων Ἀθηναῖοι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.116.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-1.116-2-29">1.116</a></p>
+      <p class="occurrence-context">Περικλῆς δὲ λαβὼν ἑξήκοντα ναῦς ἀπὸ τῶν ἐφορμουσῶν ᾤχετο κατὰ τάχος ἐπὶ Καύνου καὶ
+              Καρίας, ἐσαγγελθέντων ὅτι Φοίνισσαι νῆες ἐπ’ αὐτοὺς πλέουσιν· ᾤχετο γὰρ καὶ ἐκ τῆς
+              Σάμου πέντε ναυσὶ Στησαγόρας καὶ ἄλλοι ἐπὶ τὰς Φοινίσσας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.13.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-1.13-5-31">1.13</a></p>
+      <p class="occurrence-context">καὶ Ἴωσιν ὕστερον πολὺ γίγνεται ναυτικὸν ἐπὶ Κύρου Περσῶν πρώτου βασιλεύοντος καὶ
+              Καμβύσου τοῦ υἱέος αὐτοῦ, τῆς τε καθ’ ἑαυτοὺς θαλάσσης Κύρῳ πολεμοῦντες ἐκράτησάν τινα
+              χρόνον. καὶ Πολυκράτης Σάμου τυραννῶν ἐπὶ Καμβύσου ναυτικῷ ἰσχύων ἄλλας τε τῶν νήσων
+              ὑπηκόους ἐποιήσατο καὶ Ῥήνειαν ἑλὼν ἀνέθηκε τῷ Ἀπόλλωνι τῷ Δηλίῳ. Φωκαῆς τε Μασσαλίαν
+              οἰκίζοντες Καρχηδονίους ἐνίκων ναυμαχοῦντες· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.100.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.100-0-5">8.100</a></p>
+      <p class="occurrence-context">ὁ δὲ Θράσυλος ἐκ τῆς Σάμου, ἐπειδὴ ἐπύθετο αὐτὸν ἐκ τῆς
+              Μιλήτου ἀπηρκότα, ἔπλει καὶ αὐτὸς ναυσὶν εὐθὺς πέντε καὶ πεντήκοντα, ἐπειγόμενος μὴ
+              φθάσῃ ἐς τὸν Ἑλλήσποντον ἐσπλεύσας. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.100.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.100-3-24">8.100</a></p>
+      <p class="occurrence-context">πλεύσας οὖν ὁ Θράσυλος ἐπ’ αὐτὴν πάσαις ταῖς ναυσὶ διενοεῖτο προσβολὴν ποιεῖσθαι· 
+              προαφιγμένος δὲ αὐτόσε ἦν καὶ ὁ Θρασύβουλος πέντε ναυσὶν ἐκ τῆς Σάμου, ὡς ἠγγέλθη
+              αὐτοῖς ἡ τῶν φυγάδων αὕτη διάβασις· ὑστερήσας δ’ ἐπὶ τὴν Ἔρεσον ἐφώρμει ἐλθών. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.19.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.19-3-6">8.19</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν Ἀθηναῖοι ἐπὶ τῆς Σάμου ἀπέπλευσαν, οἱ δὲ Χῖοι ταῖς λοιπαῖς ναυσὶν
+              ἀναγαγόμενοι καὶ ὁ πεζὸς μετ’ αὐτῶν Λέβεδον ἀπέστησαν καὶ αὖθις Αἱράς. καὶ μετὰ τοῦτο
+              ἕκαστοι ἐπ’ οἴκου ἀπεκομίσθησαν, καὶ ὁ πεζὸς καὶ αἱ νῆες. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.27.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.27-5-32">8.27</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν Ἀθηναῖοι ἀφ’ ἑσπέρας εὐθὺς τούτῳ τῷ τρόπῳ ἀτελεῖ τῇ νίκῃ ἀπὸ τῆς Μιλήτου
+              ἀνέστησαν, καὶ οἱ Ἀργεῖοι κατὰ τάχος καὶ πρὸς ὀργὴν τῆς ξυμφορᾶς ἀπέπλευσαν ἐκ τῆς
+              Σάμου ἐπ’ οἴκου· </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.33.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.33-1-12">8.33</a></p>
+      <p class="occurrence-context">καὶ προσβαλὼν Κωρύκῳ τῆς Ἐρυθραίας ἐνηυλίσατο. οἱ δ’ ἀπὸ τῆς Σάμου Ἀθηναῖοι ἐπὶ τὴν
+              Χίον πλέοντες τῇ στρατιᾷ καὶ αὐτοὶ ἐκ τοῦ ἐπὶ θάτερα λόφου διείργοντο καὶ καθωρμίσαντο
+              καὶ ἐλελήθεσαν ἀλλήλους. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.33.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.33-2-12">8.33</a></p>
+      <p class="occurrence-context">ἐλθούσης δὲ παρὰ Πεδαρίτου ὑπὸ νύκτα ἐπιστολῆς ὡς Ἐρυθραίων ἄνδρες αἰχμάλωτοι ἐκ
+              Σάμου ἐπὶ προδοσίᾳ ἐς Ἐρυθρὰς ἥκουσιν ἀφειμένοι, ἀνάγεται ὁ Ἀστύοχος εὐθὺς ἐς τὰς
+              Ἐρυθρὰς πάλιν, καὶ παρὰ τοσοῦτον ἐγένετο αὐτῷ μὴ περιπεσεῖν τοῖς Ἀθηναίοις. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.33.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.33-3-25">8.33</a></p>
+      <p class="occurrence-context">διαπλεύσας δὲ καὶ ὁ Πεδάριτος πρὸς αὐτόν, καὶ ἀναζητήσαντες τὰ περὶ τῶν δοκούντων
+              προδιδόναι, ὡς ηὗρον ἅπαν ἐπὶ σωτηρίᾳ τῶν ἀνθρώπων ἐκ τῆς Σάμου προφασισθέν,
+              ἀπολύσαντες τῆς αἰτίας ἀπέπλευσαν ὁ μὲν ἐς τὴν Χίον, ὁ δὲ ἐς τὴν Μίλητον ἐκομίσθη,
+              ὥσπερ διενοεῖτο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.35.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.35-2-8">8.35</a></p>
+      <p class="occurrence-context">πυθόμενοι δὲ οἱ Ἀθηναῖοι καὶ πλεύσαντες ἐκ τῆς Σάμου λαμβάνουσι τὰς ἐπὶ τῷ Τριοπίῳ
+              φρουρούσας ἓξ ναῦς· οἱ δ’ ἄνδρες ἀποφεύγουσιν ἐξ αὐτῶν. καὶ μετὰ τοῦτο ἐς τὴν Κνίδον
+              καταπλεύσαντες καὶ προσβαλόντες τῇ πόλει ἀτειχίστῳ οὔσῃ ὀλίγου εἷλον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.38.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.38-4-16">8.38</a></p>
+      <p class="occurrence-context">καὶ τὰ μὲν ἐν τῇ Χίῳ ἐς τοῦτο καθειστήκει τοῖς Ἀθηναίοις· αἱ δ’ ἐκ τῆς Σάμου νῆες
+              αὐτοῖς ἐπίπλους μὲν ἐποιοῦντο ταῖς ἐν τῇ Μιλήτῳ, ἐπεὶ δὲ μὴ ἀντανάγοιεν, ἀναχωροῦντες
+              πάλιν ἐς τὴν Σάμον ἡσύχαζον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.41.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.41-2-38">8.41</a></p>
+      <p class="occurrence-context">ἐκ δὲ τῆς Κῶ ἀφικόμενος ἐς τὴν Κνίδον νυκτὸς ἀναγκάζεται ὑπὸ τῶν Κνιδίων παραινούντων
+              μὴ ἐκβιβάσαι τοὺς ναύτας, ἀλλ’ ὥσπερ εἶχε πλεῖν εὐθὺς ἐπὶ τὰς τῶν Ἀθηναίων ναῦς
+              εἴκοσιν, ἃς ἔχων Χαρμῖνος εἷς τῶν ἐκ Σάμου στρατηγῶν ἐφύλασσε ταύτας τὰς ἑπτὰ καὶ
+              εἴκοσι ναῦς ἐκ τῆς Πελοποννήσου προσπλεούσας, ἐφ’ ἅσπερ καὶ ὁ Ἀστύοχος παρέπλει. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.43.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.43-0-6">8.43</a></p>
+      <p class="occurrence-context"> οἱ δὲ Ἀθηναῖοι ταῖς ἐκ τῆς Σάμου ναυσὶ πάσαις, ὡς ᾔσθοντο τὰ τῆς ναυμαχίας,
+              πλεύσαντες ἐς τὴν Σύμην καὶ ἐπὶ μὲν τὸ ἐν τῇ Κνίδῳ ναυτικὸν οὐχ ὁρμήσαντες, οὐδ᾽
+              ἐκεῖνοι ἐπ’ ἐκείνους, λαβόντες δὲ τὰ ἐν τῇ Σύμῃ σκεύη τῶν νεῶν καὶ Λωρύμοις τοῖς ἐν τῇ
+              ἠπείρῳ προσβαλόντες ἀπέπλευσαν ἐς τὴν Σάμον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.44.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.44-2-10">8.44</a></p>
+      <p class="occurrence-context">οἱ δὲ Ἀθηναῖοι κατὰ τὸν καιρὸν τοῦτον ταῖς ἐκ τῆς Σάμου ναυσὶν αἰσθόμενοι ἔπλευσαν
+              μὲν βουλόμενοι φθάσαι καὶ ἐπεφάνησαν πελάγιοι, ὑστερήσαντες δὲ οὐ πολλῷ τὸ μὲν
+              παραχρῆμα ἀπέπλευσαν ἐς Χάλκην, ἐντεῦθεν δ’ ἐς Σάμον, ὕστερον δὲ ἐκ τῆς Χάλκης καὶ ἐκ
+              τῆς Κῶ [καὶ ἐκ τῆς Σάμου] τοὺς ἐπίπλους ποιούμενοι ἐπὶ τὴν Ῥόδον ἐπολέμουν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.44.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.44-2-51">8.44</a></p>
+      <p class="occurrence-context">οἱ δὲ Ἀθηναῖοι κατὰ τὸν καιρὸν τοῦτον ταῖς ἐκ τῆς Σάμου ναυσὶν αἰσθόμενοι ἔπλευσαν
+              μὲν βουλόμενοι φθάσαι καὶ ἐπεφάνησαν πελάγιοι, ὑστερήσαντες δὲ οὐ πολλῷ τὸ μὲν
+              παραχρῆμα ἀπέπλευσαν ἐς Χάλκην, ἐντεῦθεν δ’ ἐς Σάμον, ὕστερον δὲ ἐκ τῆς Χάλκης καὶ ἐκ
+              τῆς Κῶ [καὶ ἐκ τῆς Σάμου] τοὺς ἐπίπλους ποιούμενοι ἐπὶ τὴν Ῥόδον ἐπολέμουν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.48.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.48-0-22">8.48</a></p>
+      <p class="occurrence-context"> καὶ ἐκινήθη πρότερον ἐν τῷ στρατοπέδῳ τοῦτο καὶ ἐς τὴν πόλιν ἐντεῦθεν ὕστερον ἦλθεν.
+              τῷ τε Ἀλκιβιάδῃ διαβάντες τινὲς ἐκ τῆς Σάμου ἐς λόγους ἦλθον, καὶ ὑποτείνοντος αὐτοῦ
+              Τισσαφέρνην μὲν πρῶτον, ἔπειτα δὲ καὶ βασιλέα φίλον ποιήσειν, εἰ μὴ δημοκρατοῖντο
+              (οὕτω γὰρ ἂν πιστεῦσαι μᾶλλον βασιλέα), πολλὰς ἐλπίδας εἶχον αὐτοί θ’ ἑαυτοῖς οἱ
+              δυνατώτατοι τῶν πολιτῶν τὰ πράγματα, οἵπερ καὶ ταλαιπωροῦνται μάλιστα, ἐς ἑαυτοὺς
+              περιποιήσειν καὶ τῶν πολεμίων ἐπικρατήσειν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.50.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.50-2-36">8.50</a></p>
+      <p class="occurrence-context">ὁ δὲ Ἀστύοχος τὸν μὲν Ἀλκιβιάδην ἄλλως τε καὶ οὐκέτι ὁμοίως ἐς χεῖρας ἰόντα οὐδὲ
+              διενοεῖτο τιμωρεῖσθαι, ἀνελθὼν δὲ παρ’ αὐτὸν ἐς Μαγνησίαν καὶ παρὰ Τισσαφέρνην ἅμα
+              λέγει τε αὐτοῖς τὰ ἐπισταλέντα ἐκ τῆς Σάμου καὶ γίγνεται αὐτὸς μηνυτής, προσέθηκέ τε,
+              ὡς ἐλέγετο, ἐπὶ ἰδίοις κέρδεσι Τισσαφέρνει ἑαυτὸν καὶ περὶ τούτων καὶ περὶ τῶν ἄλλων
+              κοινοῦσθαι· διόπερ καὶ [περὶ] τῆς μισθοφορᾶς οὐκ ἐντελοῦς οὔσης μαλακωτέρως ἀνθήπτετο.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.50.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.50-4-54">8.50</a></p>
+      <p class="occurrence-context">θορυβούμενος δὲ ὁ Φρύνιχος καὶ πάνυ ἐν τῷ μεγίστῳ κινδύνῳ ὢν διὰ τὸ μήνυμα ἀποστέλλει
+              αὖθις πρὸς τὸν Ἀστύοχον, τά τε πρότερα μεμφόμενος ὅτι οὐ καλῶς ἐκρύφθη καὶ νῦν ὅτι
+              ὅλον τὸ στράτευμα τὸ τῶν Ἀθηναίων ἑτοῖμος εἴη τὸ ἐν τῇ Σάμῳ παρασχεῖν αὐτοῖς
+              διαφθεῖραι, γράψας καθ’ ἕκαστα, ἀτειχίστου οὔσης Σάμου, ᾧ ἂν τρόπῳ αὐτὰ πράξειε, καὶ
+              ὅτι ἀνεπίφθονόν οἱ ἤδη εἴη περὶ τῆς ψυχῆς δι’  ἐκείνους κινδυνεύοντι καὶ τοῦτο καὶ ἄλλο
+              πᾶν δρᾶσαι μᾶλλον ἢ ὑπὸ τῶν ἐχθίστων αὐτὸν διαφθαρῆναι. ὁ δὲ Ἀστύοχος μηνύει καὶ ταῦτα
+              τῷ Ἀλκιβιάδῃ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.51.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.51-0-31">8.51</a></p>
+      <p class="occurrence-context"> καὶ ὡς προῄσθετο αὐτὸν ὁ Φρύνιχος ἀδικοῦντα καὶ ὅσον οὐ παροῦσαν ἀπὸ τοῦ Ἀλκιβιάδου
+              περὶ τούτων ἐπιστολήν, αὐτὸς προφθάσας τῷ στρατεύματι ἐξάγγελος γίγνεται ὡς οἱ
+              πολέμιοι μέλλουσιν ἀτειχίστου οὔσης τῆς Σάμου καὶ ἅμα τῶν νεῶν οὐ πασῶν ἔνδον ὁρμουσῶν
+              ἐπιθήσεσθαι τῷ στρατοπέδῳ, καὶ ταῦτα σαφῶς πεπυσμένος εἴη, καὶ χρῆναι τειχίζειν τε
+              Σάμον ὡς τάχιστα καὶ τἆλλα ἐν φυλακῇ ἔχειν· ἐστρατήγει δὲ καὶ κύριος ἦν αὐτὸς πράσσων
+              ταῦτα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.53.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.53-0-11">8.53</a></p>
+      <p class="occurrence-context"> οἱ δὲ μετὰ τοῦ Πεισάνδρου πρέσβεις τῶν Ἀθηναίων ἀποσταλέντες ἐκ τῆς Σάμου ἀφικόμενοι
+              ἐς τὰς Ἀθήνας λόγους ἐποιοῦντο ἐν τῷ δήμῳ κεφαλαιοῦντες ἐκ πολλῶν, μάλιστα δὲ ὡς ἐξείη
+              αὐτοῖς Ἀλκιβιάδην καταγαγοῦσι καὶ μὴ τὸν αὐτὸν τρόπον δημοκρατουμένοις βασιλέα τε
+              ξύμμαχον ἔχειν καὶ Πελοποννησίων περιγενέσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.79.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.79-1-5">8.79</a></p>
+      <p class="occurrence-context">οἱ δὲ Ἀθηναῖοι ταῖς ἐκ Σάμου ναυσὶ δυοῖν καὶ ὀγδοήκοντα, αἳ ἔτυχον ἐν Γλαύκῃ τῆς
+              Μυκάλης ὁρμοῦσαι (διέχει δὲ ὀλίγον ταύτῃ ἡ Σάμος τῆς ἠπείρου πρὸς τὴν Μυκάλην), ὡς
+              εἶδον τὰς τῶν Πελοποννησίων ναῦς προσπλεούσας, ὑπεχώρησαν ἐς τὴν Σάμον, οὐ νομίσαντες
+              τῷ πλήθει διακινδυνεῦσαι περὶ τοῦ παντὸς ἱκανοὶ εἶναι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.79.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.79-3-6">8.79</a></p>
+      <p class="occurrence-context">καὶ οἱ μὲν οὕτως ἐπὶ τῆς Σάμου ἀνεχώρησαν, οἱ δὲ Πελοποννήσιοι καταπλεύσαντες ἐπὶ τῆς
+              Μυκάλης ἐστρατοπεδεύσαντο, καὶ τῶν Μιλησίων καὶ τῶν πλησιοχώρων ὁ πεζός. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.80.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.80-3-6">8.80</a></p>
+      <p class="occurrence-context">καὶ μετὰ ταῦτα οἱ ἐκ τῆς Σάμου πέμπουσιν αἰσθόμενοι νεῶν βοήθειαν καὶ φυλακὴν ἐς τὸν
+              Ἑλλήσποντον, καί τις καὶ ναυμαχία βραχεῖα γίγνεται πρὸ τοῦ Βυζαντίου ναυσὶν ὀκτὼ πρὸς
+              ὀκτώ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.89.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.89-0-5">8.89</a></p>
+      <p class="occurrence-context">οἱ δ’ ἐκ τῆς Σάμου ἀπὸ τῶν τετρακοσίων πεμφθέντες
+              πρέσβεις ἐπειδὴ ἀφικόμενοι ἐς τὰς Ἀθήνας ἀπήγγειλαν τὰ παρὰ τοῦ Ἀλκιβιάδου, ὡς κελεύει
+              τε ἀντέχειν καὶ μηδὲν ἐνδιδόναι τοῖς πολεμίοις, ἐλπίδας τε ὅτι πολλὰς ἔχει κἀκείνοις
+              τὸ στράτευμα διαλλάξειν καὶ Πελοποννησίων περιέσεσθαι, ἀχθομένους καὶ πρότερον τοὺς
+              πολλοὺς τῶν μετεχόντων τῆς ὀλιγαρχίας καὶ ἡδέως ἂν ἀπαλλαγέντας πῃ ἀσφαλῶς τοῦ
+              πράγματος πολλῷ δὴ μᾶλλον ἐπέρρωσαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.90.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.90-0-99">8.90</a></p>
+      <p class="occurrence-context"> οἱ δὲ τῶν τετρακοσίων μάλιστα ἐναντίοι ὄντες τῷ τοιούτῳ εἴδει καὶ προεστῶτες
+              Φρύνιχός τε, ὃς καὶ στρατηγήσας ἐν τῇ Σάμῳ [ποτὲ] τῷ Ἀλκιβιάδῃ τότε διηνέχθη, καὶ
+              Ἀρίσταρχος, ἀνὴρ ἐν τοῖς μάλιστα καὶ ἐκ πλείστου ἐναντίος τῷ δήμῳ, καὶ Πείσανδρος καὶ
+              Ἀντιφῶν καὶ ἄλλοι οἱ δυνατώτατοι, πρότερόν τε, ἐπεὶ τάχιστα κατέστησαν καὶ ἐπειδὴ τὰ
+              ἐν τῇ Σάμῳ σφῶν ἐς δημοκρατίαν ἀπέστη, πρέσβεις τε ἀπέστελλον σφῶν ἐς τὴν Λακεδαίμονα
+              καὶ τὴν ὁμολογίαν προυθυμοῦντο καὶ τὸ ἐν τῇ Ἠετιωνείᾳ καλουμένῃ τεῖχος ἐποιοῦντο,
+              πολλῷ τε μᾶλλον ἔτι, ἐπειδὴ καὶ οἱ ἐκ τῆς Σάμου πρέσβεις σφῶν ἦλθον, ὁρῶντες τούς τε
+              πολλοὺς καὶ σφῶν τοὺς δοκοῦντας πρότερον πιστοὺς εἶναι μεταβαλλομένους. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.90.html?highlight=%CE%A3%CE%AC%CE%BC%CE%BF%CF%85#tk-8.90-1-20">8.90</a></p>
+      <p class="occurrence-context">καὶ ἀπέστειλαν μὲν Ἀντιφῶντα καὶ Φρύνιχον καὶ ἄλλους δέκα κατὰ τάχος, φοβούμενοι καὶ
+              τὰ αὐτοῦ καὶ τὰ ἐκ τῆς Σάμου, ἐπιστείλαντες παντὶ τρόπῳ ὅστις καὶ ὁπωσοῦν ἀνεκτὸς
+              ξυναλλαγῆναι πρὸς τοὺς Λακεδαιμονίους, </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

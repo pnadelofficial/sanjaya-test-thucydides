@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>φυλακήν</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>φυλακήν</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>guard</li>
+      
+      <li>garrison</li>
+      
+      <li>outpost</li>
+      
+      <li>a guard</li>
+      
+      <li>watch</li>
+      
+      <li>custody</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (13)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.126.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-1.126-10-8">1.126</a></p>
+      <p class="occurrence-context">ἀναστήσαντες δὲ αὐτοὺς οἱ τῶν Ἀθηναίων ἐπιτετραμμένοι τὴν φυλακήν, ὡς ἑώρων
+              ἀποθνῄσκοντας ἐν τῷ ἱερῷ, ἐφ’ ᾧ μηδὲν κακὸν ποιήσουσιν, ἀπαγαγόντες ἀπέκτειναν· 
+              καθεζομένους δέ τινας καὶ ἐπὶ τῶν σεμνῶν θεῶν τοῖς βωμοῖς ἐν τῇ παρόδῳ ἀπεχρήσαντο.
+              καὶ ἀπὸ τούτου ἐναγεῖς καὶ ἀλιτήριοι τῆς θεοῦ ἐκεῖνοί τε ἐκαλοῦντο καὶ τὸ γένος τὸ ἀπ᾽
+              ἐκείνων. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.93.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-1.93-5-22">1.93</a></p>
+      <p class="occurrence-context">ἐβούλετο γὰρ τῷ μεγέθει καὶ τῷ πάχει ἀφιστάναι τὰς τῶν πολεμίων ἐπιβουλάς, ἀνθρώπων
+              τε ἐνόμιζεν ὀλίγων καὶ τῶν ἀχρειοτάτων ἀρκέσειν τὴν φυλακήν, τοὺς δ’ ἄλλους ἐς τὰς
+              ναῦς ἐσβήσεσθαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.121.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-4.121-1-5">4.121</a></p>
+      <p class="occurrence-context">ὁ δὲ τό τε παραυτίκα φυλακήν τινα αὐτοῖς ἐγκαταλιπὼν διέβη πάλιν καὶ ὕστερον οὐ πολλῷ
+              στρατιὰν πλείω ἐπεραίωσε, βουλόμενος μετ’ αὐτῶν τῆς τε Μένδης καὶ τῆς Ποτειδαίας
+              ἀποπειρᾶσαι, ἡγούμενος καὶ τοὺς Ἀθηναίους βοηθῆσαι ἂν ὡς ἐς νῆσον καὶ βουλόμενος
+              φθάσαι· καί τι αὐτῷ καὶ ἐπράσσετο ἐς τὰς πόλεις ταύτας προδοσίας πέρι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.23.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-4.23-1-49">4.23</a></p>
+      <p class="occurrence-context">καὶ τὰ περὶ Πύλον ὑπ’ ἀμφοτέρων κατὰ κράτος ἐπολεμεῖτο, Ἀθηναῖοι μὲν δυοῖν νεοῖν
+              ἐναντίαιν αἰεὶ τὴν νῆσον περιπλέοντες τῆς ἡμέρας (τῆς δὲ νυκτὸς καὶ ἅπασαι περιώρμουν,
+              πλὴν τὰ πρὸς τὸ πέλαγος, ὁπότε ἄνεμος εἴη· καὶ ἐκ τῶν Ἀθηνῶν αὐτοῖς εἴκοσι νῆες
+              ἀφίκοντο ἐς τὴν φυλακήν, ὥστε αἱ πᾶσαι ἑβδομήκοντα ἐγένοντο), Πελοποννήσιοι δὲ ἔν τε τῇ
+              ἠπείρῳ στρατοπεδευόμενοι καὶ προσβολὰς ποιούμενοι τῷ τείχει, σκοποῦντες καιρὸν εἴ τις
+              παραπέσοι ὥστε τοὺς ἄνδρας σῶσαι. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.38.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-4.38-3-40">4.38</a></p>
+      <p class="occurrence-context">καὶ ταύτην μὲν τὴν ἡμέραν καὶ τὴν ἐπιοῦσαν νύκτα ἐν φυλακῇ εἶχον αὐτοὺς οἱ Ἀθηναῖοι· 
+              τῇ δ’ ὑστεραίᾳ οἱ μὲν Ἀθηναῖοι τροπαῖον στήσαντες ἐν τῇ νήσῳ τἆλλα διεσκευάζοντο ὡς ἐς
+              πλοῦν, καὶ τοὺς ἄνδρας τοῖς τριηράρχοις διεδίδοσαν ἐς φυλακήν, οἱ δὲ Λακεδαιμόνιοι
+              κήρυκα πέμψαντες τοὺς νεκροὺς διεκομίσαντο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.104.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-6.104-2-26">6.104</a></p>
+      <p class="occurrence-context">ὁ δὲ Νικίας πυθόμενος αὐτὸν προσπλέοντα ὑπερεῖδε τὸ πλῆθος τῶν νεῶν, ὅπερ καὶ οἱ
+              Θούριοι ἔπαθον, καὶ λῃστικώτερον ἔδοξε παρεσκευασμένους πλεῖν, καὶ οὐδεμίαν φυλακήν πω
+              ἐποιεῖτο. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.70.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-6.70-3-22">6.70</a></p>
+      <p class="occurrence-context">οἱ δὲ Συρακόσιοι ἁθροισθέντες ἐς τὴν Ἑλωρίνην ὁδὸν καὶ ὡς ἐκ τῶν παρόντων
+              ξυνταξάμενοι ἔς τε τὸ Ὀλυμπιεῖον ὅμως σφῶν αὐτῶν παρέπεμψαν φυλακήν, δείσαντες μὴ οἱ
+              Ἀθηναῖοι τῶν χρημάτων ἃ ἦν αὐτόθι κινήσωσι, καὶ οἱ λοιποὶ ἐπανεχώρησαν ἐς τὴν πόλιν.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.17.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-7.17-3-18">7.17</a></p>
+      <p class="occurrence-context">ναῦς τε οἱ Κορίνθιοι πέντε καὶ εἴκοσιν ἐπλήρουν, ὅπως ναυμαχίας τε ἀποπειράσωσι πρὸς
+              τὴν ἐν τῇ Ναυπάκτῳ φυλακήν, καὶ τὰς ὁλκάδας αὐτῶν ἧσσον οἱ ἐν τῇ Ναυπάκτῳ Ἀθηναῖοι
+              κωλύοιεν ἀπαίρειν, πρὸς τὴν σφετέραν ἀντίταξιν τῶν τριήρων τὴν φυλακὴν ποιούμενοι.
+            </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.7.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-7.7-0-21">7.7</a></p>
+      <p class="occurrence-context">μετὰ δὲ τοῦτο αἵ τε τῶν Κορινθίων νῆες καὶ Ἀμπρακιωτῶν
+              καὶ Λευκαδίων ἐσέπλευσαν αἱ ὑπόλοιποι δώδεκα, λαθοῦσαι τὴν τῶν Ἀθηναίων φυλακήν (ἦρχε
+              δ’ αὐτῶν Ἐρασινίδης Κορίνθιος), καὶ ξυνετείχισαν τὸ λοιπὸν τοῖς Συρακοσίοις μέχρι τοῦ
+              ἐγκαρσίου τείχους. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.70.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-7.70-5-36">7.70</a></p>
+      <p class="occurrence-context">ξυνετύγχανέ τε πολλαχοῦ διὰ τὴν στενοχωρίαν τὰ μὲν ἄλλοις ἐμβεβληκέναι, τὰ δὲ αὐτοὺς
+              ἐμβεβλῆσθαι, δύο τε περὶ μίαν καὶ ἔστιν ᾗ καὶ πλείους ναῦς κατ’ ἀνάγκην ξυνηρτῆσθαι,
+              καὶ τοῖς κυβερνήταις τῶν μὲν φυλακήν, τῶν δ’ ἐπιβουλήν, μὴ καθ’ ἓν ἕκαστον, κατὰ πολλὰ
+              δὲ πανταχόθεν, περιεστάναι, καὶ τὸν κτύπον μέγαν ἀπὸ πολλῶν νεῶν ξυμπιπτουσῶν ἔκπληξίν
+              τε ἅμα καὶ ἀποστέρησιν τῆς ἀκοῆς ὧν οἱ κελευσταὶ φθέγγοιντο παρέχειν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.71.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-7.71-5-54">7.71</a></p>
+      <p class="occurrence-context">τότε δὲ ὁ μὲν ναυτικὸς στρατὸς ἄλλος ἄλλῃ, ὅσοι μὴ μετέωροι ἑάλωσαν, κατενεχθέντες
+              ἐξέπεσον ἐς τὸ στρατόπεδον· ὁ δὲ πεζὸς οὐκέτι διαφόρως, ἀλλ’ ἀπὸ μιᾶς ὁρμῆς οἰμωγῇ τε
+              καὶ στόνῳ πάντες δυσανασχετοῦντες τὰ γιγνόμενα, οἱ μὲν ἐπὶ τὰς ναῦς παρεβοήθουν, οἱ δὲ
+              πρὸς τὸ λοιπὸν τοῦ τείχους ἐς φυλακήν, ἄλλοι δὲ καὶ οἱ πλεῖστοι ἤδη περὶ σφᾶς αὐτοὺς
+              καὶ ὅπῃ σωθήσονται διεσκόπουν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../7.80.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-7.80-5-11">7.80</a></p>
+      <p class="occurrence-context">ἐπειδὴ δ’ ἐγένοντο ἐπὶ τῷ ποταμῷ, ηὗρον καὶ ἐνταῦθα φυλακήν τινα τῶν Συρακοσίων
+              ἀποτειχίζουσάν τε καὶ ἀποσταυροῦσαν τὸν πόρον. καὶ βιασάμενοι αὐτὴν διέβησάν τε τὸν
+              ποταμὸν καὶ ἐχώρουν αὖθις πρὸς ἄλλον ποταμὸν τὸν Ἐρινεόν· ταύτῃ γὰρ οἱ ἡγεμόνες
+              ἐκέλευον. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.29.html?highlight=%CF%86%CF%85%CE%BB%CE%B1%CE%BA%CE%AE%CE%BD#tk-8.29-0-13">8.29</a></p>
+      <p class="occurrence-context">τοῦ δ’ ἐπιγιγνομένου χειμῶνος, ἐπειδὴ τὴν Ἴασον
+              κατεστήσατο ὁ Τισσαφέρνης ἐς φυλακήν, παρῆλθεν ἐς τὴν Μίλητον, καὶ μηνὸς μὲν τροφήν,
+              ὥσπερ ὑπέστη ἐν τῇ Λακεδαίμονι, ἐς δραχμὴν Ἀττικὴν ἑκάστῳ πάσαις ταῖς ναυσὶ διέδωκε,
+              τοῦ δὲ λοιποῦ χρόνου ἐβούλετο τριώβολον διδόναι, ἕως ἂν βασιλέα ἐπέρηται· ἢν δὲ
+              κελεύῃ, δώσειν ἔφη ἐντελῆ τὴν δραχμήν. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>

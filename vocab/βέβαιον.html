@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>βέβαιον</title>
+    <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Gentium Plus', "Gentium", 'New Athena Unicode', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        header {
+            border-bottom: 2px solid #8b4513;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #8b4513;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8b4513;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            border-left: 4px solid #8b4513;
+            padding-left: 15px;
+        }
+        
+        .reference {
+            color: #666;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .content {
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .content p {
+            margin-bottom: 1.5em;
+            text-indent: 1em;
+        }
+        
+        .sentence {
+            display: inline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-button:hover {
+            background-color: #6b3410;
+        }
+        
+        .nav-button.disabled {
+            background-color: #ccc;
+            pointer-events: none;
+        }
+        
+        .home-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossable-token {
+            cursor: pointer;
+            border-bottom: 1px dotted #8b4513;
+            transition: background-color 0.2s;
+        }
+
+        .glossable-token:hover {
+            background-color: #fff3e0;
+        }
+        
+        .glossable-token.active {
+            background-color: #ffe0b2;
+            font-weight: bold;
+        }
+        
+        .gloss-box {
+            display: block;
+            margin: 10px 0 10px 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #8b4513;
+            border-radius: 4px;
+            font-size: 0.95em;
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gloss-box .token-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .transliteration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .lemma {
+            margin-bottom: 8px;
+        }
+        
+        .gloss-box .definition {
+            color: #333;
+        }
+        
+        .gloss-box .label {
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .translation-word {
+            transition: background-color 0.2s;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .translation-word.highlighted {
+            background-color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        details.note {
+            margin-top: 4px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        details.note summary {
+            cursor: pointer;
+            color: #8b4513;
+            font-weight: bold;
+            list-style: none; /* removes the default triangle on some browsers */
+        }
+
+        details.note summary::before {
+            content: "▶ ";
+            font-size: 0.75em;
+        }
+
+        details.note[open] summary::before {
+            content: "▼ ";
+        }
+
+        .annotation-error {
+            color: #999;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .glossed-token.form-highlight {
+            background-color: #fff176;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        #search {
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+
+        .pagefind-ui__search-input {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+  <div id="search" data-pagefind-ignore></div>
+
+  
+<div data-pagefind-body>
+
+  <p class="reference">
+    <a href="../index.html">← Home</a>
+    &nbsp;·&nbsp;
+    <a href="index.html">← Vocabulary</a>
+  </p>
+  <h1>βέβαιον</h1>
+
+  
+  <section>
+    <h2>Glosses</h2>
+    <ul>
+      
+      <li>secure</li>
+      
+      <li>firmness</li>
+      
+      <li>stable</li>
+      
+      <li>stability</li>
+      
+      <li>established</li>
+      
+    </ul>
+  </section>
+  
+
+  <section>
+    <h2>Occurrences (12)</h2>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.141.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-1.141-4-36">1.141</a></p>
+      <p class="occurrence-context">αἱ δὲ περιουσίαι τοὺς πολέμους μᾶλλον ἢ αἱ βίαιοι ἐσφοραὶ ἀνέχουσιν. σώμασί τε
+              ἑτοιμότεροι οἱ αὐτουργοὶ τῶν ἀνθρώπων ἢ χρήμασι πολεμεῖν, τὸ μὲν πιστὸν ἔχοντες ἐκ τῶν
+              κινδύνων κἂν περιγενέσθαι, τὸ δὲ οὐ βέβαιον μὴ οὐ προαναλώσειν, ἄλλως τε κἂν παρὰ
+              δόξαν, ὅπερ εἰκός, ὁ πόλεμος αὐτοῖς μηκύνηται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.2.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-1.2-5-32">1.2</a></p>
+      <p class="occurrence-context">καὶ παράδειγμα τόδε τοῦ λόγου οὐκ ἐλάχιστόν ἐστι διὰ τὰς μετοικίας ἐς τὰ ἄλλα μὴ
+              ὁμοίως αὐξηθῆναι· ἐκ γὰρ τῆς ἄλλης Ἑλλάδος οἱ πολέμῳ ἢ στάσει ἐκπίπτοντες παρ᾽
+              Ἀθηναίους οἱ δυνατώτατοι ὡς βέβαιον ὂν ἀνεχώρουν, καὶ πολῖται γιγνόμενοι εὐθὺς ἀπὸ
+              παλαιοῦ μείζω ἔτι ἐποίησαν πλήθει ἀνθρώπων τὴν πόλιν, ὥστε καὶ ἐς Ἰωνίαν ὕστερον ὡς
+              οὐχ ἱκανῆς οὔσης τῆς Ἀττικῆς ἀποικίας ἐξέπεμψαν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../1.32.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-1.32-0-50">1.32</a></p>
+      <p class="occurrence-context">‘Δίκαιον, ὦ Ἀθηναῖοι, τοὺς μήτε εὐεργεσίας μεγάλης μήτε
+              ξυμμαχίας προυφειλομένης ἥκοντας παρὰ τοὺς πέλας ἐπικουρίας, ὥσπερ καὶ ἡμεῖς νῦν,
+              δεησομένους ἀναδιδάξαι πρῶτον, μάλιστα μὲν ὡς καὶ ξύμφορα δέονται, εἰ δὲ μή, ὅτι γε
+              οὐκ ἐπιζήμια, ἔπειτα δὲ ὡς καὶ τὴν χάριν βέβαιον ἕξουσιν· εἰ δὲ τούτων μηδὲν σαφὲς
+              καταστήσουσι, μὴ ὀργίζεσθαι ἢν ἀτυχῶσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../2.89.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-2.89-5-34">2.89</a></p>
+      <p class="occurrence-context">ἀντίπαλοι μὲν γὰρ οἱ πλείους, ὥσπερ οὗτοι, τῇ δυνάμει τὸ πλέον πίσυνοι ἢ τῇ γνώμῃ
+              ἐπέρχονται· οἱ δὲ ἐκ πολλῷ ὑποδεεστέρων, καὶ ἅμα οὐκ ἀναγκαζόμενοι, μέγα τι τῆς
+              διανοίας τὸ βέβαιον ἔχοντες ἀντιτολμῶσιν. ἃ λογιζόμενοι οὗτοι τῷ οὐκ εἰκότι πλέον
+              πεφόβηνται ἡμᾶς ἢ τῇ κατὰ λόγον παρασκευῇ. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.10.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-3.10-0-21">3.10</a></p>
+      <p class="occurrence-context">‘περὶ γὰρ τοῦ δικαίου καὶ ἀρετῆς πρῶτον ἄλλως τε καὶ
+              ξυμμαχίας δεόμενοι τοὺς λόγους ποιησόμεθα, εἰδότες οὔτε φιλίαν ἰδιώταις βέβαιον
+              γιγνομένην οὔτε κοινωνίαν πόλεσιν ἐς οὐδέν, εἰ μὴ μετ’ ἀρετῆς δοκούσης ἐς ἀλλήλους
+              γίγνοιντο καὶ τἆλλα ὁμοιότροποι εἶεν· ἐν γὰρ τῷ διαλλάσσοντι τῆς γνώμης καὶ αἱ
+              διαφοραὶ τῶν ἔργων καθίστανται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.37.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-3.37-2-4">3.37</a></p>
+      <p class="occurrence-context">πάντων δὲ δεινότατον εἰ βέβαιον ἡμῖν μηδὲν καθεστήξει ὧν ἂν δόξῃ πέρι, μηδὲ γνωσόμεθα
+              ὅτι χείροσι νόμοις ἀκινήτοις χρωμένη πόλις κρείσσων ἐστὶν ἢ καλῶς ἔχουσιν ἀκύροις,
+              ἀμαθία τε μετὰ σωφροσύνης ὠφελιμώτερον ἢ δεξιότης μετὰ ἀκολασίας, οἵ τε φαυλότεροι τῶν
+              ἀνθρώπων πρὸς τοὺς ξυνετωτέρους ὡς ἐπὶ τὸ πλέον ἄμεινον οἰκοῦσι τὰς πόλεις. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.56.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-3.56-6-24">3.56</a></p>
+      <p class="occurrence-context">καίτοι χρὴ ταὐτὰ περὶ τῶν αὐτῶν ὁμοίως φαίνεσθαι γιγνώσκοντας, καὶ τὸ ξυμφέρον μὴ
+              ἄλλο τι νομίσαι ἢ τῶν ξυμμάχων τοῖς ἀγαθοῖς ὅταν αἰεὶ βέβαιον τὴν χάριν τῆς ἀρετῆς
+              ἔχωσι καὶ τὸ παραυτίκα που ὑμῖν ὠφέλιμον καθιστῆται. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../3.93.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-3.93-1-52">3.93</a></p>
+      <p class="occurrence-context">αἴτιον δὲ ἦν οἵ τε Θεσσαλοὶ ἐν δυνάμει ὄντες τῶν ταύτῃ χωρίων, καὶ ὧν ἐπὶ τῇ γῇ
+              ἐκτίζετο, φοβούμενοι μὴ σφίσι μεγάλῃ ἰσχύι παροικῶσιν, ἔφθειρον καὶ διὰ παντὸς
+              ἐπολέμουν ἀνθρώποις νεοκαταστάτοις, ἕως ἐξετρύχωσαν γενομένους τὸ πρῶτον καὶ πάνυ
+              πολλούς (πᾶς γάρ τις Λακεδαιμονίων οἰκιζόντων θαρσαλέως ᾔει, βέβαιον νομίζων τὴν
+              πόλιν)· οὐ μέντοι ἥκιστα οἱ ἄρχοντες αὐτῶν τῶν Λακεδαιμονίων οἱ ἀφικνούμενοι τὰ
+              πράγματά τε ἔφθειρον καὶ ἐς ὀλιγανθρωπίαν κατέστησαν, ἐκφοβήσαντες τοὺς πολλοὺς
+              χαλεπῶς τε καὶ ἔστιν ἃ οὐ καλῶς ἐξηγούμενοι, ὥστε ῥᾷον ἤδη αὐτῶν οἱ πρόσοικοι
+              ἐπεκράτουν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.62.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-4.62-3-11">4.62</a></p>
+      <p class="occurrence-context">τιμωρία γὰρ οὐκ εὐτυχεῖ δικαίως, ὅτι καὶ ἀδικεῖται· οὐδὲ ἰσχὺς βέβαιον, διότι καὶ
+              εὔελπι. τὸ δὲ ἀστάθμητον τοῦ μέλλοντος ὡς ἐπὶ πλεῖστον κρατεῖ, πάντων τε σφαλερώτατον
+              ὂν ὅμως καὶ χρησιμώτατον φαίνεται· ἐξ ἴσου γὰρ δεδιότες προμηθίᾳ μᾶλλον ἐπ’ ἀλλήλους
+              ἐρχόμεθα. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../4.81.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-4.81-2-11">4.81</a></p>
+      <p class="occurrence-context">πρῶτος γὰρ ἐξελθὼν καὶ δόξας εἶναι κατὰ πάντα ἀγαθὸς ἐλπίδα ἐγκατέλιπε βέβαιον ὡς καὶ
+              οἱ ἄλλοι τοιοῦτοί εἰσιν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../6.10.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-6.10-1-9">6.10</a></p>
+      <p class="occurrence-context">καὶ οἴεσθε ἴσως τὰς γενομένας ὑμῖν σπονδὰς ἔχειν τι βέβαιον, αἳ ἡσυχαζόντων μὲν ὑμῶν
+              ὀνόματι σπονδαὶ ἔσονται (οὕτω γὰρ ἐνθένδε τε ἄνδρες ἔπραξαν αὐτὰ καὶ ἐκ τῶν ἐναντίων),
+              σφαλέντων δέ που ἀξιόχρεῳ δυνάμει ταχεῖαν τὴν ἐπιχείρησιν ἡμῖν οἱ ἐχθροὶ ποιήσονται,
+              οἷς πρῶτον μὲν διὰ ξυμφορῶν ἡ ξύμβασις καὶ ἐκ τοῦ αἰσχίονος ἢ ἡμῖν κατ’ ἀνάγκην
+              ἐγένετο, ἔπειτα ἐν αὐτῇ ταύτῃ πολλὰ τὰ ἀμφισβητούμενα ἔχομεν. </p>
+    </div>
+    
+    <div class="occurrence-block">
+      <p class="reference"><a href="../8.66.html?highlight=%CE%B2%CE%AD%CE%B2%CE%B1%CE%B9%CE%BF%CE%BD#tk-8.66-4-45">8.66</a></p>
+      <p class="occurrence-context">ἀλλήλοις γὰρ ἅπαντες ὑπόπτως προσῇσαν οἱ τοῦ δήμου, ὡς μετέχοντά τινα τῶν γιγνομένων.
+              ἐνῆσαν γὰρ καὶ οὓς οὐκ ἄν ποτέ τις ᾤετο ἐς ὀλιγαρχίαν τραπέσθαι· καὶ τὸ ἄπιστον οὗτοι
+              μέγιστον πρὸς τοὺς πολλοὺς ἐποίησαν καὶ πλεῖστα ἐς τὴν τῶν ὀλίγων ἀσφάλειαν ὠφέλησαν,
+              βέβαιον τὴν ἀπιστίαν τῷ δήμῳ πρὸς ἑαυτὸν καταστήσαντες. </p>
+    </div>
+    
+  </section>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all glossed tokens
+    const tokens = document.querySelectorAll('.glossed-token');
+    
+    tokens.forEach(token => {
+        token.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const wasActive = this.classList.contains('active');
+
+            // Always clear any open box first, regardless of which token opened it.
+            document.querySelectorAll('.gloss-box').forEach(g => g.remove());
+            document.querySelectorAll('.glossed-token.active').forEach(t => t.classList.remove('active'));
+
+            // If the box that was open belonged to this same token, treat the
+            // click as "close" and stop. Otherwise open a fresh box for it.
+            if (wasActive) {
+                return;
+            }
+
+            const sentenceSpan = this.closest('.sentence');
+            const insertionPoint = sentenceSpan || this;
+
+            const glossBox = createGlossBox(this);
+            this.classList.add('active');
+            insertionPoint.insertAdjacentElement('afterend', glossBox);
+        });
+    });
+    
+    const highlightForm = new URLSearchParams(window.location.search).get('highlight');
+    if (highlightForm) {
+        document.querySelectorAll(`.glossed-token[data-form="${CSS.escape(highlightForm)}"]`).forEach(el => {
+            el.classList.add('form-highlight');
+        });
+    }
+
+    function createGlossBox(tokenElement) {
+        const form = tokenElement.dataset.form;
+        const gloss = tokenElement.dataset.gloss;
+        
+        const glossBox = document.createElement('div');
+        glossBox.className = 'gloss-box';
+        
+        glossBox.innerHTML = `
+            <div class="token-display">${form}</div>
+            ${gloss ? `<div class="definition"><span class="label">Gloss:</span> ${gloss}</div>` : ''}
+        `;
+        
+        return glossBox;
+    }
+
+});
+</script>
+
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({ element: '#search', showSubResults: true });
+  });
+</script>
+</body>
+</html>
